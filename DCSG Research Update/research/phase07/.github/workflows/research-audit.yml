@@ -1,0 +1,55 @@
+name: independent-research-audit
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: independent theorem B finite certificates
+        run: python tests/independent_b_audit.py
+      - name: independent hierarchy endpoint certificates
+        run: python tests/independent_hierarchy_audit.py --extended
+      - name: independent upper and lower boundary witnesses
+        run: python tests/independent_boundary_audit.py
+      - name: universal recursion and row shapes
+        run: python tests/independent_universal_audit.py
+      - name: universal automaton and exact block counts
+        run: python tests/independent_automatic_audit.py
+      - name: proposed endpoint law arithmetic only
+        run: python tests/check_endpoint_conjecture_arithmetic.py
+      - name: independent nine-point stratified hierarchy check
+        run: python tests/independent_stratified_hierarchy_audit.py
+      - name: prior-art sequence crosschecks and k57 counterexample
+        run: python tests/prior_art_overlap_audit.py
+      - name: six-group conditional upper-boundary witnesses
+        run: python tests/upper_boundary_obstruction_audit.py
+      - name: full original hierarchy CSV metadata and source hashes
+        run: python tests/audit_certificate_metadata.py
+      - name: verify safe edits and resume-log corruption checks
+        run: python tests/check_phase5_integrity.py
+      - name: independent full-hierarchy replay short smoke test
+        run: python tests/replay_full_hierarchy.py --max-cases 20 --max-seconds 30
+      - name: phase6 universal run symbolic proof identities
+        run: python tests/verify_run_hierarchy_proof.py
+      - name: phase6 report prior-art parameter convention
+        run: python tests/verify_prior_art_parameter_convention.py
+      - name: phase6 candidate endpoint algebra only
+        run: python tests/verify_endpoint_candidate_algebra.py
+      - name: phase6 classify immediately periodic full state rows
+        run: python tests/classify_immediate_periodicity.py
+      - name: check original repository combined verifier
+        run: python src/verify_package.py
+      - name: check original manuscript synchronization
+        run: python src/sync_manuscripts.py --check
+      - name: compile and independently replay all 10323 fixed-parameter certificates
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic -o /tmp/dcsg_replay src/replay_hierarchy_cpp.cpp
+          /tmp/dcsg_replay --output artifacts/ci_cpp_replay.jsonl
+          python tests/audit_cpp_replay.py --file artifacts/ci_cpp_replay.jsonl --report artifacts/ci_cpp_replay_audit.json

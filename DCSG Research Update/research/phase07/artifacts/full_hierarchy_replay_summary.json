@@ -1,0 +1,110 @@
+{
+  "method": "fresh independently implemented event-driven game solver, exact k-row equality and induction bridge",
+  "scope": "FIXED-PARAMETER computational proof checks; NOT a uniform symbolic parameter theorem",
+  "expected_total": 10323,
+  "verified_total": 3067,
+  "remaining_total": 7256,
+  "complete": false,
+  "checkpoint_path": "/mnt/data/dcsg_revision_2026-11-20-phase5/artifacts/full_hierarchy_replay.jsonl",
+  "checkpoint_errors": [],
+  "intervals": [
+    {
+      "j": 3,
+      "kind": 0,
+      "A": 14,
+      "passed": 1,
+      "total": 1,
+      "still_to_run": 0
+    },
+    {
+      "j": 3,
+      "kind": 1,
+      "A": 22,
+      "passed": 1,
+      "total": 1,
+      "still_to_run": 0
+    },
+    {
+      "j": 5,
+      "kind": 0,
+      "A": 54,
+      "passed": 12,
+      "total": 12,
+      "still_to_run": 0
+    },
+    {
+      "j": 5,
+      "kind": 1,
+      "A": 86,
+      "passed": 21,
+      "total": 21,
+      "still_to_run": 0
+    },
+    {
+      "j": 7,
+      "kind": 0,
+      "A": 214,
+      "passed": 44,
+      "total": 44,
+      "still_to_run": 0
+    },
+    {
+      "j": 7,
+      "kind": 1,
+      "A": 342,
+      "passed": 80,
+      "total": 80,
+      "still_to_run": 0
+    },
+    {
+      "j": 9,
+      "kind": 0,
+      "A": 854,
+      "passed": 172,
+      "total": 172,
+      "still_to_run": 0
+    },
+    {
+      "j": 9,
+      "kind": 1,
+      "A": 1366,
+      "passed": 314,
+      "total": 314,
+      "still_to_run": 0
+    },
+    {
+      "j": 11,
+      "kind": 0,
+      "A": 3414,
+      "passed": 684,
+      "total": 684,
+      "still_to_run": 0
+    },
+    {
+      "j": 11,
+      "kind": 1,
+      "A": 5462,
+      "passed": 1254,
+      "total": 1254,
+      "still_to_run": 0
+    },
+    {
+      "j": 13,
+      "kind": 0,
+      "A": 13654,
+      "passed": 484,
+      "total": 2732,
+      "still_to_run": 2248
+    },
+    {
+      "j": 13,
+      "kind": 1,
+      "A": 21846,
+      "passed": 0,
+      "total": 5008,
+      "still_to_run": 5008
+    }
+  ],
+  "newly_verified_this_run": 159,
+  "elapsed_seconds_this_run": 15.039
+}

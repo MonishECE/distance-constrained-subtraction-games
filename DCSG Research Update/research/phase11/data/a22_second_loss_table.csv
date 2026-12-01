@@ -1,0 +1,8 @@
+k,first,second,at_A_plus_k_plus_1
+15,22,38,True
+16,22,40,False
+17,22,40,True
+18,22,64,False
+19,22,66,False
+20,22,52,False
+21,22,52,False

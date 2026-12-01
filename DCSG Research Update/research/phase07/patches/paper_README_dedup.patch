@@ -1,0 +1,7 @@
+--- a/paper/README.md
++++ b/paper/README.md
+@@ -2,5 +2,3 @@
+ 
+ Compile twice with pdfLaTeX to resolve references. Single-file equivalents are in `../overleaf/`. The LaTeX sources are authoritative; compile them to produce PDFs.
+-
+-Compile twice with pdfLaTeX to resolve references. Single-file equivalents are in `../overleaf/`. The LaTeX sources are authoritative; compile them to produce PDFs.

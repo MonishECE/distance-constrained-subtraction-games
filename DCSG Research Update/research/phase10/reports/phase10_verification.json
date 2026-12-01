@@ -1,0 +1,711 @@
+{
+  "test_suite": "phase10 first-loss",
+  "direct_solver_k_values": 43,
+  "universal_direct_rows": 241,
+  "small_universal_runs": 7,
+  "small_positive_pairs": 111,
+  "sharp_small_boundaries": 6,
+  "symbolic_integer_groups_checked": 300,
+  "higher_regime_cases": 96,
+  "higher_regime_results": [
+    {
+      "j": 3,
+      "kind": 0,
+      "A": 14,
+      "k": 10,
+      "first_loss": 14
+    },
+    {
+      "j": 3,
+      "kind": 0,
+      "A": 14,
+      "k": 11,
+      "first_loss": 14
+    },
+    {
+      "j": 3,
+      "kind": 0,
+      "A": 14,
+      "k": 13,
+      "first_loss": 14
+    },
+    {
+      "j": 3,
+      "kind": 0,
+      "A": 14,
+      "k": 9,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 3,
+      "kind": 1,
+      "A": 22,
+      "k": 15,
+      "first_loss": 22
+    },
+    {
+      "j": 3,
+      "kind": 1,
+      "A": 22,
+      "k": 18,
+      "first_loss": 22
+    },
+    {
+      "j": 3,
+      "kind": 1,
+      "A": 22,
+      "k": 21,
+      "first_loss": 22
+    },
+    {
+      "j": 3,
+      "kind": 1,
+      "A": 22,
+      "k": 14,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 3,
+      "kind": 2,
+      "A": 30,
+      "k": 26,
+      "first_loss": 30
+    },
+    {
+      "j": 3,
+      "kind": 2,
+      "A": 30,
+      "k": 27,
+      "first_loss": 30
+    },
+    {
+      "j": 3,
+      "kind": 2,
+      "A": 30,
+      "k": 29,
+      "first_loss": 30
+    },
+    {
+      "j": 3,
+      "kind": 2,
+      "A": 30,
+      "k": 25,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 5,
+      "kind": 0,
+      "A": 54,
+      "k": 42,
+      "first_loss": 54
+    },
+    {
+      "j": 5,
+      "kind": 0,
+      "A": 54,
+      "k": 47,
+      "first_loss": 54
+    },
+    {
+      "j": 5,
+      "kind": 0,
+      "A": 54,
+      "k": 53,
+      "first_loss": 54
+    },
+    {
+      "j": 5,
+      "kind": 0,
+      "A": 54,
+      "k": 41,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 5,
+      "kind": 1,
+      "A": 86,
+      "k": 58,
+      "first_loss": 86
+    },
+    {
+      "j": 5,
+      "kind": 1,
+      "A": 86,
+      "k": 71,
+      "first_loss": 86
+    },
+    {
+      "j": 5,
+      "kind": 1,
+      "A": 86,
+      "k": 85,
+      "first_loss": 86
+    },
+    {
+      "j": 5,
+      "kind": 1,
+      "A": 86,
+      "k": 57,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 5,
+      "kind": 2,
+      "A": 118,
+      "k": 106,
+      "first_loss": 118
+    },
+    {
+      "j": 5,
+      "kind": 2,
+      "A": 118,
+      "k": 111,
+      "first_loss": 118
+    },
+    {
+      "j": 5,
+      "kind": 2,
+      "A": 118,
+      "k": 117,
+      "first_loss": 118
+    },
+    {
+      "j": 5,
+      "kind": 2,
+      "A": 118,
+      "k": 105,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 7,
+      "kind": 0,
+      "A": 214,
+      "k": 170,
+      "first_loss": 214
+    },
+    {
+      "j": 7,
+      "kind": 0,
+      "A": 214,
+      "k": 191,
+      "first_loss": 214
+    },
+    {
+      "j": 7,
+      "kind": 0,
+      "A": 214,
+      "k": 213,
+      "first_loss": 214
+    },
+    {
+      "j": 7,
+      "kind": 0,
+      "A": 214,
+      "k": 169,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 7,
+      "kind": 1,
+      "A": 342,
+      "k": 234,
+      "first_loss": 342
+    },
+    {
+      "j": 7,
+      "kind": 1,
+      "A": 342,
+      "k": 287,
+      "first_loss": 342
+    },
+    {
+      "j": 7,
+      "kind": 1,
+      "A": 342,
+      "k": 341,
+      "first_loss": 342
+    },
+    {
+      "j": 7,
+      "kind": 1,
+      "A": 342,
+      "k": 233,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 7,
+      "kind": 2,
+      "A": 470,
+      "k": 426,
+      "first_loss": 470
+    },
+    {
+      "j": 7,
+      "kind": 2,
+      "A": 470,
+      "k": 447,
+      "first_loss": 470
+    },
+    {
+      "j": 7,
+      "kind": 2,
+      "A": 470,
+      "k": 469,
+      "first_loss": 470
+    },
+    {
+      "j": 7,
+      "kind": 2,
+      "A": 470,
+      "k": 425,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 9,
+      "kind": 0,
+      "A": 854,
+      "k": 682,
+      "first_loss": 854
+    },
+    {
+      "j": 9,
+      "kind": 0,
+      "A": 854,
+      "k": 767,
+      "first_loss": 854
+    },
+    {
+      "j": 9,
+      "kind": 0,
+      "A": 854,
+      "k": 853,
+      "first_loss": 854
+    },
+    {
+      "j": 9,
+      "kind": 0,
+      "A": 854,
+      "k": 681,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 9,
+      "kind": 1,
+      "A": 1366,
+      "k": 938,
+      "first_loss": 1366
+    },
+    {
+      "j": 9,
+      "kind": 1,
+      "A": 1366,
+      "k": 1151,
+      "first_loss": 1366
+    },
+    {
+      "j": 9,
+      "kind": 1,
+      "A": 1366,
+      "k": 1365,
+      "first_loss": 1366
+    },
+    {
+      "j": 9,
+      "kind": 1,
+      "A": 1366,
+      "k": 937,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 9,
+      "kind": 2,
+      "A": 1878,
+      "k": 1706,
+      "first_loss": 1878
+    },
+    {
+      "j": 9,
+      "kind": 2,
+      "A": 1878,
+      "k": 1791,
+      "first_loss": 1878
+    },
+    {
+      "j": 9,
+      "kind": 2,
+      "A": 1878,
+      "k": 1877,
+      "first_loss": 1878
+    },
+    {
+      "j": 9,
+      "kind": 2,
+      "A": 1878,
+      "k": 1705,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 11,
+      "kind": 0,
+      "A": 3414,
+      "k": 2730,
+      "first_loss": 3414
+    },
+    {
+      "j": 11,
+      "kind": 0,
+      "A": 3414,
+      "k": 3071,
+      "first_loss": 3414
+    },
+    {
+      "j": 11,
+      "kind": 0,
+      "A": 3414,
+      "k": 3413,
+      "first_loss": 3414
+    },
+    {
+      "j": 11,
+      "kind": 0,
+      "A": 3414,
+      "k": 2729,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 11,
+      "kind": 1,
+      "A": 5462,
+      "k": 3754,
+      "first_loss": 5462
+    },
+    {
+      "j": 11,
+      "kind": 1,
+      "A": 5462,
+      "k": 4607,
+      "first_loss": 5462
+    },
+    {
+      "j": 11,
+      "kind": 1,
+      "A": 5462,
+      "k": 5461,
+      "first_loss": 5462
+    },
+    {
+      "j": 11,
+      "kind": 1,
+      "A": 5462,
+      "k": 3753,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 11,
+      "kind": 2,
+      "A": 7510,
+      "k": 6826,
+      "first_loss": 7510
+    },
+    {
+      "j": 11,
+      "kind": 2,
+      "A": 7510,
+      "k": 7167,
+      "first_loss": 7510
+    },
+    {
+      "j": 11,
+      "kind": 2,
+      "A": 7510,
+      "k": 7509,
+      "first_loss": 7510
+    },
+    {
+      "j": 11,
+      "kind": 2,
+      "A": 7510,
+      "k": 6825,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 13,
+      "kind": 0,
+      "A": 13654,
+      "k": 10922,
+      "first_loss": 13654
+    },
+    {
+      "j": 13,
+      "kind": 0,
+      "A": 13654,
+      "k": 12287,
+      "first_loss": 13654
+    },
+    {
+      "j": 13,
+      "kind": 0,
+      "A": 13654,
+      "k": 13653,
+      "first_loss": 13654
+    },
+    {
+      "j": 13,
+      "kind": 0,
+      "A": 13654,
+      "k": 10921,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 13,
+      "kind": 1,
+      "A": 21846,
+      "k": 15018,
+      "first_loss": 21846
+    },
+    {
+      "j": 13,
+      "kind": 1,
+      "A": 21846,
+      "k": 18431,
+      "first_loss": 21846
+    },
+    {
+      "j": 13,
+      "kind": 1,
+      "A": 21846,
+      "k": 21845,
+      "first_loss": 21846
+    },
+    {
+      "j": 13,
+      "kind": 1,
+      "A": 21846,
+      "k": 15017,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 13,
+      "kind": 2,
+      "A": 30038,
+      "k": 27306,
+      "first_loss": 30038
+    },
+    {
+      "j": 13,
+      "kind": 2,
+      "A": 30038,
+      "k": 28671,
+      "first_loss": 30038
+    },
+    {
+      "j": 13,
+      "kind": 2,
+      "A": 30038,
+      "k": 30037,
+      "first_loss": 30038
+    },
+    {
+      "j": 13,
+      "kind": 2,
+      "A": 30038,
+      "k": 27305,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 15,
+      "kind": 0,
+      "A": 54614,
+      "k": 43690,
+      "first_loss": 54614
+    },
+    {
+      "j": 15,
+      "kind": 0,
+      "A": 54614,
+      "k": 49151,
+      "first_loss": 54614
+    },
+    {
+      "j": 15,
+      "kind": 0,
+      "A": 54614,
+      "k": 54613,
+      "first_loss": 54614
+    },
+    {
+      "j": 15,
+      "kind": 0,
+      "A": 54614,
+      "k": 43689,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 15,
+      "kind": 1,
+      "A": 87382,
+      "k": 60074,
+      "first_loss": 87382
+    },
+    {
+      "j": 15,
+      "kind": 1,
+      "A": 87382,
+      "k": 73727,
+      "first_loss": 87382
+    },
+    {
+      "j": 15,
+      "kind": 1,
+      "A": 87382,
+      "k": 87381,
+      "first_loss": 87382
+    },
+    {
+      "j": 15,
+      "kind": 1,
+      "A": 87382,
+      "k": 60073,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 15,
+      "kind": 2,
+      "A": 120150,
+      "k": 109226,
+      "first_loss": 120150
+    },
+    {
+      "j": 15,
+      "kind": 2,
+      "A": 120150,
+      "k": 114687,
+      "first_loss": 120150
+    },
+    {
+      "j": 15,
+      "kind": 2,
+      "A": 120150,
+      "k": 120149,
+      "first_loss": 120150
+    },
+    {
+      "j": 15,
+      "kind": 2,
+      "A": 120150,
+      "k": 109225,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 17,
+      "kind": 0,
+      "A": 218454,
+      "k": 174762,
+      "first_loss": 218454
+    },
+    {
+      "j": 17,
+      "kind": 0,
+      "A": 218454,
+      "k": 196607,
+      "first_loss": 218454
+    },
+    {
+      "j": 17,
+      "kind": 0,
+      "A": 218454,
+      "k": 218453,
+      "first_loss": 218454
+    },
+    {
+      "j": 17,
+      "kind": 0,
+      "A": 218454,
+      "k": 174761,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 17,
+      "kind": 1,
+      "A": 349526,
+      "k": 240298,
+      "first_loss": 349526
+    },
+    {
+      "j": 17,
+      "kind": 1,
+      "A": 349526,
+      "k": 294911,
+      "first_loss": 349526
+    },
+    {
+      "j": 17,
+      "kind": 1,
+      "A": 349526,
+      "k": 349525,
+      "first_loss": 349526
+    },
+    {
+      "j": 17,
+      "kind": 1,
+      "A": 349526,
+      "k": 240297,
+      "first_loss": null,
+      "heap_A_winning": true
+    },
+    {
+      "j": 17,
+      "kind": 2,
+      "A": 480598,
+      "k": 436906,
+      "first_loss": 480598
+    },
+    {
+      "j": 17,
+      "kind": 2,
+      "A": 480598,
+      "k": 458751,
+      "first_loss": 480598
+    },
+    {
+      "j": 17,
+      "kind": 2,
+      "A": 480598,
+      "k": 480597,
+      "first_loss": 480598
+    },
+    {
+      "j": 17,
+      "kind": 2,
+      "A": 480598,
+      "k": 436905,
+      "first_loss": null,
+      "heap_A_winning": true
+    }
+  ],
+  "elapsed_seconds": 2.89,
+  "uniform_theorem_proof": "in docs/FIRST_LOSS_THEOREM.md; tests are not substitutes for proof",
+  "full_starting_template": "not proved for arbitrary parameter j"
+}

@@ -1,0 +1,19 @@
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,15 @@
+ # Distance-Constrained Subtraction Games
+ 
+ Research on impartial take-away games in which consecutive removals must differ by more than a fixed distance.
++
++## Independent audits (2026-11-19)
++
++The supplementary material in `tests/` and `docs/` provides independent
++finite-state checks and a guided review of what remains to prove.
++
++```console
++python tests/independent_b_audit.py
++python tests/independent_hierarchy_audit.py --extended
++python tests/independent_universal_audit.py
++```
++
++The hierarchy checker verifies both endpoints of each of twelve reported intervals, **not** all 10,323 certificate records. The proposed uniform upper-endpoint theorem and an exhaustive originality review remain open. See `docs/CHECKLIST_STATUS.md` for honest completion status.

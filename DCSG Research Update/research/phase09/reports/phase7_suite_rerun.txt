@@ -1,0 +1,6 @@
+PASS tests/run_independent_suite.py 16.0 s
+PASS tests/verify_run_hierarchy_proof.py 1.09 s
+PASS tests/verify_prior_art_parameter_convention.py 0.68 s
+PASS tests/verify_endpoint_candidate_algebra.py 0.78 s
+PASS tests/classify_immediate_periodicity.py 0.79 s
+REPORT /mnt/data/dcsg_phase9/dcsg_phase7_ste100_complete_review/artifacts/phase6/phase6_suite_report.json

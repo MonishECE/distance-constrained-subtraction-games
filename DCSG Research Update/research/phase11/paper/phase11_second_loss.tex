@@ -1,0 +1,148 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathcal{Q}}
+\title{A Uniform Theorem for the Second Losing Heap\\\large Distance-Constrained Subtraction Games: Phase 11}
+\author{Technical research supplement --- proof and verification notes}
+\date{22 November 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The symbolic arguments in this note use two prior results from the project: the Phase 10 first-loss theorem and the established unrestricted-game one-run hierarchy. The new statements do not prove the full periodicity conjecture. A comprehensive novelty review is still required.
+
+\section{Definitions}
+Fix $k\geq 1$ and $m=1$. A player removes $r\in\{1,\dots,\min(k,n)\}$ counters. After the preceding removal $s$, legality requires $|r-s|>1$. The player with no legal move loses. The first removal has no preceding-move restriction.
+
+Write $Q_n(k)$ for the set of preceding removals $s\in[1,k]$ for which the player to move loses with heap $n$. Let $u(v)\in\{0,1\}$ be the indicator that the unrestricted game's $Q_v$ row is nonempty. The established unrestricted row theorem gives
+\[
+ u(v)=1,\ v\geq5\quad\Longrightarrow\quad Q_v(\infty)=[v-1,v+1].
+\]
+For $v\leq k$, the finite row equals the unrestricted row restricted to preceding removals in $[1,k]$.
+
+\section{Two elementary lemmas}
+\begin{lemma}[Second-loss bridge]
+Suppose $A>0$ is the first losing starting heap in $D(k,1)$. Every starting heap $A+1,\dots,A+k$ is winning. At $M=A+k+1$, write $d=k+1-r$ for any first removal $1\leq r\leq k$. If $|d-r|>1$, the next player can remove $d$ and leave the losing heap $A$. If $|d-r|\leq1$, it suffices to find a removal $q\leq k$ with
+\[
+ q\in Q_{A+d-q}(k),\qquad |q-r|>1.
+\]
+If such a $q$ exists for every central pair $(d,r)$, then the second positive losing starting heap is $A+k+1$.
+\end{lemma}
+\begin{proof}
+A losing starting heap has the full row $Q_A(k)=[1,k]$. From $A+h$, the legal removal $h\leq k$ reaches this full losing row. Hence the next $k$ heaps are winning. At $M$, removal $r$ leaves $A+d$. The legal winning reply is $d$ if $|d-r|>1$, and is the specified $q$ otherwise. Every first removal from $M$ loses, so $M$ is losing. Its position is the first possible after $A$.
+\end{proof}
+
+\begin{lemma}[Midpoint reply]
+Put $n=A+d$. Suppose $v=\lfloor n/2\rfloor\leq k$, $u(v)=1$, and $q=\lceil n/2\rceil\leq k$. Then $q\in Q_{n-q}(k)$. If $n$ is odd, one may instead choose $q=\lfloor n/2\rfloor$, provided $u(\lceil n/2\rceil)=1$ and both values are at most $k$. In either case, if $q-r\geq2$, the reply defeats the first removal $r$.
+\end{lemma}
+\begin{proof}
+The remaining heap after $q$ is either $v$ or $v+1$. The removal $q$ differs from that heap by at most one. Its universal full-state row therefore contains $q$. This row agrees with the finite row because the remaining heap and $q$ are at most $k$. Finally, $q-r\geq2$ gives the required removal-distance restriction.
+\end{proof}
+
+For all families below, a central pair satisfies $|k+1-2d|\leq1$. Thus $d\geq(k-1)/2$. For $q\in\{\lfloor(A+d)/2\rfloor,\lceil(A+d)/2\rceil\}$ and $r=k+1-d$,
+\begin{equation}\label{eq:separation}
+ q-r\geq\frac{2A-k-9}{4}\geq\frac{A-8}{4},\qquad (k\leq A-1).
+\end{equation}
+For $A\geq14$, the integer $q-r$ is at least two.
+
+\section{Two complete infinite families}
+\begin{theorem}[Families 0 and 2]
+Let $j\geq3$ be odd and $x=2^j$. In either row of the table, for every integer $k$ in the stated interval, the first two positive losing starting heaps are exactly $A$ and $A+k+1$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Family & $A$ & Proven range of $k$\\
+\midrule
+0 & $(5x+2)/3$ & $(4x-2)/3\leq k\leq A-1$\\
+2 & $(11x+2)/3$ & $(10x-2)/3\leq k\leq A-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Phase 10 proves that $A$ is the first positive losing heap on both ranges. It remains to apply the midpoint reply lemma at $M=A+k+1$.
+
+\textbf{Family 0.} Here $A=(5x+2)/3$, $k_0=(4x-2)/3$, and a central pair has
+\[
+ \frac{2x-1}{3}\leq d\leq \frac{5x+2}{6}.
+\]
+Take $q=\lceil(A+d)/2\rceil$, $v=\lfloor(A+d)/2\rfloor$. Exact endpoint arithmetic gives
+\[
+ \frac{7x-2}{6}\leq v\leq\frac{5x}{4}.
+\]
+The established same-group family-1 universal one-run starts at $c_1=(11x+8)/12$ and ends before $a_1=(4x+1)/3$. The required endpoint comparisons are
+\[
+ \frac{7x-2}{6}-c_1=\frac{x-4}{4}\geq0,\qquad
+ (a_1-1)-\frac{5x}{4}=\frac{x-8}{12}\geq0.
+\]
+Thus $u(v)=1$. Further, $d\leq(k+2)/2$, so $2(A+d)\leq2A+k+2$. Since
+\[
+ 3k_0-2A-2=\frac{2x-16}{3}\geq0,
+\]
+and $k\geq k_0$, we have $A+d\leq2k$. Therefore $q,v\leq k$. The separation inequality \eqref{eq:separation} gives $q-r\geq2$. The bridge lemma proves the result.
+
+\textbf{Family 2.} Here $A=(11x+2)/3$, $k_0=(10x-2)/3$, and
+\[
+ \frac{5x-1}{3}\leq d\leq\frac{11x+2}{6}.
+\]
+At the smallest possible $d$, we have $k=k_0$ and the odd heap
+\[
+ n=A+d=\frac{16x+1}{3}.
+\]
+Choose the lower midpoint $q=(8x-1)/3$. Its child heap is $(8x+2)/3$, the start of the family-0 universal one-run at group $j+2$.
+
+For every other central pair choose the upper midpoint $q=\lceil n/2\rceil$. Its child $v=\lfloor n/2\rfloor$ satisfies
+\[
+ \frac{8x+2}{3}\leq v\leq\frac{11x}{4}
+ \leq\frac{10x-2}{3}=a_{0,j+2}-1.
+\]
+The last inequality follows from $(7x-8)/12\geq0$. Therefore $u(v)=1$ for every case. Every chosen midpoint obeys
+\[
+ q\leq\frac{11x}{4}+1\leq\frac{10x-2}{3}=k_0\leq k,
+\]
+where the second gap equals $(7x-20)/12\geq0$. The child is also at most $k$. Finally \eqref{eq:separation} gives $q-r\geq2$. Apply the bridge lemma.
+\end{proof}
+
+\section{A partial third-family result}
+\begin{theorem}[Family 1, lower subinterval]
+Let $j\geq5$ be odd and $x=2^j$. Set $A=(8x+2)/3$. For
+\[
+ \frac{11x-4}{6}\leq k\leq2x-3,
+\]
+the first two positive losing heaps are $A$ and $A+k+1$.
+\end{theorem}
+\begin{proof}
+The first-loss theorem supplies $A$. For each central pair take $q=\lceil(A+d)/2\rceil$ and $v=\lfloor(A+d)/2\rfloor$. The endpoint calculation gives
+\[
+ \frac{43x-8}{24}\leq v\leq\frac{11x-4}{6}.
+\]
+This interval lies inside the established same-group family-2 one-run $[(5x+2)/3,(11x+2)/6)$, because its lower-end gap is $(x-8)/8\geq0$. If $k_0=(11x-4)/6$, then
+\[
+ 3k_0-2A-2=\frac{x-32}{6}\geq0.
+\]
+As above, this gives $A+d\leq2k$ and $q,v\leq k$. The separation bound \eqref{eq:separation} supplies $q-r\geq2$. Apply the bridge lemma.
+\end{proof}
+
+\section{Examples, limits, and reproducibility}
+For $j=3$, family 0 gives $A=14$ and $k=10,11,12,13$. The corresponding second losses are $25,26,27,28$. At $k=11$, the sole central first removal from heap 26 is $r=6$. It leaves heap 20. The next player removes $q=10$, leaves heap 10, and wins because $10\in Q_{10}(11)=[9,11]$ and $|10-6|=4>1$.
+
+A second small example is $A=22$. For $15\leq k\leq17$, the Phase 10 row bound shows that at heap 20 the only removal reaching a losing child is 10. Thus $Q_{20}(k)=[9,11]$. At $k=15$, the sole central pair is $d=r=8$. From heap $22+8=30$ the next player removes 10 and leaves heap 20. At $k=17$, the central pair is $d=r=9$, and removing 11 from heap 31 leaves heap 20. Both moves differ from the preceding removal by two and prove the second-loss formula for these two parameters.
+
+The third family's full first-loss interval does not always satisfy this theorem. At $A=22,k=16$, heap $39=A+k+1$ is winning. The first two positive losing heaps are $22,40$. At $A=86,k=80$, heap $167=A+k+1$ is also winning.
+
+\textbf{Limits.} None of these results implies a repeated period, a complete three-residue formula, or a uniform upper-endpoint equation. The originality of these deductions remains unverified.
+
+\textbf{Reproduction.} Execute \texttt{python tests/test\_second\_loss.py}. The program compares explicit state-set computations with an independent event-based solver. It then checks complete small regimes and many larger midpoint witnesses. The exact counts and negative controls are saved in \texttt{reports/verification.json}. The proof above does not depend on the numerical tests.
+\section{A spacing lemma and the next open theorem}
+\begin{lemma}[Spacing of losing starting heaps]
+For any fixed $k$, consecutive losing starting heaps differ by at least $k+1$.
+\end{lemma}
+\begin{proof}
+If the starting heap $P$ is losing, every state in $Q_P(k)$ is losing. From each heap $P+h$, $1\leq h\leq k$, the first player can remove $h$ and leave the losing heap $P$. Thus all of these $k$ heaps are winning.
+\end{proof}
+
+In the two full families, the third positive losing heap is therefore at least $A+2k+2$. For family 0, a finite scan of 232 parameter pairs through $j=9$ found equality. This is a \emph{conjecture} for the infinite family. The analogous equality fails for family 2: at $A=30,k=26$ the first three positive losses are $30,57,87$, not $30,57,84$. Even three correctly placed losses do not prove a full period.
+\end{document}

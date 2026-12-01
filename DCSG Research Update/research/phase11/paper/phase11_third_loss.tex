@@ -1,0 +1,150 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathcal Q}
+\title{The Third Losing Heap in an Infinite Parameter Family\\\large Phase 11: A Diagonal Full-State Row Theorem}
+\author{Technical research supplement: independent proof and validation}
+\date{22 November 2026}
+\begin{document}
+\maketitle
+\textbf{Status.} The theorems in this note are symbolic deductions from the project's prior first-loss theorem and the proved universal run hierarchy. These statements do not prove the whole periodicity conjecture. Their originality relative to published work is not established.
+
+\section{Set-up and imported facts}
+Fix the game $D(k,1)$. After a removal $s$, the next removal $r$ must satisfy $|r-s|>1$. A state with no legal move loses. For each heap $n$, let $Q_n(k)$ be the set of preceding removals $s\in[1,k]$ for which the state is losing. Put
+\[
+ B_n=\{r\in[1,\min(k,n)]:r\in Q_{n-r}(k)\}.
+\]
+If $B_n=\varnothing$, the row $Q_n(k)$ is full. Otherwise, the exact row recurrence is
+\begin{equation}\label{eq:row}
+Q_n(k)=\left[\max(1,\max B_n-1),\ \min(k,\min B_n+1)\right],
+\end{equation}
+with the usual empty-interval convention.
+
+For odd $j\geq3$, set
+\[
+x=2^j,\quad A=\frac{5x+2}{3},\quad k_0=\frac{4x-2}{3},\quad
+c_1=\frac{11x+8}{12},\quad a_1=\frac{4x+1}{3}.
+\]
+The already proved universal run hierarchy gives a one-run $[c_1,a_1-1]$ and the next zero-run $[a_1,A-1]$. For $v\geq5$ and $v\leq k$, if the universal indicator $u(v)=1$, then $Q_v(k)=[v-1,v+1]\cap[1,k]$; if $u(v)=0$, then $Q_v(k)$ is empty.
+
+The Phase 10 first-loss theorem gives, for every $k_0\leq k\leq A-1$:
+\begin{enumerate}[noitemsep,topsep=0pt]
+\item $A$ is the first positive losing starting heap, so $Q_A(k)=[1,k]$.
+\item For $k<v<A$, a nonempty $Q_v(k)$ has upper endpoint at most $\lceil v/2\rceil+1$. This follows from the earlier proof that every winning removal at such a heap is a midpoint removal.
+\end{enumerate}
+The Phase 11 second-loss theorem also gives the second positive losing heap $B=A+k+1$.
+
+\section{A central band of empty rows}
+\begin{lemma}[Central empty band]\label{lem:gap}
+For every integer $k_0\leq k\leq A-1$ and every integer
+\[
+\frac{x}{2}\leq t\leq\frac{5x}{8}+1,
+\]
+we have $Q_{A+t}(k)=\varnothing$.
+\end{lemma}
+\begin{proof}
+At heap $n=A+t$, removal $t$ reaches the losing row at $A$. Thus $t\in B_n$. Let $q=\lceil n/2\rceil$ and $v=\lfloor n/2\rfloor$. The lower endpoint gives
+\[
+ v\geq\frac{13x-2}{12}\geq c_1,\qquad
+ \frac{13x-2}{12}-c_1=\frac{x-5}{6}\geq0.
+\]
+The upper endpoint gives
+\[
+ n\leq A+\frac{5x}{8}+1=\frac{55x+40}{24}\leq2k_0,
+\quad 2k_0-\frac{55x+40}{24}=\frac{3(x-8)}8\geq0.
+\]
+Therefore $q,v\leq k_0\leq k$ and $v\leq k_0=a_1-1$. The universal one-run shows $u(v)=1$, so $q\in B_n$. Moreover,
+\[
+ q-t\geq\frac{A-t}{2}\geq\frac{25x-8}{48}\geq4.
+\]
+The two winning removals $t$ and $q$ are more than two apart. The recurrence \eqref{eq:row} therefore makes $Q_{A+t}(k)$ empty.
+\end{proof}
+
+\section{A diagonal row strip}
+\begin{lemma}[Diagonal full-state strip]\label{lem:stripe}
+For every $k_0\leq k\leq A-1$ and every integer
+\[
+ x\leq h\leq\min\left(k,\frac{5x}{4}+1\right),
+\]
+we have
+\[
+\boxed{\ Q_{A+h}(k)=[h-1,\min(k,h+1)]\ }.
+\]
+\end{lemma}
+\begin{proof}
+At $n=A+h$, removal $h$ reaches the full losing row at $A$, so $h\in B_n$. Suppose another removal $r$ belongs to $B_n$.
+
+If $r<h$, put $t=h-r$. The row at $A+t$ is contained in $[t-1,t+1]$, since the move $t$ reaches $A$. Membership of $r$ forces $|r-t|\leq1$. Therefore
+\[
+ \frac{x}{2}\leq t\leq\frac{5x}{8}+1.
+\]
+This contradicts Lemma \ref{lem:gap}, which says that row is empty.
+
+If $r>h$, the child heap $v=A+h-r$ satisfies $h+1\leq v<A$. First assume $v\leq k$. If $r\in Q_v(k)$, the universal row forces $u(v)=1$ and $|r-v|\leq1$. Since $n=r+v$, this implies
+\[
+ \left\lceil\frac{n-1}{2}\right\rceil\leq v\leq
+ \left\lfloor\frac{n+1}{2}\right\rfloor.
+\]
+But $n\geq A+x=2a_1$, and
+\[
+ n\leq A+\frac{5x}{4}+1\leq2A-3,
+ \qquad (2A-3)-(A+5x/4+1)=\frac{5x-40}{12}\geq0.
+\]
+Thus $a_1\leq v\leq A-1$, a universal zero-run, contradicting $u(v)=1$.
+
+Finally assume $v>k$. The pre-first-loss row bound gives
+\[
+ r\leq\left\lceil\frac{v}{2}\right\rceil+1
+ \leq\frac A2+1\leq x.
+\]
+The last comparison is equivalent to $x\geq8$. It contradicts $r>h\geq x$.
+
+No removal besides $h$ belongs to $B_n$. Apply \eqref{eq:row} to $B_n=\{h\}$.
+\end{proof}
+
+\section{The exact third losing heap}
+\begin{theorem}[Three positive losing heaps in family 0]\label{thm:third}
+For every odd $j\geq3$ and every integer
+\[
+\frac{4\cdot2^j-2}{3}\leq k\leq\frac{5\cdot2^j+2}{3}-1,
+\]
+the first three positive losing starting heaps are exactly
+\[
+\boxed{\ A,\qquad A+k+1,\qquad A+2k+2\ }.
+\]
+\end{theorem}
+\begin{proof}
+The first two values are established by the earlier theorems. Put $B=A+k+1$. Since $B$ is losing, the next $k$ starting heaps are winning. Thus the third losing heap cannot occur before $C=B+k+1=A+2k+2$.
+
+For a first removal $r$ at heap $C$, define $d=k+1-r$. If $|r-d|>1$, the next player removes $d$ and leaves the losing heap $B$. It remains to handle $|r-d|\leq1$. Set
+\[
+ m=k+1+d,\qquad q=\left\lceil\frac m2\right\rceil,
+ \qquad h=\left\lfloor\frac m2\right\rfloor.
+\]
+The central-pair bounds give
+\[
+2x\leq m\leq\frac{5x+2}{2}
+\quad\Longrightarrow\quad x\leq h\leq\frac{5x}{4}.
+\]
+Also $d\leq(k+2)/2$ implies $m\leq(3k+4)/2\leq2k$ for $k\geq10$. Hence $q\leq k$, $h\leq k$, and Lemma \ref{lem:stripe} applies.
+
+The remaining heap after the first removal is $B+d=A+m$. Removing $q$ leaves $A+h$. Since $q\in\{h,h+1\}$, the diagonal strip shows $q\in Q_{A+h}(k)$. The distance condition holds because
+\[
+ q-r\geq\frac{3d-k-1}{2}\geq\frac{k-5}{4}\geq\frac54,
+\]
+and the integer $q-r$ is therefore at least two. Thus the next player always has a legal winning reply. Heap $C$ is losing, and it is the third positive losing heap.
+\end{proof}
+
+\section{Examples and limits}
+At $j=3$, $A=14$ and $k=11$, the first three positive losing heaps are $14,26,38$. At heap 38, first removal 6 leaves heap 32. The next player removes 9 and leaves heap 23. The diagonal row is $Q_{23}(11)=[8,10]$, so the reply wins.
+
+At $j=5$, $A=54$, $k=42$, the first three positive losses are $54,97,140$.
+
+\textbf{Not established:} This theorem does not prove the fourth losing heap or a full period. The analogous third-loss equality fails in family 2: at $A=30,k=26$, the third positive loss is 87, not 84. The full originality review is also incomplete.
+
+\textbf{Independent verification:} Run \texttt{python tests/test\_third\_family0.py}. The program checks exact rows by two different methods on small cases. It also checks 13,518 central empty rows and 26,561 diagonal rows across the tested groups. These finite tests are not used in the symbolic proof.
+\end{document}

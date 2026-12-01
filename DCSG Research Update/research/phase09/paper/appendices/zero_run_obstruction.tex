@@ -1,0 +1,117 @@
+\section{Uniform zero-run exclusion at the first restricted heap}
+\label{sec:zero-run-exclusion}
+
+Consider the game $D(k,1)$ under normal play. Let $r(t)$ be the
+universal-game indicator that its full-state losing row is nonempty.
+Write $P_0(n;k)$ if an unrestricted starting heap $n$ is losing for the
+finite game with maximum removal $k$. We use the first-restricted-heap
+identities established separately:
+\begin{align}
+ P_0(2t;2t-1)&\iff r(t)=0,\\
+ P_0(2t+1;2t)&\iff r(t)=r(t+1)=0
+ \qquad(t\ge5).
+\end{align}
+
+\begin{theorem}[Exact zero-run obstruction]
+\label{thm:zero-run-obstruction}
+Suppose $5\le a\le b$ and $r(t)=0$ for all $a\le t\le b$.
+Then every integer $k$ with $2a-1\le k\le2b-1$ satisfies
+$P_0(k+1;k)$. Conversely, for $k\ge9$, every losing first restricted
+heap $k+1$ arises from an interval of this form, where $[a,b]$ is a
+maximal zero-run of $r$.
+\end{theorem}
+\begin{proof}
+For odd $k=2t-1$, the first identity makes $k+1$ losing
+exactly when $r(t)=0$. This covers the odd integers between
+$2a-1$ and $2b-1$. For even $k=2t$, the second identity makes
+$k+1$ losing exactly when $r(t)=r(t+1)=0$. This covers the even
+integers between $2a$ and $2b-2$. Their union is the claimed
+consecutive interval. Both identities also show that any losing
+first restricted heap belongs to the interval associated with a
+maximal zero-run.
+\end{proof}
+
+\begin{corollary}[Exclusion of a three-residue template]
+\label{cor:zero-run-template}
+Let $A>k+1$ and $k\ge9$. If $k$ lies in a zero-run obstruction
+interval, the proposed formula
+\[
+ P_0(n;k)\iff n\bmod (2k+A+2)\in\{0,A,k+A+1\}
+\]
+is false at $n=k+1$.
+\end{corollary}
+\begin{proof}
+Because $0<k+1<A$, the residue of $k+1$ modulo the proposed
+period is not among the three listed residues. The template
+therefore predicts a winning position. Theorem~\ref{thm:zero-run-obstruction}
+shows the position is losing.
+\end{proof}
+
+\paragraph{Fast counting.}
+Let $V(t)=(r(t),r(t+1))$. The universal recurrence yields
+\[
+ V(2t)=(1-a,1-\max\{a,b\}),\qquad
+ V(2t+1)=(1-\max\{a,b\},1-b),\quad V(t)=(a,b).
+\]
+Every $t\ge5$ has one ancestor in $\{5,6,7,8,9\}$ under
+repeated division by two. Thus a four-state digit program can count
+all rejected $k$ up to any given bound without generating the
+finite-game rows. The implementation in
+\texttt{tests/test\_zero\_run\_obstruction.py} uses at most
+$O((\log A)^2)$ arithmetic operations for a fixed input $A$,
+with integer counters of $O(\log A)$ bits. Direct comparisons
+check the formula for small parameters.
+
+\paragraph{Scope.}
+This is a necessary obstruction. It does not prove the proposed
+starting-position formula for any parameter that passes the test.
+It does not establish a uniform upper-endpoint theorem.
+The present derivation has not undergone a complete literature
+originality review.
+
+\begin{theorem}[Uniform number of first-heap exclusions]
+\label{thm:zero-run-count}
+For odd $j\ge3$, set $A_j=(2+8\cdot2^j)/3$.
+The number of integers $k$ in $[9,A_j-2]$ with $P_0(k+1;k)$ equals
+\[
+\boxed{F_j=2^j-\frac{j+9}{2}.}
+\]
+\end{theorem}
+\begin{proof}
+Set $T_j=A_j/2-1=(4\cdot2^j-2)/3$. For $j=3$,
+$T_3=10$. The only zero-runs in $[5,10]$ are $[5,5]$ and
+$[7,7]$. By Theorem~\ref{thm:zero-run-obstruction}, $F_3=2$.
+
+For odd $j\ge5$, the universal run-hierarchy formulas give
+$G_{j-2,2}+L_{j-2,2}-1=T_j$. Thus $T_j$ is the right
+endpoint of a maximal run of ones. In passing from $T_j$ to
+$T_{j+2}$, exactly three new maximal zero-runs occur. The
+universal run hierarchy gives their lengths as
+\[
+\ell_1=\frac{2^j+1}{3},\quad
+\ell_2=\frac{5\cdot2^{j-1}+1}{3},\quad
+\ell_3=\frac{2^j+1}{3}.
+\]
+Each complete zero-run of length $\ell$ contributes
+$2\ell-1$ excluded move limits. Therefore
+\[
+F_{j+2}-F_j
+=2(\ell_1+\ell_2+\ell_3)-3
+=3\cdot2^j-1.
+\]
+Induction from $F_3=2$ gives
+$F_j=2^j-(j+9)/2$ for every odd $j\ge3$.
+\end{proof}
+
+\begin{corollary}[Asymptotic fraction of rejected move limits]
+Along the odd group indices,
+\[
+\lim_{j\to\infty}\frac{F_j}{A_j-10}=\frac38.
+\]
+This is the fraction rejected by the first-heap obstruction,
+not a density of losing starting heaps.
+\end{corollary}
+\begin{proof}
+Substitute the closed forms for $F_j$ and $A_j$ and divide
+the numerator and denominator by $2^j$.
+\end{proof}

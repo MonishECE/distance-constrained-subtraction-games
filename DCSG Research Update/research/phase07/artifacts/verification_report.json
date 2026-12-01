@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-19",
+  "purpose": "independent reproducibility audit (not complete GitHub clone)",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "runs": [
+    {
+      "command": "python tests/independent_b_audit.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.965,
+      "stdout": "small independent direct/interval cross-checks: 72\nTheorem B finite window+bridge checks: 21\nfirst adjacent-template mismatches: {57: 58, 79: 492}\nPASS; independent finite checks, not a new parameter-uniform proof\n",
+      "stderr": ""
+    },
+    {
+      "command": "python tests/independent_hierarchy_audit.py --extended",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 1.377,
+      "stdout": "Independent small cross-checks: 72\nPASS j=3 type=0 {'k': 11, 'A': 14, 'p': 38, 't': 17, 'bridge': 65, 'seconds': 0.0}\nPASS j=3 type=1 {'k': 17, 'A': 22, 'p': 58, 't': 15, 'bridge': 89, 'seconds': 0.0}\nPASS j=5 type=0 {'k': 42, 'A': 54, 'p': 140, 't': 111, 'bridge': 292, 'seconds': 0.0}\nPASS j=5 type=0 {'k': 53, 'A': 54, 'p': 162, 't': 0, 'bridge': 214, 'seconds': 0.0}\nPASS j=5 type=1 {'k': 58, 'A': 86, 'p': 204, 't': 58, 'bridge': 319, 'seconds': 0.0}\nPASS j=5 type=1 {'k': 78, 'A': 86, 'p': 244, 't': 0, 'bridge': 321, 'seconds': 0.001}\nPASS j=7 type=0 {'k': 170, 'A': 214, 'p': 556, 't': 444, 'bridge': 1169, 'seconds': 0.001}\nPASS j=7 type=0 {'k': 213, 'A': 214, 'p': 642, 't': 0, 'bridge': 854, 'seconds': 0.001}\nPASS j=7 type=1 {'k': 234, 'A': 342, 'p': 812, 't': 234, 'bridge': 1279, 'seconds': 0.002}\nPASS j=7 type=1 {'k': 313, 'A': 342, 'p': 970, 't': 0, 'bridge': 1282, 'seconds': 0.002}\nPASS j=9 type=0 {'k': 682, 'A': 854, 'p': 2220, 't': 1361, 'bridge': 4262, 'seconds': 0.007}\nPASS j=9 type=0 {'k': 853, 'A': 854, 'p': 2562, 't': 0, 'bridge': 3414, 'seconds': 0.006}\nPASS j=9 type=1 {'k': 938, 'A': 1366, 'p': 3244, 't': 938, 'bridge': 5119, 'seconds': 0.008}\nPASS j=9 type=1 {'k': 1251, 'A': 1366, 'p': 3870, 't': 0, 'bridge': 5120, 'seconds': 0.009}\nPASS j=11 type=0 {'k': 2730, 'A': 3414, 'p': 8876, 't': 5457, 'bridge': 17062, 'seconds': 0.026}\nPASS j=11 type=0 {'k': 3413, 'A': 3414, 'p': 10242, 't': 0, 'bridge': 13654, 'seconds': 0.024}\nPASS j=11 type=1 {'k': 3754, 'A': 5462, 'p': 12972, 't': 3754, 'bridge': 20479, 'seconds': 0.033}\nPASS j=11 type=1 {'k': 5007, 'A': 5462, 'p': 15478, 't': 0, 'bridge': 20484, 'seconds': 0.037}\nPASS j=13 type=0 {'k': 10922, 'A': 13654, 'p': 35500, 't': 21841, 'bridge': 68262, 'seconds': 0.086}\nPASS j=13 type=0 {'k': 13653, 'A': 13654, 'p': 40962, 't': 0, 'bridge': 54614, 'seconds': 0.092}\nPASS j=13 type=1 {'k': 15018, 'A': 21846, 'p': 51884, 't': 15018, 'bridge': 81919, 'seconds': 0.121}\nPASS j=13 type=1 {'k': 20025, 'A': 21846, 'p': 61898, 't': 0, 'bridge': 81922, 'seconds': 0.141}\nPASS; exact independent certified sampled pairs: 22\nNOTE: not an independent audit of ALL 10,323 published certificate records.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python tests/independent_boundary_audit.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.712,
+      "stdout": "PASS A=   54 k=   41, first failure n=42\nPASS A=   54 k=   54, first failure n=54\nPASS A=   86 k=   57, first failure n=58\nPASS A=   86 k=   79, first failure n=492\nPASS A=  214 k=  169, first failure n=170\nPASS A=  214 k=  214, first failure n=214\nPASS A=  342 k=  233, first failure n=234\nPASS A=  342 k=  314, first failure n=1314\nPASS A=  854 k=  681, first failure n=682\nPASS A=  854 k=  854, first failure n=854\nPASS A= 1366 k=  937, first failure n=938\nPASS A= 1366 k= 1252, first failure n=5238\nPASS A= 3414 k= 2729, first failure n=2730\nPASS A= 3414 k= 3414, first failure n=3414\nPASS A= 5462 k= 3753, first failure n=3754\nPASS A= 5462 k= 5008, first failure n=20942\nPASS A=13654 k=10921, first failure n=10922\nPASS A=13654 k=13654, first failure n=13654\nPASS A=21846 k=15017, first failure n=15018\nPASS A=21846 k=20026, first failure n=83746\nPASS: 20 independent adjacent-template falsifications\n",
+      "stderr": ""
+    },
+    {
+      "command": "python tests/independent_universal_audit.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.637,
+      "stdout": "universal recurrence and run checks: (3000, 12)\nno-next-move family parameter checks: 12\nPASS: independent tests, not a new symbolic proof\n",
+      "stderr": ""
+    },
+    {
+      "command": "python figures/generate_figures.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 1.84,
+      "stdout": "Generated six figures into /mnt/data/dcsg_revision_2026-11-19/figures\n",
+      "stderr": ""
+    }
+  ],
+  "latex_compiled_twice": true,
+  "verified_outputs": {
+    "artifacts/technical_supplement.pdf": {
+      "size_bytes": 257766,
+      "sha256": "e54d25f03f7c4fd44d5c19708e4eecf2a17fe5030e463e049b97e794c38fa478"
+    },
+    "figures/fig_01_legal_moves.png": {
+      "size_bytes": 33421,
+      "sha256": "e568ab2fffadd02e5ada43c68919d5da346ee5d97bd416877f5eb551d19b9644"
+    },
+    "figures/fig_02_p_state_grid.png": {
+      "size_bytes": 47894,
+      "sha256": "6b8fd4d92fa0d94f6b5bc90f96dc9e302cfb105c86ff74fd63a808b2b6831146"
+    },
+    "figures/fig_03_periodicity.png": {
+      "size_bytes": 44616,
+      "sha256": "931be55c1f1624d6ac76536351eb279b4460a5859480f45ceb6252bf53424e08"
+    },
+    "figures/fig_04_parameter_intervals.png": {
+      "size_bytes": 117402,
+      "sha256": "fd44540baa1b340e335f0dd1f318544196f5591c246b328baea829f3fcf91f74"
+    },
+    "figures/fig_05_universal_recursion.png": {
+      "size_bytes": 48797,
+      "sha256": "7f49cb4e3eea3c45c5a1d3926774ce0df496cfecb954fa67585e5772bebb0fa8"
+    },
+    "figures/fig_06_evidence_status.png": {
+      "size_bytes": 83345,
+      "sha256": "314b4c3b4d4962e64ff19954c05f5e8b88260aa8ee62f7e49dfb0dab689b362e"
+    }
+  }
+}

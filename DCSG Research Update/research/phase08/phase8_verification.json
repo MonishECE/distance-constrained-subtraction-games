@@ -1,0 +1,385 @@
+{
+  "version": "phase8-2026-11-19",
+  "first_heap_test_output": "PASS: exact Q_(k+1) for 2992 values k=9..3000\nPASS: independent direct-Boolean check for k=9..35\nExample A=21846: forbidden first-heap candidates in k=9..A-2: 8181\nFirst 12 rejected k: [9, 13, 21, 22, 23, 24, 25, 29, 30, 31, 32, 33]",
+  "boundary_groups_tested": [
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25
+  ],
+  "finite_boundary_records": [
+    {
+      "j": 7,
+      "k": 313,
+      "A": 342,
+      "u": 86,
+      "p": 970,
+      "N": 1312,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        86
+      ],
+      "P_reaching_at_p_plus_h": [
+        85,
+        171
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 7,
+      "k": 314,
+      "A": 342,
+      "u": 86,
+      "p": 972,
+      "N": 1314,
+      "first_mismatch": 1314,
+      "P_reaching_at_p_plus_u": [
+        86,
+        200,
+        201
+      ],
+      "P_reaching_at_p_plus_h": [
+        171
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 9,
+      "k": 1251,
+      "A": 1366,
+      "u": 342,
+      "p": 3870,
+      "N": 5236,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        342
+      ],
+      "P_reaching_at_p_plus_h": [
+        341,
+        683
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 9,
+      "k": 1252,
+      "A": 1366,
+      "u": 342,
+      "p": 3872,
+      "N": 5238,
+      "first_mismatch": 5238,
+      "P_reaching_at_p_plus_u": [
+        342,
+        798
+      ],
+      "P_reaching_at_p_plus_h": [
+        683
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 11,
+      "k": 5007,
+      "A": 5462,
+      "u": 1366,
+      "p": 15478,
+      "N": 20940,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        1366
+      ],
+      "P_reaching_at_p_plus_h": [
+        1365,
+        2731
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 11,
+      "k": 5008,
+      "A": 5462,
+      "u": 1366,
+      "p": 15480,
+      "N": 20942,
+      "first_mismatch": 20942,
+      "P_reaching_at_p_plus_u": [
+        1366,
+        3187,
+        3188
+      ],
+      "P_reaching_at_p_plus_h": [
+        2731
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 13,
+      "k": 20025,
+      "A": 21846,
+      "u": 5462,
+      "p": 61898,
+      "N": 83744,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        5462
+      ],
+      "P_reaching_at_p_plus_h": [
+        5461,
+        10923
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 13,
+      "k": 20026,
+      "A": 21846,
+      "u": 5462,
+      "p": 61900,
+      "N": 83746,
+      "first_mismatch": 83746,
+      "P_reaching_at_p_plus_u": [
+        5462,
+        12744,
+        12745
+      ],
+      "P_reaching_at_p_plus_h": [
+        10923
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 15,
+      "k": 80099,
+      "A": 87382,
+      "u": 21846,
+      "p": 247582,
+      "N": 334964,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        21846
+      ],
+      "P_reaching_at_p_plus_h": [
+        21845,
+        43691
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 15,
+      "k": 80100,
+      "A": 87382,
+      "u": 21846,
+      "p": 247584,
+      "N": 334966,
+      "first_mismatch": 334966,
+      "P_reaching_at_p_plus_u": [
+        21846,
+        50974
+      ],
+      "P_reaching_at_p_plus_h": [
+        43691
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 17,
+      "k": 320399,
+      "A": 349526,
+      "u": 87382,
+      "p": 990326,
+      "N": 1339852,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        87382
+      ],
+      "P_reaching_at_p_plus_h": [
+        87381,
+        174763
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 17,
+      "k": 320400,
+      "A": 349526,
+      "u": 87382,
+      "p": 990328,
+      "N": 1339854,
+      "first_mismatch": 1339854,
+      "P_reaching_at_p_plus_u": [
+        87382,
+        203891,
+        203892
+      ],
+      "P_reaching_at_p_plus_h": [
+        174763
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 19,
+      "k": 1281593,
+      "A": 1398102,
+      "u": 349526,
+      "p": 3961290,
+      "N": 5359392,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        349526
+      ],
+      "P_reaching_at_p_plus_h": [
+        349525,
+        699051
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 19,
+      "k": 1281594,
+      "A": 1398102,
+      "u": 349526,
+      "p": 3961292,
+      "N": 5359394,
+      "first_mismatch": 5359394,
+      "P_reaching_at_p_plus_u": [
+        349526,
+        815560,
+        815561
+      ],
+      "P_reaching_at_p_plus_h": [
+        699051
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 21,
+      "k": 5126371,
+      "A": 5592406,
+      "u": 1398102,
+      "p": 15845150,
+      "N": 21437556,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        1398102
+      ],
+      "P_reaching_at_p_plus_h": [
+        1398101,
+        2796203
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 21,
+      "k": 5126372,
+      "A": 5592406,
+      "u": 1398102,
+      "p": 15845152,
+      "N": 21437558,
+      "first_mismatch": 21437558,
+      "P_reaching_at_p_plus_u": [
+        1398102,
+        3262238
+      ],
+      "P_reaching_at_p_plus_h": [
+        2796203
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 23,
+      "k": 20505487,
+      "A": 22369622,
+      "u": 5592406,
+      "p": 63380598,
+      "N": 85750220,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        5592406
+      ],
+      "P_reaching_at_p_plus_h": [
+        5592405,
+        11184811
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 23,
+      "k": 20505488,
+      "A": 22369622,
+      "u": 5592406,
+      "p": 63380600,
+      "N": 85750222,
+      "first_mismatch": 85750222,
+      "P_reaching_at_p_plus_u": [
+        5592406,
+        13048947,
+        13048948
+      ],
+      "P_reaching_at_p_plus_h": [
+        11184811
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 25,
+      "k": 82021945,
+      "A": 89478486,
+      "u": 22369622,
+      "p": 253522378,
+      "N": 343000864,
+      "first_mismatch": -1,
+      "P_reaching_at_p_plus_u": [
+        22369622
+      ],
+      "P_reaching_at_p_plus_h": [
+        22369621,
+        44739243
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    },
+    {
+      "j": 25,
+      "k": 82021946,
+      "A": 89478486,
+      "u": 22369622,
+      "p": 253522380,
+      "N": 343000866,
+      "first_mismatch": 343000866,
+      "P_reaching_at_p_plus_u": [
+        22369622,
+        52195784,
+        52195785
+      ],
+      "P_reaching_at_p_plus_h": [
+        44739243
+      ],
+      "evidence": "finite exact recurrence, not all-parameter proof"
+    }
+  ],
+  "new_j25_endpoints_certified": [
+    {
+      "k": 61516458,
+      "t": 61516458,
+      "output": "j=25 k=61516458 A=89478486 p=212511404 t=61516458 bridge=335544319 horizon=335544319 compared_rows=61516458 row_first_mismatch=-1 start_first_mismatch=-1 status=PROVED_FIXED_K"
+    },
+    {
+      "k": 82021945,
+      "t": 0,
+      "output": "j=25 k=82021945 A=89478486 p=253522378 t=0 bridge=335544322 horizon=343000864 compared_rows=82021945 row_first_mismatch=-1 start_first_mismatch=-1 status=PROVED_FIXED_K"
+    }
+  ],
+  "new_j25_lower_neighbor": {
+    "k": 61516457,
+    "first_counterexample_n": 61516458,
+    "universal_r_at_n_over_2": 0
+  },
+  "conjectural_infinite_parameter_endpoint": true,
+  "uniform_theorem_proved": false,
+  "all_interior_j25_cases_certified": false
+}

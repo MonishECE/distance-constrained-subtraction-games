@@ -1,0 +1,148 @@
+{
+  "phase": "11",
+  "status": "PASS",
+  "symbolic_theorems": [
+    "second loss for all family 0 odd j>=3 at full first-loss k interval",
+    "second loss for all family 2 odd j>=3 at full first-loss k interval",
+    "second loss for family 1 odd j>=5 at stated lower subinterval"
+  ],
+  "counts": {
+    "small_solver_crosschecks_k": 47,
+    "complete_parameter_solver_checks": 572,
+    "exact_midpoint_parameters_through_j13": 9108,
+    "exact_midpoint_witnesses_through_j13": 13662,
+    "large_index_midpoint_checks_through_j201": 3426,
+    "family0_third_loss_conjecture_finite_checks": 232
+  },
+  "small_counterexamples": [
+    {
+      "A": 22,
+      "k": 16,
+      "candidate_heap": 39,
+      "result": "winning",
+      "winning_first_removal": 9
+    },
+    {
+      "A": 22,
+      "k": 18,
+      "candidate_heap": 41,
+      "result": "winning",
+      "winning_first_removal": 10
+    },
+    {
+      "A": 86,
+      "k": 80,
+      "candidate_heap": 167,
+      "result": "winning",
+      "winning_first_removal": 41
+    },
+    {
+      "A": 86,
+      "k": 82,
+      "candidate_heap": 169,
+      "result": "winning",
+      "winning_first_removal": 42
+    }
+  ],
+  "A22_complete_finite_classification": [
+    {
+      "k": 15,
+      "first": 22,
+      "second": 38,
+      "at_A_plus_k_plus_1": true
+    },
+    {
+      "k": 16,
+      "first": 22,
+      "second": 40,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 17,
+      "first": 22,
+      "second": 40,
+      "at_A_plus_k_plus_1": true
+    },
+    {
+      "k": 18,
+      "first": 22,
+      "second": 64,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 19,
+      "first": 22,
+      "second": 66,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 20,
+      "first": 22,
+      "second": 52,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 21,
+      "first": 22,
+      "second": 52,
+      "at_A_plus_k_plus_1": false
+    }
+  ],
+  "A14_hand_witnesses": [
+    {
+      "k": 10,
+      "d": 5,
+      "first_removal": 6,
+      "winning_reply": 10,
+      "reply_leaves_heap": 9,
+      "first_loss": 14,
+      "second_loss": 25
+    },
+    {
+      "k": 10,
+      "d": 6,
+      "first_removal": 5,
+      "winning_reply": 10,
+      "reply_leaves_heap": 10,
+      "first_loss": 14,
+      "second_loss": 25
+    },
+    {
+      "k": 11,
+      "d": 6,
+      "first_removal": 6,
+      "winning_reply": 10,
+      "reply_leaves_heap": 10,
+      "first_loss": 14,
+      "second_loss": 26
+    },
+    {
+      "k": 12,
+      "d": 6,
+      "first_removal": 7,
+      "winning_reply": 10,
+      "reply_leaves_heap": 10,
+      "first_loss": 14,
+      "second_loss": 27
+    },
+    {
+      "k": 12,
+      "d": 7,
+      "first_removal": 6,
+      "winning_reply": 11,
+      "reply_leaves_heap": 10,
+      "first_loss": 14,
+      "second_loss": 27
+    },
+    {
+      "k": 13,
+      "d": 7,
+      "first_removal": 7,
+      "winning_reply": 11,
+      "reply_leaves_heap": 10,
+      "first_loss": 14,
+      "second_loss": 28
+    }
+  ],
+  "elapsed_seconds": 0.774
+}

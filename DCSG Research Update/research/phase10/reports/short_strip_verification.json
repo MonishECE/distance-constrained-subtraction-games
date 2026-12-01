@@ -1,0 +1,9 @@
+{
+  "checked_k": 2988,
+  "checked_starting_flags": 11952,
+  "checked_full_state_rows": 5976,
+  "independent_solver": "event recurrence; direct solver comparison in test_first_loss.py",
+  "minimum_k": 13,
+  "maximum_k": 3000,
+  "seconds": 1.52
+}

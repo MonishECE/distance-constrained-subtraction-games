@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "tested_odd_j_count": 98,
+  "statement": "Candidate integer identities only. Game endpoint theorem OPEN.",
+  "examples": [
+    {
+      "j": 7,
+      "A": 342,
+      "d_candidate": 29,
+      "K_candidate": 313,
+      "lower_candidate": 234
+    },
+    {
+      "j": 9,
+      "A": 1366,
+      "d_candidate": 115,
+      "K_candidate": 1251,
+      "lower_candidate": 938
+    },
+    {
+      "j": 11,
+      "A": 5462,
+      "d_candidate": 455,
+      "K_candidate": 5007,
+      "lower_candidate": 3754
+    },
+    {
+      "j": 13,
+      "A": 21846,
+      "d_candidate": 1821,
+      "K_candidate": 20025,
+      "lower_candidate": 15018
+    },
+    {
+      "j": 15,
+      "A": 87382,
+      "d_candidate": 7283,
+      "K_candidate": 80099,
+      "lower_candidate": 60074
+    },
+    {
+      "j": 17,
+      "A": 349526,
+      "d_candidate": 29127,
+      "K_candidate": 320399,
+      "lower_candidate": 240298
+    },
+    {
+      "j": 19,
+      "A": 1398102,
+      "d_candidate": 116509,
+      "K_candidate": 1281593,
+      "lower_candidate": 961194
+    },
+    {
+      "j": 21,
+      "A": 5592406,
+      "d_candidate": 466035,
+      "K_candidate": 5126371,
+      "lower_candidate": 3844778
+    },
+    {
+      "j": 23,
+      "A": 22369622,
+      "d_candidate": 1864135,
+      "K_candidate": 20505487,
+      "lower_candidate": 15379114
+    }
+  ]
+}

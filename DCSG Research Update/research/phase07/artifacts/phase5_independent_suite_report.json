@@ -1,0 +1,134 @@
+{
+  "checks": 12,
+  "pass_count": 12,
+  "source": "Independent overlay only; original complete repo suite not executed",
+  "details": [
+    {
+      "id": "direct_B",
+      "code": 0,
+      "seconds": 1.059,
+      "stdout_tail": [
+        "Theorem B finite window+bridge checks: 21",
+        "first adjacent-template mismatches: {57: 58, 79: 492}",
+        "PASS; independent finite checks, not a new parameter-uniform proof"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "hierarchy_endpoints",
+      "code": 0,
+      "seconds": 1.642,
+      "stdout_tail": [
+        "PASS j=13 type=1 {'k': 20025, 'A': 21846, 'p': 61898, 't': 0, 'bridge': 81922, 'seconds': 0.178}",
+        "PASS; exact independent certified sampled pairs: 22",
+        "NOTE: not an independent audit of ALL 10,323 published certificate records."
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "boundary_counterexamples",
+      "code": 0,
+      "seconds": 0.847,
+      "stdout_tail": [
+        "PASS A=21846 k=15017, first failure n=15018",
+        "PASS A=21846 k=20026, first failure n=83746",
+        "PASS: 20 independent adjacent-template falsifications"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "universal_recurrence",
+      "code": 0,
+      "seconds": 0.76,
+      "stdout_tail": [
+        "universal recurrence and run checks: (3000, 12)",
+        "no-next-move family parameter checks: 12",
+        "PASS: independent tests, not a new symbolic proof"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "automatic_sequences",
+      "code": 0,
+      "seconds": 1.275,
+      "stdout_tail": [
+        "PASS: 15 direct dyadic block sums match closed formulas",
+        "PASS: exact automaton counts through depth 128",
+        "PASS: logarithmic-time evaluator handles huge indices"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "endpoint_arithmetic",
+      "code": 0,
+      "seconds": 0.701,
+      "stdout_tail": [
+        "NOT PROVED: parameter-uniform law or all interior parameters",
+        "OPEN prediction j=25: K_j=82021945",
+        "OPEN prediction j=27: K_j=328087779"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "stratified_hierarchy",
+      "code": 0,
+      "seconds": 3.478,
+      "stdout_tail": [
+        "PASS: 92 distinct fixed-parameter certificates across 12 intervals",
+        "NOT PROVED: uniform symbolic theorem across all j and k",
+        "NOT VERIFIED: 10323 published records in full"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "prior_art_overlap",
+      "code": 0,
+      "seconds": 0.662,
+      "stdout_tail": [
+        "PASS: prior k=58,59 patterns match four proposed periods 2",
+        "PASS: Gurvich known m=0 parameter cases 26",
+        "STATUS: finite checks only; do not claim published theorem was refuted"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "upper_boundary_blocker",
+      "code": 0,
+      "seconds": 2.445,
+      "stdout_tail": [
+        "PASS: {'j': 17, 'A': 349526, 'k': 320399, 'p': 990326, 'b': 87381, 'h': 174763, 'small_P_reaching': [87382], 'mid_P_reaching': [87381, 174763], 'small_row': (87381, 87382, 87383), 'mid_row': (), 'start_n': 1339852, 'start_losing': True}",
+        "PASS: {'j': 17, 'A': 349526, 'k': 320400, 'p': 990328, 'b': 87381, 'h': 174763, 'small_P_reaching': [87382, 203891, 203892], 'mid_P_reaching': [174763], 'small_row': (), 'mid_row': (174762, 174763, 174764), 'start_n': 1339854, 'start_losing': False}",
+        "PASS: 12 exact side-by-side finite row transitions; symbolic general case remains OPEN"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "certificate_auditor_selftest",
+      "code": 0,
+      "seconds": 0.702,
+      "stdout_tail": [
+        "PASS: {\"all\": 2, \"distinct_intervals\": 1, \"earlier\": 2, \"failures\": 0, \"j13\": 0}",
+        "Scope: published CSV fields and hashes only. This is NOT game-state recertification."
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "phase5_integrity",
+      "code": 0,
+      "seconds": 0.678,
+      "stdout_tail": [
+        "PASS: 6 source-edit rules, idempotence, 4 checkpoint corruption tests"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "id": "full_cpp_replay_metadata_and_python_overlap",
+      "code": 0,
+      "seconds": 0.714,
+      "stdout_tail": [
+        "PASS {\"compiler\": \"C++17, g++ -O3\", \"cpp_records\": 10323, \"duplicate_count\": 0, \"earlier_records\": 2583, \"input_sha256\": \"85f8a7fa70ed3adc501b7adfbee734d3addf7a6c51fa49310480228e970e5397\", \"j13_records\": 7740, \"python_witness_matches\": 3067, \"scope\": \"All 10,323 fixed parameter certificates checked by independent C++ DP. Metadata audited here. Not a parameter-uniform symbolic theorem.\", \"status\": \"PASS\"}"
+      ],
+      "stderr_tail": []
+    }
+  ]
+}

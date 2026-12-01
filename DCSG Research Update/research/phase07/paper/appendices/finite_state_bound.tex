@@ -1,0 +1,69 @@
+% Supplementary lemma; not claimed as an original discovery.
+\section{Additional Elementary Consequences of the Interval Theorem}
+\label{sec:auxiliary-results}
+
+\begin{proposition}[A refined finite-state bound]
+\label{prop:refined-state-bound}
+For fixed integers $k\geq1$, $m\geq0$, define
+\[
+ h=\min(k,2m+1),\qquad
+ B(k,m)=1+\sum_{\ell=1}^{h}(k-\ell+1)
+          +\mathbf1_{\{k>2m+1\}}.
+\]
+The sequence of full-state losing rows has eventual period at most
+$B(k,m)^k$, and at most $B(k,m)^k$ consecutive state windows are
+visited before one repeats. In particular, for $m=1$ and $k\ge4$,
+$B(k,1)=3k-1$.
+\end{proposition}
+\begin{proof}
+By the interval characterization, a losing row $Q_n$ is empty, full,
+or an interval of $\ell$ consecutive indices with
+$1\le\ell\le\min(k,2m+1)$. There is one empty set and exactly
+$k-\ell+1$ intervals of length $\ell$. If $k>2m+1$, the full
+set is not among these intervals and contributes one additional
+configuration; otherwise it has already been counted. Hence at most
+$B(k,m)$ distinct row values are possible.
+The ordered window of $k$ consecutive rows takes one of at most
+$B(k,m)^k$ values. From a window starting at index $t\ge0$, the
+next row $Q_{t+k}$ is determined by the preceding $k$ rows using
+the exact recurrence, so successor windows are deterministic.
+The pigeonhole principle supplies a repeated window among the first
+$B(k,m)^k+1$ windows. Every later successor repeats by induction,
+so the eventual period is at most $B(k,m)^k$. For $m=1,k\ge4$,
+$1+k+(k-1)+(k-2)+1=3k-1$.
+\end{proof}
+
+\begin{remark}
+This is only an upper bound; it does not prove an affine least
+period. The refined bound need not improve $2^{k^2}$ for every
+small $k$. One may instead use $\min\{2^k,B(k,m)\}^k$.
+\end{remark}
+
+\begin{proposition}[No legal reply at large distances]
+\label{prop:no-reply}
+If $m\ge k-1$, then every position with a previous removal is losing:
+$Q_n=\{1,\ldots,k\}$ for all $n\ge0$. An unrestricted initial heap
+is losing exactly when $n=0$.
+\end{proposition}
+\begin{proof}
+For every $r,s\in\{1,\ldots,k\}$,
+$|r-s|\le k-1\le m$. Consequently no removal is legal once a
+previous removal exists, regardless of heap size. Every such state
+is losing. From an unrestricted positive heap the first player may
+remove one counter, leaving the opponent unable to move; hence that
+initial heap is winning. The empty initial heap is terminal and losing.
+\end{proof}
+
+\begin{remark}[Algorithmic complexity caveat]
+An event-driven solver that registers an event for every element
+$r\in Q_n$ uses $O(N+\sum_{n=0}^{N}|Q_n|)$ operations to calculate
+rows through horizon $N$, ignoring constant-time event bookkeeping.
+Writing $F$ for the number of full rows in that prefix, the interval
+theorem gives a bound of order
+\[
+N+(N+1-F)\min(k,2m+1)+Fk,
+\]
+which in general is $O(Nk)$, not always $O(N)$. Proposition
+\ref{prop:no-reply} supplies a legal parameter family with every row
+full and $\Theta(Nk)$ events whenever $N\gg k$.
+\end{remark}

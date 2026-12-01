@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "exact_symbolic_identities": [
+    "gap_0_maps_to_run_2_start",
+    "gap_1_maps_to_next_group_0_start",
+    "gap_2_maps_to_next_group_1_start",
+    "gap_0_maps_to_run_2_length",
+    "gap_1_maps_to_next_group_0_length",
+    "gap_2_maps_to_next_group_1_length"
+  ],
+  "direct_game_prefix_through": 50,
+  "recurrence_checked_through": 2000000,
+  "completed_maximal_one_runs_matched": 29,
+  "last_complete_run": [
+    1398102,
+    1747626
+  ],
+  "proof_scope": "Finite audits and polynomial identities support a separate infinite induction proof. Not a new independent-literature originality claim."
+}

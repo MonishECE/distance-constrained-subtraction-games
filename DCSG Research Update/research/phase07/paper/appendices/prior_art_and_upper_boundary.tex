@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\title{\textbf{Source Audit and a Conditional Upper-Boundary Lemma}\\[2mm]
+\large Technical research note, not an ISEF submission}
+\author{Independent AI-assisted audit; student review required}
+\date{19 November 2026}
+\begin{document}
+\maketitle
+\section*{1. Prior work changes the novelty claim}
+V. Gurvich's 2012 RUTCOR report studies a game in which consecutive removals cannot be equal. It also introduces the generalized restriction $|r-s|>m$ and gives numerical examples for $m=1$. The report prints examples that match the $k=58$ and $k=59$ residue patterns in the present project. The numeric observations are therefore not first discoveries of this project. The new contribution to evaluate is the rigorous certificate method and the extension to larger parameter families. This note does not establish priority over every other paper.
+
+The same report prints a candidate pattern for $D(57,1)$ with residues $\{0,58,187,245,303\}$ modulo $361$. This extrapolation predicts a loss at $n=419$. Two independent integer dynamic programs compute
+\[
+Q_{390}(57,1)=\{28,29,30\}.
+\]
+Thus removing $29$ counters from $419$ reaches the losing state $(390,29)$. The unrestricted start at $419$ is winning. This is a counterexample to a \emph{reported experimental pattern}, not to Gurvich's proved theorems.
+
+\section*{2. A conditional obstruction}
+Fix $m=1$. Let $Q_n(k)$ denote the set of preceding removals that make $(n,s)$ a losing state. Let $A>0$ be even and set
+\[
+p=2k+A+2,\qquad h=A/2,\qquad N=p+A.
+\]
+The candidate template calls an unrestricted start $N$ losing because $N\bmod p=A$.
+
+\begin{proposition}[One-move obstruction]
+If $1\le h\le k$ and $h\in Q_{p+h}(k)$, then the unrestricted start $N=p+A$ is winning. Hence the candidate template is false.
+\end{proposition}
+\begin{proof}
+Remove $h$ counters from $N$. The result is $(N-h,h)=(p+h,h)$. By assumption, this state is losing for the next player. Thus the first player has a winning move, contrary to the template.
+\end{proof}
+
+For clarity, let
+\[
+B_n(k)=\{r:1\le r\le\min(k,n),\ r\in Q_{n-r}(k)\}.
+\]
+This is the set of removals that can reach a losing state. The interval theorem states that $B_n=\{h\}$ gives $Q_n=[h-1,h+1]$, clipped to $[1,k]$. If $B_n$ contains two values more than two units apart, then $Q_n=\varnothing$.
+
+\section*{3. A link between successive parameter groups}
+For odd $j\ge7$, the repository defines
+\[
+A_j=\frac{2+8\cdot 2^j}{3}.
+\]
+Exact algebra gives
+\[
+\boxed{A_j=4A_{j-2}-2.}
+\]
+Set $b=A_{j-2}-1$ and $h=A_j/2$. Then $h=2b+1$.
+
+The independent recurrence gives the following finite witnesses. The first four groups have full-interval certificates; groups 15 and 17 were endpoint probes. Each row uses its own $p=2k+A_j+2$.
+\begin{center}
+\begin{tabular}{rrrrll}
+\toprule
+$j$ & $A_j$ & $K_j$ & $b$ & $B_{p+h}(K_j)$ & $B_{p+h}(K_j+1)$ \\
+\midrule
+7 & 342 & 313 & 85 & $\{85,171\}$ & $\{171\}$ \\
+9 & 1366 & 1251 & 341 & $\{341,683\}$ & $\{683\}$ \\
+11 & 5462 & 5007 & 1365 & $\{1365,2731\}$ & $\{2731\}$ \\
+13 & 21846 & 20025 & 5461 & $\{5461,10923\}$ & $\{10923\}$ \\
+15 & 87382 & 80099 & 21845 & $\{21845,43691\}$ & $\{43691\}$ \\
+17 & 349526 & 320399 & 87381 & $\{87381,174763\}$ & $\{174763\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k=K_j$, the two moves are far apart and $Q_{p+h}$ is empty. At $k=K_j+1$, only $h$ remains and $Q_{p+h}$ contains $h$. The proposition then proves the displayed upper-boundary counterexample for each of these six \emph{fixed} groups.
+
+A second change happens at $p+A_{j-2}$. At $k=K_j$ its P-reaching set is $\{A_{j-2}\}$. At $k=K_j+1$ another P-reaching removal appears and makes the row empty. This causes the former blocker $b$ to disappear at $p+h$.
+
+\section*{4. Limits and verification}
+The identities and conditional proposition are proved for their stated domains. The table is exact finite computational evidence, not a parameter-uniform theorem. The proposed formula for the general upper endpoint $K_j$ remains open. A proof must establish the two row-set identities for every eligible group, and must also prove that the template holds throughout each proposed interval.
+
+Check the finite evidence with \texttt{tests/upper\_boundary\_obstruction\_audit.py}. Check the $k=57$ counterexample with \texttt{tests/prior\_art\_overlap\_audit.py}. Both are independent of the original repository's CSV certificate tables.
+
+\textbf{Prior-source pointer (for student verification):} V. Gurvich, \emph{On Repetition-free Subtraction Games and Vile-dopey Integers}, RUTCOR Research Report RRR 1-2012, Rutgers University (2012). An accessible third-party transcription is linked at \href{https://paperzz.com/doc/7785513/on-the-repetition-free-subtraction-games-and-vile-dopey}{this source page}. Verify original typesetting before preparing final student-authored citations.
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Technical Note: Immediate Full-Row Periodicity in Certified Regimes}
+\author{Distance-Constrained Subtraction Games\\\small AI-assisted research audit; student verification required}
+\date{November 19, 2026}
+\begin{document}
+\maketitle
+\paragraph{Definitions.} In the distance-constrained subtraction game $D(k,1)$, $Q_n(k,1)$ is the set of previous removal values that make a game state losing at heap size $n$. The first move has no previous-removal restriction. The values $A_{j,e}$ and $k_{\min}(j,e),k_{\max}(j,e)$ are the original Theorem C's run starts and certified finite parameter bounds.
+\input{immediate_row_periodicity.tex}
+\section*{Verification and open work}
+A fresh independent C++17 replay checked all $10{,}323$ fixed-parameter windows and bridges. Its records match the previous independent replay byte for byte. A separate classification found $10{,}251$ immediate full-row periods and $72$ nonzero window starts. These checks support the fixed-parameter proposition. A parameter-uniform formula for the upper endpoints and the infinite seven-parameter boundary-layer claim remain open.
+\end{document}

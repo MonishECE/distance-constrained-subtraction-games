@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cases": 10323,
+  "byte_exact_match_to_phase5": true,
+  "sha256": "85f8a7fa70ed3adc501b7adfbee734d3addf7a6c51fa49310480228e970e5397",
+  "scope": "C++ exact fixed-parameter window and starting prefix verification. Uniform finite-parameter theorem OPEN."
+}

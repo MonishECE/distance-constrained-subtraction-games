@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "All 10,323 fixed parameter certificates checked by independent C++ DP. Metadata audited here. Not a parameter-uniform symbolic theorem.",
+  "cpp_records": 10323,
+  "earlier_records": 2583,
+  "j13_records": 7740,
+  "duplicate_count": 0,
+  "python_witness_matches": 3067,
+  "input_sha256": "85f8a7fa70ed3adc501b7adfbee734d3addf7a6c51fa49310480228e970e5397",
+  "compiler": "C++17, g++ -O3"
+}

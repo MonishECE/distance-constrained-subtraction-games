@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scope": "finite prefixes of D(k,1) for k=56..59, max removal r<=k",
+  "exact_first_losing_starts": {
+    "56": [
+      0,
+      57,
+      183,
+      240,
+      297,
+      371,
+      428,
+      485
+    ],
+    "57": [
+      0,
+      58,
+      187,
+      245,
+      303,
+      361,
+      490,
+      548
+    ],
+    "58": [
+      0,
+      86,
+      145,
+      204,
+      290,
+      349,
+      408,
+      494
+    ],
+    "59": [
+      0,
+      86,
+      146,
+      206,
+      292,
+      352,
+      412,
+      498
+    ]
+  },
+  "RUTCOR_2012_rule_label_note": "Main text allows r<=k-1; later table labels P_k agree with the r<=k program in these finite samples.",
+  "k57_n419": "WINNING via removal 29",
+  "limitation": "Cannot determine report author intent or prove infinite period from these samples."
+}

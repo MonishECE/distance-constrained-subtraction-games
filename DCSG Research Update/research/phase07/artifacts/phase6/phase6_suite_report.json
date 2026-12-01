@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "check_groups": 5,
+  "passed_groups": 5,
+  "independent_phase5_subtests": 12,
+  "new_phase6_subtests": 4,
+  "original_complete_repository_tests_run": false,
+  "original_integrated_manuscript_compiled": false,
+  "scope": "Local overlay plus saved exact certificate witnesses; not a general upper-endpoint proof",
+  "details": [
+    {
+      "script": "tests/run_independent_suite.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 15.8,
+      "stdout_tail": [
+        "PASS prior_art_overlap 0.662 s",
+        "PASS upper_boundary_blocker 2.445 s",
+        "PASS certificate_auditor_selftest 0.702 s",
+        "PASS phase5_integrity 0.678 s",
+        "PASS full_cpp_replay_metadata_and_python_overlap 0.714 s",
+        "WROTE /mnt/data/dcsg_phase7_ste100_complete_review/artifacts/phase5_independent_suite_report.json"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "tests/verify_run_hierarchy_proof.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 1.35,
+      "stdout_tail": [
+        "PASS: 6 symbolic identities; first 2000000 sequence values; 29 complete 1-runs"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "tests/verify_prior_art_parameter_convention.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.64,
+      "stdout_tail": [
+        "PASS: four indexed samples and k=57 first printed-period counterexample"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "tests/verify_endpoint_candidate_algebra.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.7,
+      "stdout_tail": [
+        "PASS: candidate endpoint integrality and two-step identities for 98 odd indices; no game theorem claimed"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "script": "tests/classify_immediate_periodicity.py",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.71,
+      "stdout_tail": [
+        "PASS: 10251 immediate full-state periods; 72 nonzero window starts; 12 regimes"
+      ],
+      "stderr_tail": []
+    }
+  ]
+}

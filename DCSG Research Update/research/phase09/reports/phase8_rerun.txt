@@ -1,0 +1,4 @@
+PASS: first restricted heap, 20 boundary probes, 8 independent ring/full array comparisons
+PASS: exact k-row fixed-parameter certificates for both j=25 endpoints
+PASS: lower-adjacent counterexample using the universal recurrence
+OPEN: parameter-uniform upper-endpoint theorem and j=25 interval interior

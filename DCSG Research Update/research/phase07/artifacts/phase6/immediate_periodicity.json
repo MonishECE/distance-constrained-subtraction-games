@@ -1,0 +1,239 @@
+{
+  "status": "PASS",
+  "total": 10323,
+  "immediately_periodic_full_rows": 10251,
+  "nonzero_window_start": 72,
+  "verified_groups": "j=3,5,7,9,11,13 only",
+  "finite_interval_pattern": "For j>=5, exactly k_min..k_min+6 have positive window starts; all later certified parameters have t=0.",
+  "scope": "Fixed-parameter computer-assisted theorem from exact witnesses, NOT a parameter-uniform theorem for all odd j.",
+  "regimes": [
+    {
+      "j": 3,
+      "kind": 0,
+      "A": 14,
+      "k_min": 11,
+      "k_max": 11,
+      "parameters": 1,
+      "pure_from_heap_zero": 0,
+      "nonzero_witness_offset": 1,
+      "first_pure_k": null,
+      "first_seven_window_starts": [
+        17
+      ]
+    },
+    {
+      "j": 3,
+      "kind": 1,
+      "A": 22,
+      "k_min": 17,
+      "k_max": 17,
+      "parameters": 1,
+      "pure_from_heap_zero": 0,
+      "nonzero_witness_offset": 1,
+      "first_pure_k": null,
+      "first_seven_window_starts": [
+        15
+      ]
+    },
+    {
+      "j": 5,
+      "kind": 0,
+      "A": 54,
+      "k_min": 42,
+      "k_max": 53,
+      "parameters": 12,
+      "pure_from_heap_zero": 5,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 49,
+      "first_seven_window_starts": [
+        111,
+        117,
+        117,
+        115,
+        116,
+        112,
+        114
+      ]
+    },
+    {
+      "j": 5,
+      "kind": 1,
+      "A": 86,
+      "k_min": 58,
+      "k_max": 78,
+      "parameters": 21,
+      "pure_from_heap_zero": 14,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 65,
+      "first_seven_window_starts": [
+        58,
+        59,
+        59,
+        59,
+        59,
+        58,
+        59
+      ]
+    },
+    {
+      "j": 7,
+      "kind": 0,
+      "A": 214,
+      "k_min": 170,
+      "k_max": 213,
+      "parameters": 44,
+      "pure_from_heap_zero": 37,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 177,
+      "first_seven_window_starts": [
+        444,
+        339,
+        341,
+        341,
+        342,
+        339,
+        342
+      ]
+    },
+    {
+      "j": 7,
+      "kind": 1,
+      "A": 342,
+      "k_min": 234,
+      "k_max": 313,
+      "parameters": 80,
+      "pure_from_heap_zero": 73,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 241,
+      "first_seven_window_starts": [
+        234,
+        235,
+        235,
+        235,
+        235,
+        234,
+        235
+      ]
+    },
+    {
+      "j": 9,
+      "kind": 0,
+      "A": 854,
+      "k_min": 682,
+      "k_max": 853,
+      "parameters": 172,
+      "pure_from_heap_zero": 165,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 689,
+      "first_seven_window_starts": [
+        1361,
+        1363,
+        1365,
+        1365,
+        1366,
+        1363,
+        1366
+      ]
+    },
+    {
+      "j": 9,
+      "kind": 1,
+      "A": 1366,
+      "k_min": 938,
+      "k_max": 1251,
+      "parameters": 314,
+      "pure_from_heap_zero": 307,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 945,
+      "first_seven_window_starts": [
+        938,
+        939,
+        939,
+        939,
+        939,
+        938,
+        939
+      ]
+    },
+    {
+      "j": 11,
+      "kind": 0,
+      "A": 3414,
+      "k_min": 2730,
+      "k_max": 3413,
+      "parameters": 684,
+      "pure_from_heap_zero": 677,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 2737,
+      "first_seven_window_starts": [
+        5457,
+        5459,
+        5461,
+        5461,
+        5462,
+        5459,
+        5462
+      ]
+    },
+    {
+      "j": 11,
+      "kind": 1,
+      "A": 5462,
+      "k_min": 3754,
+      "k_max": 5007,
+      "parameters": 1254,
+      "pure_from_heap_zero": 1247,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 3761,
+      "first_seven_window_starts": [
+        3754,
+        3755,
+        3755,
+        3755,
+        3755,
+        3754,
+        3755
+      ]
+    },
+    {
+      "j": 13,
+      "kind": 0,
+      "A": 13654,
+      "k_min": 10922,
+      "k_max": 13653,
+      "parameters": 2732,
+      "pure_from_heap_zero": 2725,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 10929,
+      "first_seven_window_starts": [
+        21841,
+        21843,
+        21845,
+        21845,
+        21846,
+        21843,
+        21846
+      ]
+    },
+    {
+      "j": 13,
+      "kind": 1,
+      "A": 21846,
+      "k_min": 15018,
+      "k_max": 20025,
+      "parameters": 5008,
+      "pure_from_heap_zero": 5001,
+      "nonzero_witness_offset": 7,
+      "first_pure_k": 15025,
+      "first_seven_window_starts": [
+        15018,
+        15019,
+        15019,
+        15019,
+        15019,
+        15018,
+        15019
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "phase": 11,
+  "focus": "uniform family-0 third positive losing heap",
+  "status": "PASS",
+  "counts": {
+    "full_third_loss_windows": 237,
+    "empty_central_rows": 13518,
+    "diagonal_strip_rows": 26561,
+    "critical_third_witnesses": 355,
+    "independent_full_set_checks": 16
+  },
+  "negative_controls": [
+    {
+      "A": 30,
+      "k": 26,
+      "losses": [
+        30,
+        57,
+        87
+      ],
+      "spacing_lower_bound": 84
+    },
+    {
+      "A": 14,
+      "k": 10,
+      "losses": [
+        14,
+        25,
+        36,
+        47
+      ],
+      "note": "three early losses do not prove a period"
+    }
+  ],
+  "elapsed_seconds": 0.226
+}

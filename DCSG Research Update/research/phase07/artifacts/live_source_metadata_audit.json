@@ -1,0 +1,14 @@
+{
+  "source": "Connected GitHub, MonishECE/distance-constrained-subtraction-games, main",
+  "local_date": "2026-11-19",
+  "scope": "Published CSV metadata, not game-state recomputation",
+  "old_records": 2583,
+  "new_j13_records": 7740,
+  "combined_records": 10323,
+  "unique_parameter_pairs": 10323,
+  "expected_parameter_pairs": 10323,
+  "parameter_intervals": 12,
+  "checked_fields": ["period", "window_start", "bridge", "least_start_period", "max_n_checked", "unique_pair", "coverage"],
+  "inconsistencies": 0,
+  "note": "The original CSV byte hashes were not independently checked by this live JavaScript audit. After installation, tests/audit_certificate_metadata.py checks source SHA-256 values as well."
+}

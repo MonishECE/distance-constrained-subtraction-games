@@ -1,0 +1,25 @@
+% Additive technical appendix. Do not claim a parameter-uniform theorem.
+% Needs amsmath, amsthm and the original paper's Q_n notation.
+\subsection{Certified immediate full-row periodicity}
+The finite-window certificates give a stronger result for the interior of each reported parameter interval. In this proposition, $k_{\min}(j,e)$ and $k_{\max}(j,e)$ are the certified bounds in Theorem C for $e\in\{0,1\}$.
+
+\begin{proposition}[Immediate full-state period within certified intervals]
+For $j\in\{5,7,9,11,13\}$, $e\in\{0,1\}$ and each integer
+\[
+k_{\min}(j,e)+7\le k\le k_{\max}(j,e),
+\]
+let $A=A_{j,e}$ and $p=2k+A+2$. Then the losing-state row satisfies
+\[
+Q_{n+p}(k,1)=Q_n(k,1)\qquad\text{for every }n\ge0.
+\]
+The proposed $p$ is a period of the full-row sequence. This statement does not claim that $p$ is the least period.
+\end{proposition}
+\begin{proof}[Exact computer-assisted proof for the stated finite ranges]
+For each of the $10{,}251$ parameter pairs in the proposition, an independent exact solver computed the finite rows from the game's recurrence and checked
+\[
+Q_i(k,1)=Q_{i+p}(k,1),\qquad 0\le i<k.
+\]
+These are the $k$ consecutive equalities in the window-repetition lemma with $t=0$. That lemma extends them to all $n\ge0$ by mathematical induction. The solver generated and checked each window without reading the published certificate table as an answer. This completes the result for the finitely many parameter values listed in the proposition.
+\end{proof}
+
+Exactly $72$ of the $10{,}323$ original fixed-parameter certificates have a nonzero first repeated-window offset: two in the small group $j=3$ and exactly seven at the lower end of each of the other ten intervals. For those $72$ parameters, this does not rule out other periods that begin at zero. The observed seven-parameter boundary layer is a conjectural pattern beyond $j=13$; it is not a uniform theorem.

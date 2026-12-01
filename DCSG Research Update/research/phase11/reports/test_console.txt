@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "counts": {
+    "small_solver_crosschecks_k": 47,
+    "complete_parameter_solver_checks": 572,
+    "exact_midpoint_parameters_through_j13": 9108,
+    "exact_midpoint_witnesses_through_j13": 13662,
+    "large_index_midpoint_checks_through_j201": 3426,
+    "family0_third_loss_conjecture_finite_checks": 232
+  },
+  "A22": [
+    {
+      "k": 15,
+      "first": 22,
+      "second": 38,
+      "at_A_plus_k_plus_1": true
+    },
+    {
+      "k": 16,
+      "first": 22,
+      "second": 40,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 17,
+      "first": 22,
+      "second": 40,
+      "at_A_plus_k_plus_1": true
+    },
+    {
+      "k": 18,
+      "first": 22,
+      "second": 64,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 19,
+      "first": 22,
+      "second": 66,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 20,
+      "first": 22,
+      "second": 52,
+      "at_A_plus_k_plus_1": false
+    },
+    {
+      "k": 21,
+      "first": 22,
+      "second": 52,
+      "at_A_plus_k_plus_1": false
+    }
+  ],
+  "elapsed_seconds": 0.775
+}

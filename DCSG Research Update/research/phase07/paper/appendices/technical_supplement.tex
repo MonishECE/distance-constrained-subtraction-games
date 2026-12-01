@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\title{Research Technical Supplement\\\large Elementary Bounds and Verification Scope}
+\author{Independent mathematical audit of Distance-Constrained Subtraction Games}
+\date{November 19, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope and attribution.} This is an AI-assisted technical
+review supplement, not an ISEF abstract, research plan, display poster,
+or a replacement for the student-authored manuscript. The results here
+are elementary consequences of the source game's interval recurrence;
+originality is not asserted. The original project belongs to Monish
+Krishna Bandaru, Rithwik Krishna Gummadi, and Santosh Krishna Reddy.
+
+\medskip
+\noindent\textbf{Rules.} Fix $k\ge1$ and $m\ge0$. A move removes
+$1\le r\le\min(k,n)$, and after a prior removal $s$ must also
+satisfy $|r-s|>m$. Normal play applies. Let $Q_n$ be the set of
+previous-removal values $s\in\{1,\ldots,k\}$ making the full
+state $(n,s)$ losing. The established source interval theorem says
+$Q_n$ is full, empty, or a consecutive interval with at most
+$2m+1$ elements when non-full.
+
+\input{finite_state_bound.tex}
+
+\section{Verification boundaries}
+The original project reports twelve fixed-parameter intervals and
+10,323 certificates. The supplementary independent checker verifies
+both endpoints of each of the twelve intervals using exact row
+repetition and a finite unrestricted-start bridge. This provides
+fresh independent checks for 22 distinct pairs, not an independent
+full regeneration of the 10,323 published records.
+
+The upper endpoint formula and any parameter-uniform symbolic proof
+of the full regime hierarchy remain open. Large numerical scans alone
+cannot establish those claims.
+
+\section{Source references for follow-up reading}
+Source manuscript: \url{https://github.com/MonishECE/distance-constrained-subtraction-games}.
+Original data and proof statements remain authoritative for this
+project. For literature comparison, consult
+\url{https://arxiv.org/abs/2405.20054} and
+\url{https://doi.org/10.1016/j.tcs.2023.114350}.
+\end{document}

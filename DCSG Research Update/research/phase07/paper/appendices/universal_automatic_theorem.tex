@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A Finite Automaton for the Universal Game\\\large Technical proof note for independent review}
+\author{Research verification supplement: AI-assisted mathematical derivation}
+\date{November 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} This note is a technical research aid. It is not an ISEF submission abstract, plan, or poster. It gives consequences of the universal recurrence already proved in the repository. Its originality relative to previous literature is unverified.
+
+\medskip
+Let $r(n)\in\{0,1\}$ indicate that the P-state row of the universal distance-constrained subtraction game $D(\infty,1)$ is nonempty. The published recurrence is
+\begin{equation}\label{rec}
+r(2n)=1-r(n),\qquad r(2n+1)=1-\max\{r(n),r(n+1)\}\quad(n\ge5).
+\end{equation}
+The initial values are
+\[
+(r(0),\dots,r(10))=(1,1,1,1,1,0,1,0,1,1,1).
+\]
+Define $V(n)=(r(n),r(n+1))$. Then for $n\ge5$,
+\[
+V(2n)=F_0(V(n)),\quad V(2n+1)=F_1(V(n)),
+\]
+where $F_0(a,b)=(1-a,1-\max(a,b))$ and $F_1(a,b)=(1-\max(a,b),1-b)$. Their complete transition table is
+\[
+\begin{array}{c|cc}
+(a,b)&F_0(a,b)&F_1(a,b)\\\hline
+00&11&11\\
+01&10&00\\
+10&00&01\\
+11&00&00
+\end{array}
+\]
+
+\begin{theorem}[Binary automaticity]
+The sequence $r(n)$ is $2$-automatic. Its value at a given index $n$ can be evaluated in $O(\log n)$ time.
+\end{theorem}
+\begin{proof}
+For $n\ge5$, repeatedly divide $n$ by $2$ until the quotient belongs to $\{5,6,7,8,9\}$. Record each discarded bit. The five possible initial pairs $V(5),\dots,V(9)$ follow from the listed base values. Read the discarded bits in reverse order, applying $F_0$ or $F_1$ at each step. Equation~\eqref{rec} proves inductively that the final state is $V(n)$. Only four pair states and a fixed finite set of initial-prefix states are required. The indices $0,\dots,4$ can be handled by fixed terminal outputs. A finite automaton reading the binary representation of $n$ therefore produces $r(n)$. The number of transitions is $O(\log n)$.
+\end{proof}
+
+For each $t\ge0$ set
+\[
+I_t=[5\cdot2^t,\,6\cdot2^t-1]\cap\mathbb Z,
+\qquad S_t=\sum_{n\in I_t}r(n).
+\]
+\begin{theorem}[Exact dyadic block counts]
+For all $t\ge0$,
+\[
+S_t=\begin{cases}
+(2^{t+1}-2)/3,&t\text{ even},\\
+(2^t+1)/3,&t\text{ odd}.
+\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The binary descendants of index $5$ at depth $t$ are exactly the indices in $I_t$. The initial state $V(5)$ is $01$. The transition table shows that there is exactly one mixed state at each depth: $01$ for even $t$ and $10$ for odd $t$. Let $X_t$ count the pure state $11$ at depth $t$. The other $2^t-1-X_t$ states are $00$. Each $00$ has exactly two $11$ children, whereas the other states have no $11$ children. Hence
+\[
+X_0=0,\qquad X_{t+1}=2(2^t-1-X_t).
+\]
+Induction gives $X_t=(2^{t+1}-2)/3$ for even $t$ and $X_t=(2^t-2)/3$ for odd $t$. The first coordinate is $1$ for every $11$ state and for the unique mixed state only when $t$ is odd. Thus $S_t=X_t+\mathbf1_{t\text{ odd}}$, as required.
+\end{proof}
+
+\begin{corollary}[Nonexistence of natural density]
+The set $\{n\ge0:r(n)=1\}$ has no natural density.
+\end{corollary}
+\begin{proof}
+The block average $S_t/2^t$ tends to $2/3$ along even $t$ and to $1/3$ along odd $t$. If a natural density $d$ existed, the cumulative count below $x$ would be $dx+o(x)$. Subtracting the cumulative counts at $6\cdot2^t$ and $5\cdot2^t$ would force every block average to tend to $d$. This is impossible.
+\end{proof}
+
+\section*{Verification and limits}
+The independent Python test \texttt{tests/independent\_automatic\_audit.py} compares the automaton with the recurrence on indices $0$ through $250000$ and verifies block counts. It does not establish an infinite-parameter regime for finite $k$. A literature novelty check remains necessary. The relevant background includes J.-P. Allouche and J. Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations} (Cambridge University Press, 2003). Students must verify the primary source and prepare their own competition references.
+\end{document}

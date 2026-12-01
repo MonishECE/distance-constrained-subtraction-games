@@ -1,0 +1,17 @@
+--- a/src/fast_solver.py
++++ b/src/fast_solver.py
+@@ -3,9 +3,12 @@
+ Key idea: every non-full row Q_m is an interval of at most 2m+1 values.
+ Row m attacks heap n = m+r with move r for each r in Q_m.  Instead of
+ recomputing A_n by scanning k predecessors, register each attack as an
+-event on the target heap.  Total work is O(n_max) plus O(k) per full row,
+-and full rows occur with density O(1/k), so the whole solve is O(n_max).
++event on the target heap.  Work is O(N + sum_{n<=N}|Q_n|), bounded by
++O(N*min(k,2m+1) + F*k), where F is the number of full rows (with
++an O(N*k) worst case). The favorable near-linear behavior seen for
++fixed m in the studied regimes is not a universal bound: for
++m>=k-1, every Q_n is full and event scheduling costs Theta(N*k)
++when N is much larger than k.
+ 
+ Exact integer arithmetic; no external packages.
+ """
