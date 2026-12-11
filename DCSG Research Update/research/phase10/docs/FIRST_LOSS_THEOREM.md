@@ -62,7 +62,7 @@ If a candidate removal `r` reaches a new child `v>k`, then `r<=2a-k-1<T`. By ind
 
 Thus `B_n` contains only the middle removals from Step 3. These removals are nonempty and are either one midpoint or two consecutive midpoints. The row identity gives a nonempty `Q_n(k)` with lower endpoint at least `floor(n/2)-1`. This finishes the induction. Because `B_n` is nonempty, the starting heap `n` is winning.
 
-**Step 5.** Set `n=2a`. If a removal reaches an old child, it can be in `B_(2a)` only when it removes `a` counters and `u(a)=1`. But `u(a)=0`. No such move exists. Every removal that reaches a new child is smaller than `T`, so the bound from Step 4 excludes it too. Thus `B_(2a)` is empty. The starting heap `2a` is losing. **QED.**
+**Step 5.** Set `n=2a`. If a removal reaches an old child with size at least 5, it can be in `B_(2a)` only when it removes `a` counters and `u(a)=1`. But `u(a)=0`. For an old child of size `v<=4`, the removal is `2a-v>=10` because `a>=7`, while the small universal row contains only previous removals at most `v+1<=5`; hence this move is also excluded. Every removal that reaches a new child is smaller than `T`, so the bound from Step 4 excludes it too. Thus `B_(2a)` is empty. The starting heap `2a` is losing. **QED.**
 
 ### Important scope
 

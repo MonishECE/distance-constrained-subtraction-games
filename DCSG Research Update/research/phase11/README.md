@@ -48,4 +48,4 @@ For LaTeX, run `pdflatex -halt-on-error -interaction=nonstopmode -output-directo
 
 ## Important limits
 
-Two losing heaps do not establish a period. The middle family's complete second-loss behavior is not proved. Originality relative to published mathematics is still open. The original GitHub `main` branch was not modified.
+Two losing heaps do not establish a period. The middle family's complete second-loss behavior is not proved. Originality relative to published mathematics is still open. This supplement was later added to `main` at commit `596b48b`; it remains separate from the canonical manuscript.
