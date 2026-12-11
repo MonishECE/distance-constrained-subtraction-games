@@ -1,0 +1,127 @@
+{
+  "scope": "A=14 fourth-positive-loss outcomes for k=10..13, independently recomputed. The k=13 full template is an additional fixed-k certificate and is not included in the earlier 10323-pair count. No uniform fourth-loss theorem is claimed.",
+  "records": [
+    {
+      "k": 10,
+      "A": 14,
+      "first_four_positive_losses": [
+        14,
+        25,
+        36,
+        47
+      ],
+      "independent_solvers": [
+        "event",
+        "interval",
+        "direct_boolean"
+      ],
+      "template_first_failure": 47,
+      "central_witnesses": [
+        {
+          "r": 5,
+          "q": 9,
+          "v": 33,
+          "row": [
+            9
+          ]
+        },
+        {
+          "r": 6,
+          "q": 2,
+          "v": 39,
+          "row": [
+            2
+          ]
+        }
+      ],
+      "fourth_loss_status": "FIXED_K_FINITE_ROWS_PLUS_SYMBOLIC_SPACING_REDUCTION"
+    },
+    {
+      "k": 11,
+      "A": 14,
+      "first_four_positive_losses": [
+        14,
+        26,
+        38,
+        52
+      ],
+      "independent_solvers": [
+        "event",
+        "interval",
+        "direct_boolean"
+      ],
+      "template_first_failure": null,
+      "least_start_period": 38,
+      "fourth_loss_status": "FOLLOWS_EXISTING_FIXED_K_TEMPLATE_CERTIFICATE"
+    },
+    {
+      "k": 12,
+      "A": 14,
+      "first_four_positive_losses": [
+        14,
+        27,
+        40,
+        53
+      ],
+      "independent_solvers": [
+        "event",
+        "interval",
+        "direct_boolean"
+      ],
+      "template_first_failure": 53,
+      "central_witnesses": [
+        {
+          "r": 6,
+          "q": 3,
+          "v": 44,
+          "row": [
+            3
+          ]
+        },
+        {
+          "r": 7,
+          "q": 10,
+          "v": 36,
+          "row": [
+            10
+          ]
+        }
+      ],
+      "fourth_loss_status": "FIXED_K_FINITE_ROWS_PLUS_SYMBOLIC_SPACING_REDUCTION"
+    },
+    {
+      "k": 13,
+      "A": 14,
+      "first_four_positive_losses": [
+        14,
+        28,
+        42,
+        56
+      ],
+      "independent_solvers": [
+        "event",
+        "interval",
+        "direct_boolean"
+      ],
+      "template_first_failure": null,
+      "least_start_period": 14,
+      "fourth_loss_status": "FOLLOWS_ADDITIONAL_FIXED_K_TEMPLATE_CERTIFICATE"
+    }
+  ],
+  "additional_k13_template_certificate": {
+    "k": 13,
+    "A": 14,
+    "candidate_period": 42,
+    "full_state_period": 210,
+    "window_start": 0,
+    "bridge_through_inclusive": 222,
+    "least_start_period": 14,
+    "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+    "independent_solvers": [
+      "event",
+      "interval",
+      "direct_boolean"
+    ]
+  },
+  "next_symbolic_obligation": "Derive Q_33(10)={9}, Q_39(10)={2}, Q_44(12)={3}, and Q_36(12)={10} symbolically."
+}
