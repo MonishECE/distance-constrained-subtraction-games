@@ -1,5 +1,11 @@
 # Maintenance and mathematical research log
 
+## 2026-12-11 — Theorem A teaching derivation and research roadmap
+
+- Added `notes/theorem-a-derivation.tex` and its compiled PDF. The guide proves Theorem A directly from the move rule: interval formula, finite-memory recurrence, and eventual finite-state periodicity.
+- Added `notes/ENDPOINT_RESEARCH_ROADMAP.md`, which separates endpoint failure from full sufficiency, gives prerequisites, source order, an 18-week plan, and residue-class attack strategy.
+- These are learning and research-planning materials. They do not change the certified theorem claims or claim a new endpoint theorem.
+
 ## 2026-12-10 — inventory and checkpoint
 
 - Starting local commit: `afaab7e91c37863951f707b65137f41289936e69`.
