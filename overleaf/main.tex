@@ -5,7 +5,9 @@
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,longtable,array,enumitem}
+\usepackage{xurl}
 \usepackage{xcolor,hyperref}
+\setlength{\emergencystretch}{2em}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.45em}
@@ -187,8 +189,11 @@ with base values $r(0),\ldots,r(9)=1,1,1,1,1,0,1,0,1,1$.
 \begin{proof}
 By strong induction on $n$. The base rows are computed directly from Theorem~\ref{thm:Ainterval}:
 \[
-Q_0=[1,\infty),\quad Q_1=Q_2=[1,2],\quad Q_3=\{2\},\quad Q_4=\{3\},
-\quad Q_5=\varnothing,\quad Q_6=[5,7],\quad Q_7=\varnothing,\quad Q_8=[7,9],\quad Q_9=[8,10],
+\begin{aligned}
+Q_0&=[1,\infty), & Q_1&=Q_2=[1,2], & Q_3&=\{2\}, & Q_4&=\{3\},\\
+Q_5&=\varnothing, & Q_6&=[5,7], & Q_7&=\varnothing,\\
+Q_8&=[7,9], & Q_9&=[8,10]. &&
+\end{aligned}
 \]
 so $r(0),\ldots,r(9)=1,1,1,1,1,0,1,0,1,1$.
 
@@ -283,9 +288,11 @@ where $K_5=78$, $K_7=313$, $K_9=1251$, $K_{11}=5007$, $K_{13}=20025$;
 \end{enumerate}
 The small group $j=3$ has certified cases $A=14$ at $k=11$ and $A=22$ at $k=17$, plus the collapse $A=30$ at $k=29$. Every parameter in the twelve listed intervals is certified for all $n$ by finite windows plus induction. Both adjacent parameters fail for each interval; this establishes maximal contiguous intervals, not global uniqueness. The separate checks through $n=10^7$ cover the endpoints of the ten intervals with $j\le11$. The $j=13$ extension uses finite-window certificates instead.
 \end{theorem}
+\begin{sloppypar}
 \begin{proof}[Exact finite certificates and induction]
 For each pair $(k,A)$, the exact interval recurrence produces a repeated window of $k$ consecutive rows with displacement $p=2k+A+2$, checks the template through the complete bridge $t+k+p-1$, and verifies row equality on the remaining computed range. Lemmas~\ref{lem:Bwindow} and~\ref{lem:Bbridge} extend these finite premises to every $n$. The original \texttt{src/verify\_hierarchy.py} certifies $2583$ pairs; \texttt{src/verify\_j13.py} adds $7740$, for $10323$ total. Their files are \texttt{data/certificates/regime\_hierarchy\_certificates.csv} and \texttt{data/certificates/regime\_hierarchy\_j13.csv}. Adjacent counterexamples appear in Table~\ref{tab:Cboundary}. Independent solver comparisons for selected earlier parameters are recorded in \texttt{regime\_hierarchy\_summary.json}; the extension uses the same certifier. Proposition~\ref{prop:Ccollapse} supplies the least period for certified collapse cases, but does not establish that the template holds without a game certificate.
 \end{proof}
+\end{sloppypar}
 
 \begin{table}[h]
 \centering

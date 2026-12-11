@@ -1,7 +1,7 @@
 {
   "engine": "Tectonic 0.15.0",
   "compiled": 19,
-  "failed": 1,
+  "failed": 0,
   "fragments": 12,
   "records": [
     {
@@ -111,30 +111,6 @@
       "log": "12.log"
     },
     {
-      "source": "impact_paper.tex",
-      "status": "FAIL",
-      "returncode": 1,
-      "warning_count": 0,
-      "warnings": [],
-      "error_tail": [
-        "note: Running TeX ...",
-        "note: downloading SHA256SUM",
-        "note: downloading size12.clo",
-        "note: downloading listings.sty",
-        "note: downloading lstmisc.sty",
-        "note: downloading listings.cfg",
-        "note: downloading footnote.sty",
-        "note: downloading lmroman12-italic.otf",
-        "Fontconfig error: Cannot load default config file: No such file: (null)",
-        "error: impact_paper.tex:59: LaTeX Error: Environment Theorem undefined.",
-        "",
-        "See the LaTeX manual or LaTeX Companion for explanation.",
-        "Type  H <return>  for immediate help",
-        "error: halted on potentially-recoverable error as specified"
-      ],
-      "log": "13.log"
-    },
-    {
       "source": "methodology/theorem_A/method.tex",
       "status": "FRAGMENT_NOT_STANDALONE"
     },
@@ -170,123 +146,91 @@
         "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
       ],
       "error_tail": [],
-      "log": "17.log"
+      "log": "16.log"
     },
     {
       "source": "overleaf/main.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 17,
+      "warning_count": 12,
       "warnings": [
-        "warning: main.tex:192: Overfull \\hbox (101.59119pt too wide) detected at line 192",
-        "warning: main.tex:288: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 287--288",
-        "warning: main.tex:288: Overfull \\hbox (91.69138pt too wide) in paragraph at lines 287--288",
-        "warning: main.tex:418: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 416--418",
-        "warning: main.tex:192: Overfull \\hbox (101.59119pt too wide) detected at line 192",
-        "warning: main.tex:288: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 287--288",
-        "warning: main.tex:288: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 287--288",
-        "warning: main.tex:418: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 416--418",
-        "warning: main.tex:192: Overfull \\hbox (101.59119pt too wide) detected at line 192",
-        "warning: main.tex:288: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 287--288",
-        "warning: main.tex:288: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 287--288",
-        "warning: main.tex:418: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 416--418",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 711.657 644.776 721.657]",
-        "warning: Maybe incorrect paper size specified."
+        "warning: main.tex:294: Underfull \\hbox (badness 1990) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1496) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 2197) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1990) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1231) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 2020) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1681) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1990) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1231) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 2020) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1681) in paragraph at lines 293--294",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
       ],
       "error_tail": [],
-      "log": "18.log"
+      "log": "17.log"
     },
     {
       "source": "overleaf/theorem_A.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 7,
-      "warnings": [
-        "warning: theorem_A.tex:95: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 93--95",
-        "warning: theorem_A.tex:95: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 93--95",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 536.4 644.776 546.4]",
-        "warning: Maybe incorrect paper size specified."
-      ],
+      "warning_count": 0,
+      "warnings": [],
       "error_tail": [],
-      "log": "19.log"
+      "log": "18.log"
     },
     {
       "source": "overleaf/theorem_B.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 8,
-      "warnings": [
-        "warning: theorem_B.tex:149: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 147--149",
-        "warning: theorem_B.tex:149: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 147--149",
-        "warning: theorem_B.tex:149: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 147--149",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 711.657 644.776 721.657]",
-        "warning: Maybe incorrect paper size specified."
-      ],
+      "warning_count": 0,
+      "warnings": [],
       "error_tail": [],
-      "log": "20.log"
+      "log": "19.log"
     },
     {
       "source": "overleaf/theorem_C.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 17,
+      "warning_count": 12,
       "warnings": [
-        "warning: theorem_C.tex:185: Overfull \\hbox (101.59119pt too wide) detected at line 185",
-        "warning: theorem_C.tex:281: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 280--281",
-        "warning: theorem_C.tex:281: Overfull \\hbox (91.69138pt too wide) in paragraph at lines 280--281",
-        "warning: theorem_C.tex:395: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 393--395",
-        "warning: theorem_C.tex:185: Overfull \\hbox (101.59119pt too wide) detected at line 185",
-        "warning: theorem_C.tex:281: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 280--281",
-        "warning: theorem_C.tex:281: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 280--281",
-        "warning: theorem_C.tex:395: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 393--395",
-        "warning: theorem_C.tex:185: Overfull \\hbox (101.59119pt too wide) detected at line 185",
-        "warning: theorem_C.tex:281: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 280--281",
-        "warning: theorem_C.tex:281: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 280--281",
-        "warning: theorem_C.tex:395: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 393--395",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 536.4 644.776 546.4]",
-        "warning: Maybe incorrect paper size specified."
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1990) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1496) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 2197) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1990) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1231) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 2020) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1681) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1990) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1231) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 2020) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1681) in paragraph at lines 286--287",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
       ],
       "error_tail": [],
-      "log": "21.log"
+      "log": "20.log"
     },
     {
       "source": "paper/main.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 17,
+      "warning_count": 12,
       "warnings": [
-        "warning: theorems/theorem_C.tex:49: Overfull \\hbox (101.59119pt too wide) detected at line 49",
-        "warning: theorems/theorem_C.tex:145: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 144--145",
-        "warning: theorems/theorem_C.tex:145: Overfull \\hbox (91.69138pt too wide) in paragraph at lines 144--145",
-        "warning: shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: theorems/theorem_C.tex:49: Overfull \\hbox (101.59119pt too wide) detected at line 49",
-        "warning: theorems/theorem_C.tex:145: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 144--145",
-        "warning: theorems/theorem_C.tex:145: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 144--145",
-        "warning: shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: theorems/theorem_C.tex:49: Overfull \\hbox (101.59119pt too wide) detected at line 49",
-        "warning: theorems/theorem_C.tex:145: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 144--145",
-        "warning: theorems/theorem_C.tex:145: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 144--145",
-        "warning: shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 711.657 644.776 721.657]",
-        "warning: Maybe incorrect paper size specified."
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1496) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 2197) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
       ],
       "error_tail": [],
-      "log": "22.log"
+      "log": "21.log"
     },
     {
       "source": "paper/references.tex",
@@ -304,63 +248,41 @@
       "source": "paper/theorem_A/main.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 7,
-      "warnings": [
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 536.4 644.776 546.4]",
-        "warning: Maybe incorrect paper size specified."
-      ],
+      "warning_count": 0,
+      "warnings": [],
       "error_tail": [],
-      "log": "26.log"
+      "log": "25.log"
     },
     {
       "source": "paper/theorem_B/main.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 8,
-      "warnings": [
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 711.657 644.776 721.657]",
-        "warning: Maybe incorrect paper size specified."
-      ],
+      "warning_count": 0,
+      "warnings": [],
       "error_tail": [],
-      "log": "27.log"
+      "log": "26.log"
     },
     {
       "source": "paper/theorem_C/main.tex",
       "status": "PASS",
       "returncode": 0,
-      "warning_count": 17,
+      "warning_count": 12,
       "warnings": [
-        "warning: ../theorems/theorem_C.tex:49: Overfull \\hbox (101.59119pt too wide) detected at line 49",
-        "warning: ../theorems/theorem_C.tex:145: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 144--145",
-        "warning: ../theorems/theorem_C.tex:145: Overfull \\hbox (91.69138pt too wide) in paragraph at lines 144--145",
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: ../theorems/theorem_C.tex:49: Overfull \\hbox (101.59119pt too wide) detected at line 49",
-        "warning: ../theorems/theorem_C.tex:145: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 144--145",
-        "warning: ../theorems/theorem_C.tex:145: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 144--145",
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: ../theorems/theorem_C.tex:49: Overfull \\hbox (101.59119pt too wide) detected at line 49",
-        "warning: ../theorems/theorem_C.tex:145: Overfull \\hbox (178.11455pt too wide) in paragraph at lines 144--145",
-        "warning: ../theorems/theorem_C.tex:145: Overfull \\hbox (55.87091pt too wide) in paragraph at lines 144--145",
-        "warning: ../shared/works_cited.tex:13: Overfull \\hbox (98.95789pt too wide) in paragraph at lines 11--13",
-        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.",
-        "warning: Annotation out of page boundary.",
-        "warning: Current page's MediaBox: [0 0 612 792]",
-        "warning: Annotation: [136.293 536.4 644.776 546.4]",
-        "warning: Maybe incorrect paper size specified."
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1496) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 2197) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
       ],
       "error_tail": [],
-      "log": "28.log"
+      "log": "27.log"
     },
     {
       "source": "paper/theorems/theorem_A.tex",

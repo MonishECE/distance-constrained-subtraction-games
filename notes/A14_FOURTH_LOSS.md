@@ -32,6 +32,93 @@ The window lemma proves full-row repetition with period 210 for all later heaps.
 
 This is one **additional fixed-k certificate**. It is not included in the earlier twelve intervals or the 10,323-pair count. The canonical manuscript was not changed.
 
+## Exact finite derivation of the four row identities
+
+These tables are not floating-point or heuristic results. Every row is the exact image of the preceding `k` rows under
+
+`B_n={r:1<=r<=min(k,n), r in Q_(n-r)}` and
+
+`Q_n=empty` when `B_n` is empty, or `[max(1,max B_n-1), min(k,min B_n+1)]` otherwise. `FULL` means all removals `1,...,k`.
+The same tables are independently checked by the event, interval, and direct Boolean solvers.
+
+| n | Q_n for k=10 | Q_n for k=12 |
+|---:|---|---|
+| 0 | FULL | FULL |
+| 1 | [1,2] | [1,2] |
+| 2 | [1,2] | [1,2] |
+| 3 | [2,2] | [2,2] |
+| 4 | [3,3] | [3,3] |
+| 5 | empty | empty |
+| 6 | [5,7] | [5,7] |
+| 7 | empty | empty |
+| 8 | [7,9] | [7,9] |
+| 9 | [8,10] | [8,10] |
+| 10 | [9,10] | [9,11] |
+| 11 | [4,6] | empty |
+| 12 | [5,7] | empty |
+| 13 | [6,8] | [6,8] |
+| 14 | FULL | FULL |
+| 15-20 | empty | empty |
+| 21 | [7,8] | empty |
+| 22 | [7,9] | [7,9] |
+| 23 | [8,10] | [8,10] |
+| 24 | [9,10] | [9,11] |
+| 25 | FULL | [10,12] |
+| 26 | [1,2] | [11,12] |
+| 27 | [1,2] | FULL |
+| 28 | empty | [1,2] |
+| 29 | empty | empty |
+| 30 | empty | empty |
+| 31 | empty | empty |
+| 32 | [8,8] | empty |
+| 33 | [9,9] | empty |
+| 34 | [9,10] | empty |
+| 35 | [9,10] | empty |
+| 36 | FULL | [10,10] |
+| 37 | [1,2] | [11,11] |
+| 38 | [1,2] | [11,12] |
+| 39 | [2,2] | [11,12] |
+| 40 | empty | FULL |
+| 41 | empty | [1,2] |
+| 42 | empty | [1,2] |
+| 43 | [8,8] | [2,2] |
+| 44 | [9,9] | [3,3] |
+
+For k=10 and heap 33, the child rows give:
+
+- r=1 through 7 are absent: rows 32,31,30,29,28,27,26 contain none of 1..7 respectively;
+- r=8: r=8 is in the full row 25;
+- r=9: r=9 is in row 24=[9,10];
+- r=10: r=10 is in row 23=[8,10].
+
+Thus `B_33={8,9,10}`, so `Q_33=[max(1,10-1),min(10,8+1)]={9}`.
+
+For k=10 and heap 39:
+
+- r=1 and r=2 lie in row 38/37, both `[1,2]`;
+- r=3 lies in full row 36;
+- r=4,...,10 lie respectively in rows 35,34,33,32,31,30,29, and none of those rows contains its corresponding r.
+
+Thus `B_39={1,2,3}`. The interval formula gives `max(1,max B-1)=2` and `min(10,min B+1)=2`, so `Q_39={2}`.
+
+For k=12 and heap 44:
+
+- r=2 lies in row 42=[1,2];
+- r=4 lies in full row 40;
+- r=1,3,5,...,12 have no matching membership in rows 43,41,39,38,37,36,35,34,33,32 (with r=11 checked against row33 and r=12 against row32).
+
+Thus `B_44={2,4}`, and `Q_44=[max(1,4-1),min(12,2+1)]={3}`.
+
+For k=12 and heap 36:
+
+- r=9 lies in full row 27;
+- r=11 lies in row 25=[10,12];
+- every other r has no matching membership, including r=12 against row24=[9,11] and r=10 against row26=[11,12].
+
+Thus `B_36={9,11}`, and `Q_36=[max(1,11-1),min(12,9+1)]={10}`.
+
+This finite recurrence derivation, not merely a spot check, establishes all four row identities. It remains a fixed-parameter proof and does not imply a family-level fourth-loss theorem.
+
 ## Fourth-loss reduction at k=10 and k=12
 
 Let `C=14+2k+2` be the third positive losing heap. The spacing lemma makes the next k heaps winning. Therefore `D=C+k+1=14+3k+3` is the earliest possible fourth loss.
@@ -47,16 +134,9 @@ For a first removal `r` from D, set `d=k+1-r`. If `|r-d|>1`, the opponent remove
 
 In each central case, q is legal after r and reaches a losing child state. Together with the third-loss theorem and spacing argument, the finite row certificates establish the fourth loss for these two fixed k values.
 
-## Exact next symbolic obligation
+## Next mathematical target
 
-Derive these four identities from the row recurrence without a finite table:
-
-- `Q_33(10)={9}`;
-- `Q_39(10)={2}`;
-- `Q_44(12)={3}`;
-- `Q_36(12)={10}`.
-
-That is the smallest remaining step in a fully symbolic fourth-loss proof for A=14. After that, investigate whether a common post-third-loss row invariant covers all family-0 parameters. Do not infer such an invariant from these four cases.
+The four required row identities are now derived above directly from the recurrence. The next target is a family-0 invariant for full-state rows after the third losing heap. Start with the certified j=3 base cases and the Phase 11 diagonal-strip lemma. Do not infer a global invariant from four fixed rows.
 
 Reproduce with:
 

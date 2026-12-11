@@ -34,7 +34,7 @@
           ]
         }
       ],
-      "fourth_loss_status": "FIXED_K_FINITE_ROWS_PLUS_SYMBOLIC_SPACING_REDUCTION"
+      "fourth_loss_status": "FINITE_RECURRENCE_ROW_PROOF_PLUS_SPACING_REDUCTION"
     },
     {
       "k": 11,
@@ -87,7 +87,7 @@
           ]
         }
       ],
-      "fourth_loss_status": "FIXED_K_FINITE_ROWS_PLUS_SYMBOLIC_SPACING_REDUCTION"
+      "fourth_loss_status": "FINITE_RECURRENCE_ROW_PROOF_PLUS_SPACING_REDUCTION"
     },
     {
       "k": 13,
@@ -123,5 +123,6 @@
       "direct_boolean"
     ]
   },
-  "next_symbolic_obligation": "Derive Q_33(10)={9}, Q_39(10)={2}, Q_44(12)={3}, and Q_36(12)={10} symbolically."
+  "row_identities": "Q_33(10), Q_39(10), Q_44(12), and Q_36(12) are derived by an explicit finite recurrence table in notes/A14_FOURTH_LOSS.md.",
+  "next_step": "Use the fourth-loss cases to test a family-0 post-third-loss row invariant. No parameter-uniform theorem is claimed."
 }

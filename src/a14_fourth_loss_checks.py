@@ -75,7 +75,7 @@ def run():
                 if row != witness['row'] or abs(witness['q']-witness['r']) <= 1:
                     raise RuntimeError(f'Central witness mismatch at k={k}: {witness}')
             record.update(template_first_failure=expected[-1], central_witnesses=witnesses,
-                          fourth_loss_status='FIXED_K_FINITE_ROWS_PLUS_SYMBOLIC_SPACING_REDUCTION')
+                          fourth_loss_status='FINITE_RECURRENCE_ROW_PROOF_PLUS_SPACING_REDUCTION')
         elif k == 11:
             certificate = certify(11, 14)
             record.update(template_first_failure=None,
@@ -91,8 +91,11 @@ def run():
                  'included in the earlier 10323-pair count. No uniform fourth-loss theorem is claimed.',
         'records': records,
         'additional_k13_template_certificate': check_k13(),
-        'next_symbolic_obligation': 'Derive Q_33(10)={9}, Q_39(10)={2}, '
-                                    'Q_44(12)={3}, and Q_36(12)={10} symbolically.',
+        'row_identities': 'Q_33(10), Q_39(10), Q_44(12), and Q_36(12) '
+                          'are derived by an explicit finite recurrence table in '
+                          'notes/A14_FOURTH_LOSS.md.',
+        'next_step': 'Use the fourth-loss cases to test a family-0 post-third-loss '
+                     'row invariant. No parameter-uniform theorem is claimed.',
     }
 
 
