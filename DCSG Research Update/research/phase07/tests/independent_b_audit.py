@@ -4,6 +4,10 @@ Uses standard Python, exact Boolean recurrence, and no repository imports.
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 B_T = {58:58,59:59,60:59,61:59,62:59,63:58,64:59,
        65:0,66:0,67:0,68:0,69:0,70:0,71:0,72:0,73:0,74:0,75:0,76:0,77:0,78:0}
 

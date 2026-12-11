@@ -3,6 +3,10 @@
 
 Uses only local source programs. It does not read the published certificate tables.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import json
 import re
 import subprocess

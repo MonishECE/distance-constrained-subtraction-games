@@ -6,6 +6,10 @@ It does not establish originality or the open finite-k upper-endpoint law.
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 BASE = (1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1)  # r(0)..r(10)
 
 

@@ -10,6 +10,9 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'theorem_B'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 from verify_theorems_ab import interval_solver, naive_solver

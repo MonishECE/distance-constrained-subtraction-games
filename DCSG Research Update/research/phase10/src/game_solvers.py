@@ -4,6 +4,10 @@ This module uses no project certificate data and no third-party libraries.
 Neither solver assumes that a proposed regime formula holds.
 """
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 
 def event_solver(k: int, nmax: int):
     """Return (rows, starts). Rows encoded as (lo,hi), None if empty.

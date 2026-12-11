@@ -14,6 +14,9 @@ import json
 import sys
 import time
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 
 sys.path.insert(0, 'src')
 from fast_solver import fast_interval_solver

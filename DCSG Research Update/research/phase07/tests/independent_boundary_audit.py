@@ -3,6 +3,10 @@
 Source expectation values are hypotheses tested using the event-based game solver,
 not derived from repository certificate CSVs.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))

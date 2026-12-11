@@ -17,8 +17,9 @@ python methodology/theorem_C/verify_theorem_c.py
 python src/verify_package.py
 ```
 
-The methodology scripts import the shared exact solvers from `src/`
-(`full_state_analysis.py`: interval recurrence, naive P/N, direct
-Sprague--Grundy). The finalized theorem statements live in
+The A/B script implements the interval recurrence and naive P/N solver
+independently, and imports the direct Sprague--Grundy solver from
+`src/full_state_analysis.py`. The C script reuses those A/B solvers and
+the direct Sprague--Grundy solver. The finalized theorem statements live in
 `paper/theorems/`; the method notes (`method.tex`) are included in the
 final paper's verification-methodology section.

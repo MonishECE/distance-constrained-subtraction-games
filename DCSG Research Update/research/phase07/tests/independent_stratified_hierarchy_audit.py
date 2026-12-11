@@ -4,6 +4,10 @@
 These are independent complete finite-window/bridge checks for fixed parameters.
 This test does not verify every pair in the published 10323-pair corpus.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 from independent_hierarchy_audit import REGIMES, certify
 
 

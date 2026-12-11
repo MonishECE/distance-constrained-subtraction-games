@@ -9,6 +9,9 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 from full_state_analysis import direct_sg_pn
 
@@ -78,7 +81,6 @@ def certify(k):
 
 
 def main():
-    assert __debug__, 'Run without Python -O: assertions are part of verification'
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,default=Path('data/certificates/theorem_B_audit.csv'))
     parser.add_argument('--summary',type=Path,default=Path('data/certificates/theorem_B_audit.json'))

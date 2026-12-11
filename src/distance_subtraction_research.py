@@ -702,6 +702,8 @@ def cmd_test_period_formula(args: argparse.Namespace) -> int:
 
 
 def cmd_self_test(_: argparse.Namespace) -> int:
+    if not __debug__:
+        raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
     # Test 1: k=1,m=0.
     # After a move of 1, another 1 is forbidden. Starting game alternates:
     # n=0 P, n=1 N, n>=2? first player takes 1, opponent is stuck -> N.

@@ -3,6 +3,10 @@
 Execute: python tests/test_first_loss.py
 Independent event vs direct solver, no certificate CSVs or original project solvers.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import sys,json,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))

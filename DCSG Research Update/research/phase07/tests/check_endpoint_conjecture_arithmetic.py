@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Check arithmetic of an OPEN conjecture. NOT a game/certificate verifier."""
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 # j<=13: original fixed-parameter certificates.
 # j>=15: endpoint probes reported in notes/current_findings.tex.
 # None of these entries proves a parameter-uniform endpoint law.

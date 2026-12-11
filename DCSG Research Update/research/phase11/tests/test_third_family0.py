@@ -3,6 +3,10 @@
 Symbolic proof lives in docs/THIRD_LOSS_FAMILY0.md and the TeX appendix.
 The tests are finite crosschecks, not substitutes for those proofs.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import json, sys, random, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]

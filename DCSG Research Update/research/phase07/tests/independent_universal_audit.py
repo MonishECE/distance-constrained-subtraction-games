@@ -3,6 +3,10 @@
 Calculates the finite game with k>max heap size; its Q_n rows reproduce
 universal Q_n for previous removals whose values lie in [1,k].
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))

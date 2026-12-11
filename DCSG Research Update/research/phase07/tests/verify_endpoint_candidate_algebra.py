@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Validate algebra of the candidate upper-endpoint formula, not game truth."""
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]

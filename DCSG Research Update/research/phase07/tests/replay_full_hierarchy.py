@@ -17,6 +17,10 @@ The script never writes to the original repository or modifies its tables.
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 import argparse
 import hashlib
 import json
@@ -47,7 +51,18 @@ def read_checkpoint(path: Path, expected):
     errors = []
     if not path.is_file():
         return completed, errors
-    for lineno, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+    data = path.read_bytes()
+    if data and not data.endswith(b'\n'):
+        last_break = data.rfind(b'\n')
+        tail = data[last_break + 1:]
+        try:
+            json.loads(tail)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            data = data[:last_break + 1]
+        else:
+            data += b'\n'
+        path.write_bytes(data)
+    for lineno, line in enumerate(data.decode('utf-8').splitlines(), 1):
         if not line.strip():
             continue
         try:
@@ -96,8 +111,6 @@ def summarize(target_list, completed, bad_rows, checkpoint):
 
 
 def main():
-    if not __debug__:
-        raise RuntimeError('Do not use Python -O; verification requires assertions.')
     parser = argparse.ArgumentParser()
     parser.add_argument('--checkpoint', type=Path, default=DEFAULT_CHECKPOINT)
     parser.add_argument('--summary', type=Path, default=DEFAULT_SUMMARY)

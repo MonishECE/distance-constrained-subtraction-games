@@ -21,6 +21,9 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 
 sys.path.insert(0, 'src')
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'methodology/theorem_B'))

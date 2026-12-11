@@ -6,6 +6,10 @@ P_k examples match a largest-removal-k recurrence over tested prefixes.
 We report the ambiguity without asserting which convention the author intended.
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import json
 from pathlib import Path
 from independent_b_audit import interval_solver

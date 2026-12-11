@@ -1,5 +1,9 @@
 """Executable independent audit. Run: python tests/test_second_loss.py"""
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import sys,json,time,random
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]

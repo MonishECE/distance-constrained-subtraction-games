@@ -4,6 +4,11 @@
 This script checks a saved C++ replay. It does not itself recompute 10,323
 large game states. Compile and run src/replay_hierarchy_cpp.cpp to do that.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -31,10 +36,14 @@ def brute_starts(k,m,last):
     return starts
 
 def main():
-    path=ROOT/'artifacts/phase7/fresh_full_replay.jsonl'
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--fresh-replay',type=Path,
+                        help='optional fresh C++ JSONL to compare with the canonical saved replay')
+    args=parser.parse_args()
     old=ROOT/'artifacts/full_hierarchy_cpp_certificates.jsonl'
-    raw=path.read_bytes()
-    assert raw == old.read_bytes(), 'fresh and previous replay records differ'
+    raw=args.fresh_replay.read_bytes() if args.fresh_replay else old.read_bytes()
+    if args.fresh_replay:
+        assert raw == old.read_bytes(), 'fresh and previous replay records differ'
     actual=[json.loads(s) for s in raw.decode().splitlines() if s.strip()]
     assert len(actual)==10323
     expected=[(j,pos,k,A) for j,pos,A,lo,hi in REGIMES for k in range(lo,hi+1)]

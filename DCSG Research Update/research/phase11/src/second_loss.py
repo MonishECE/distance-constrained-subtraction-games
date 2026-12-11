@@ -5,6 +5,10 @@ produces explicit winning-reply witnesses. It does NOT assert novelty.
 Python 3.10+. No third-party dependencies.
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 from dataclasses import dataclass
 from functools import lru_cache
 

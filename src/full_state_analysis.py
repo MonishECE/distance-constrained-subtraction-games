@@ -56,6 +56,8 @@ def boolean_solver(k: int, n_max: int, m: int = 1) -> Tuple[List[int], List[bool
 
 def direct_sg_pn(k: int, n_max: int, m: int = 1) -> Tuple[List[int], List[bool]]:
     """Independent direct SG solver, returned only as P/N rows + start P flags."""
+    if k < 1 or m < 0 or n_max < 0:
+        raise ValueError("Require k>=1, m>=0, n_max>=0")
     g = [[0] * (k + 1) for _ in range(n_max + 1)]
     start_p = [False] * (n_max + 1)
     start_p[0] = True
@@ -99,7 +101,8 @@ def earliest_cycle_start(rows: List[int], k: int, period: int) -> int | None:
 
 
 def verify_start_formula(start_p: List[bool], period: int, residues: set[int], through: int) -> bool:
-    through = min(through, len(start_p) - 1)
+    if period < 1 or through < 0 or through >= len(start_p):
+        raise ValueError('Require period>=1 and 0<=through<len(start_p)')
     return all(start_p[n] == ((n % period) in residues) for n in range(through + 1))
 
 
@@ -122,21 +125,24 @@ def certify_k(k: int, m: int = 1, sg_crosscheck: bool = True) -> dict:
     prefix_through = t + k + period - 1
     formula_ok = verify_start_formula(start_p, period, residues, prefix_through)
 
-    sg_ok = True
+    if not formula_ok:
+        raise RuntimeError(f"Starting-position formula failed for k={k} through n={prefix_through}")
+
     if sg_crosscheck:
         check_n = t + period + k - 1
         sg_rows, sg_start = direct_sg_pn(k, check_n, m)
-        sg_ok = rows[: check_n + 1] == sg_rows and start_p[: check_n + 1] == sg_start
+        if rows[: check_n + 1] != sg_rows or start_p[: check_n + 1] != sg_start:
+            raise RuntimeError(f"Independent SG cross-check failed for k={k}")
 
     return {
         "k": k,
         "m": m,
         "period": period,
         "full_PN_cycle_start": t,
-        "start_period_certified_from_n0": bool(formula_ok),
+        "start_period_certified_from_n0": True,
         "finite_prefix_check_through_n": prefix_through,
         "start_P_residues": "{" + ",".join(map(str, sorted(residues))) + "}",
-        "independent_SG_crosscheck": bool(sg_ok),
+        "independent_SG_crosscheck": bool(sg_crosscheck),
     }
 
 
