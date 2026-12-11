@@ -1,8 +1,12 @@
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 venv/
+*.egg-info/
 
 # Local resumable computation cache; published CSV/summary are tracked.
 /data/certificates/regime_hierarchy_j13_records.jsonl
@@ -12,6 +16,15 @@ venv/
 *.obj
 *.exe
 distance_subtraction_research
+DCSG\ Research\ Update/research/phase08/certify_window
+DCSG\ Research\ Update/research/phase08/endpoint_probe
+DCSG\ Research\ Update/research/phase08/stream_probe
+build/
+dist/
+
+# Test and verification scratch output
+theorem_A_ci.json
+**/artifacts/ci_*
 
 # LaTeX build products
 *.aux
@@ -23,8 +36,21 @@ distance_subtraction_research
 *.fls
 *.fdb_latexmk
 
-# Graphify working directory (curated map artifacts live in notes/graph/)
+# Generated archives and temporary editor files
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+
+# Tool working directories (curated maps live in notes/graph/)
 graphify-out/
+.freebuff/
 
 # Editors / OS
 .vscode/

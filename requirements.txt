@@ -1,2 +1,3 @@
-numpy
-matplotlib
+# Optional figure generation only. Theorem verification uses the standard library.
+numpy==2.2.6
+matplotlib==3.10.3

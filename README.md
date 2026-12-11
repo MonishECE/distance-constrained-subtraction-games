@@ -6,54 +6,78 @@ Research on impartial take-away games in which consecutive removals must differ 
 
 From a heap of size `n`, a move removes `1 ≤ r ≤ min(k,n)` counters. After a previous removal `s`, it must also satisfy `|r−s| > m`. The first move has no previous-removal restriction. A player with no legal move loses.
 
-## Results
+## Results and evidence status
 
-| Result | Scope |
+| Result | Scope and status |
 |---|---|
-| Theorem A | Exact interval structure of losing full-state rows and eventual P/N periodicity for fixed `k ≥ 1, m ≥ 0` |
-| Theorem B | For `m=1, k=58..78`, losing starting heaps satisfy `n mod (2k+88) ∈ {0,86,k+87}` |
-| Theorem C | Universal row recurrence and closed-form run hierarchy; twelve certified parameter intervals through `j=13` (`A=14..21846`), covering 10,323 pairs; template obstructions and certified collapse cases |
+| Theorem A | Symbolic interval classification of losing full-state rows and eventual P/N periodicity for fixed `k ≥ 1, m ≥ 0` |
+| Theorem B | Exact finite certificates plus induction for `m=1, k=58..78`: losing starts satisfy `n mod (2k+88) ∈ {0,86,k+87}` |
+| Theorem C | Symbolic universal row recurrence and run hierarchy; twelve certified intervals through `j=13`, covering 10,323 fixed pairs |
+| Separate collapses | Eight additional fixed-k certificates outside the 10,323 interval count |
+| First/second/third positive losses | Supplemental symbolic results for stated families; students must review before manuscript integration |
+| A=14 fourth loss and k=13 collapse | Additional fixed-k computations/certificates in `notes/A14_FOURTH_LOSS.md`; not part of the 10,323 count |
+| m=2 extension | Fourteen reproduced scans; eight fixed-k certificates and six computational-only cases under the documented search |
+| Endpoint law and uniform regime hierarchy | **Conjectures/open problems**, not proved theorems |
 
-The B/C parameter intervals are proved by exact finite certificates and induction. The j=13 extension adds `A=13654, k=10922..13653` and `A=21846, k=15018..20025` (7,740 pairs), plus the certified collapse `A=30038, k=30037`. Its new upper deficit is `d_13=1821`; the adjacent failure at `k=20026` occurs at `n=83746`. The separate checks through `n=10^7` cover endpoints of the ten earlier intervals. Adjacent failures establish maximal contiguous intervals, not exclusion of all other parameters. The uniform regime theorem, upper-endpoint formula, and comprehensive originality review remain open.
+The B/C parameter intervals are proved by exact finite certificates and induction. Adjacent failures establish maximal contiguous intervals, not exclusion of all other parameters. A full-state period can be a multiple of the starting-position period.
 
-## Read the paper
+**Originality boundary:** Gurvich's 2012 report defines the same distance rule and prints four period formulas later certified here. The contribution candidates are the proofs, full-state classification, universal recurrence, and later certificates—not invention of the game or first observation of those formulas. See `literature/ORIGINALITY_REVIEW.md`.
 
-- [Integrated manuscript](paper/main.tex)
-- [Theorem A](paper/theorem_A/main.tex), [Theorem B](paper/theorem_B/main.tex), [Theorem C](paper/theorem_C/main.tex)
-- [Single-file Overleaf manuscript](overleaf/main.tex)
-- [References](paper/references.bib)
-
-Upload `overleaf/main.tex` to a blank Overleaf project and use pdfLaTeX. The separate `overleaf/theorem_*.tex` files are also self-contained.
-
-## Verify the results
+## Setup and minimal verification
 
 Python 3.10+; no external packages are needed for theorem verification:
 
-```console
+```sh
+git clone https://github.com/MonishECE/distance-constrained-subtraction-games.git
+cd distance-constrained-subtraction-games
 python src/verify_package.py
+python -m unittest discover -s tests -v
 ```
 
-This runs the solver self-tests, verifies both certificate families and boundary counterexamples, and checks the manuscript tables. Additional checks:
+The package verifier uses temporary output. It checks independent solvers, A/B and A=54 certificates, manuscript tables, and all standalone manuscript copies. It rejects optimized Python mode rather than allowing assertions to disappear.
 
-```console
-python src/verify_hierarchy.py       # 2583 hierarchy certificates + boundaries
-python src/check_j13_evidence.py     # fast artifact audit + fresh endpoint/boundary checks
-python src/verify_j13.py             # resumable j=13 run; skips checkpointed records
+Additional checks:
+
+```sh
+python src/check_j13_evidence.py
+python src/verify_collapses.py --out data/certificates/collapse_checks.json
+python src/a14_fourth_loss_checks.py --out data/certificates/a14_fourth_loss_checks.json
+python src/m2_small_checks.py --out data/certificates/m2_small_checks.json
+python src/evidence_manifest.py --check
 python src/sync_manuscripts.py --check
-python src/large_scale_checks.py     # universal recursion, closed-form runs, n=10^7
 ```
 
-See [reproducibility instructions](REPRODUCIBILITY.md) for individual commands and C++/LaTeX builds.
+For the complete independent C++ replay of all 10,323 interval certificates and eight collapses, see `REPRODUCIBILITY.md`. Local results are not represented as GitHub CI results; check the Actions run for the exact commit.
+
+## Read the research
+
+- `paper/main.tex` — integrated canonical manuscript.
+- `paper/theorem_A/main.tex`, `paper/theorem_B/main.tex`, `paper/theorem_C/main.tex` — standalone theorem sources.
+- `overleaf/main.tex` and `overleaf/theorem_*.tex` — synchronized single-file options.
+- `paper/MANUSCRIPT_CHANGE_REPORT.md` — required student revisions and prior-art corrections.
+- `notes/A14_FOURTH_LOSS.md`, `notes/M2_EXTENSION.md`, `notes/ENDPOINT_LAW_REVIEW.md` — current research status.
+- `audit/REPOSITORY_AUDIT_2026_12.md` and `audit/TECHNICAL_APPENDIX.md` — audit and machine-generated evidence tables.
+
+Upload a single Overleaf file to a blank project and use pdfLaTeX. The modular sources under `paper/` remain canonical.
 
 ## Repository contents
 
-| Directory | Contents |
+| Path | Contents |
 |---|---|
-| `paper/`, `overleaf/` | Manuscripts and bibliography |
-| `src/` | Python and C++ solvers, theorem verifiers, affine extractor |
-| `data/certificates/` | Exact certificate tables and boundary counterexamples |
-| `data/` | Supporting scan datasets |
-| `results/affine/` | Exact affine extraction outputs and limitations |
-| `figures/` | Representative full-state plot |
+| `src/`, `methodology/` | Solvers, verification, independent C++ replay |
+| `tests/` | Unit, integration, corruption, and optimized-mode tests |
+| `data/certificates/` | Exact certificates and boundary counterexamples |
+| `data/`, `results/affine/` | Preserved numerical evidence and affine limitations |
+| `paper/`, `overleaf/` | Canonical and single-file manuscripts |
+| `notes/` | Research notes, open problems, and historical planning material |
+| `DCSG Research Update/` | Unique archived Phase 7–11 supplements, not a redundant snapshot |
+| `audit/`, `audits/` | Current and historical independent reviews |
+| `literature/` | Verified prior-art source inventory |
+| `isef/` | Blank preparation checklists and official-source links |
+| `AI_USE.md` | AI-use inventory and student completion fields |
 
-Exploratory scan patterns and affine catalogs are computational evidence; they do not establish a uniform symbolic theorem. The theorem verifiers use finite repeated-state windows with an explicitly checked starting-position bridge.
+`notes/rejected/` preserves unsupported material as a negative finding; it is not release manuscript content. `LICENSE_DECISION.md` records the license choices still required from the team. `RELEASE.md` defines the release-candidate and official-release gates.
+
+## Verification boundary
+
+Exploratory scans and affine catalogs are computational evidence, not uniform symbolic theorems. Finite-window certificates use exact repeated rows and an explicitly checked starting-position bridge. Numerical evidence is never presented as a substitute for a symbolic proof.

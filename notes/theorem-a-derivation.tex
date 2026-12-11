@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem,longtable}
+\usepackage{xcolor,hyperref}
+\usepackage{xurl}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Derivation strategy}
+
+\title{\textbf{The Distance-Constrained Subtraction Game}\\[0.4em]
+\Large Deriving Theorem A from the Rules: a High-School-to-Research Guide}
+\author{Distance-Constrained Subtraction Games research group}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{How to use this document}
+\addcontentsline{toc}{section}{How to use this document}
+
+Read this as a guided derivation, not as something to memorize. The goal is to prove, from the legal-move rule alone, that every losing-state row is a single interval and that the game has only finitely many state kinds. That argument is the foundation for the later universal recurrence, the finite-window certificates, and any serious attempt at the endpoint theorem.
+
+Use this order:
+\begin{enumerate}
+\item Read Sections 1--2 slowly and reproduce every example by hand.
+\item Cover the proof of Theorem A and reconstruct it before reading the printed version.
+\item Do the exercises. Do not skip the mediocre-looking index bookkeeping; research errors usually begin there.
+\item Return to the theorem and identify which sentences are definitions, observations, induction hypotheses, and algebraic manipulation.
+\item Use the checklist at the end before attempting Theorem B, Theorem C, or the endpoint law.
+\end{enumerate}
+
+This note does not claim that the game or its known periodicity phenomenon is new. Gurvich studied the same distance condition in 2012. The research problem addressed by this project is the exact structure and classification proved here and later.
+
+\section{The game, precisely}
+
+Fix integers $k\ge1$ and $m\ge0$.
+
+\begin{definition}[Distance-constrained subtraction game]
+A position is a pair
+\[
+(n,s),
+\]
+where $n\ge0$ is the number of counters remaining and $s\in\{1,\ldots,k\}$ records the size of the previous move. The initial position has no previous move.
+
+From $(n,s)$, a move chooses $r$ such that
+\[
+1\le r\le k,\qquad r\le n,\qquad |r-s|>m.
+\]
+The move removes $r$ counters and changes the state to $(n-r,r)$. On the first move, the distance restriction is absent; only $1\le r\le n$ and $r\le k$ are required.
+
+A player unable to move loses. This is normal play.
+\end{definition}
+
+\begin{remark}
+The first move is not a special case of the second-move rule. It has no $s$. Do not invent a default value such as $s=0$ unless that convention is explicitly justified; the analysis starts each game with a clean state.
+\end{remark}
+
+A heap alone is insufficient state after at least one move. The same heap size $n$ can be winning after a small previous move and losing after a large one, because the legal moves differ.
+
+\subsection*{Why a position, not just a heap, is the state}
+
+Suppose $n=10$, $k=5$, and $m=1$. If $s=1$, a move $r=1$ is forbidden because $|1-1|\le1$, but $r=4$ or $5$ may be legal depending on the heap. If $s=5$, then $r=3,4,5$ are forbidden by the distance rule, but $r=1,2$ may be legal. The number of counters does not determine what can happen next. The pair $(n,s)$ does.
+
+The initial move therefore matters for future strategy even though it is unrestricted once $n$ is known.
+
+\section{P-states, N-states, and the row array}
+
+\begin{definition}
+A position is a \textbf{P-position}, or previous-player win, if the player to move from it loses under optimal play. It is an \textbf{N-position}, or next-player win, otherwise.
+\end{definition}
+
+In normal finite impartial games, a position is P exactly when every legal move reaches an N-position. Equivalently, it is P exactly when no legal move reaches a P-position. This recursive rule is the engine of the whole theorem.
+
+\begin{definition}[Row of previous moves]
+For each $n\ge0$, define
+\[
+Q_n=\{s\in\{1,\ldots,k\}:(n,s)\text{ is a P-position}\}.
+\]
+Thus $Q_n$ lists exactly the previous-move values for which the position $(n,s)$ is losing.
+\end{definition}
+
+\begin{definition}[Potential P-reaching removals]
+\begin{equation}
+A_n=\{r:1\le r\le \min(k,n)\ \text{and}\ r\in Q_{n-r}\}.
+\end{equation}
+A removal $r\in A_n$ means exactly this: if removals were unconstrained by distance, taking $r$ counters would leave the P-state $(n-r,r)$.
+\end{definition}
+
+The set $A_n$ ignores the current previous move $s$. That is the key simplification. We first decide which removals could possibly be good, then intersect the resulting constraints on $s$.
+
+For the unrestricted initial position, define $P_0(n)$ to be true exactly when the ordinary starting heap of $n$ counters is losing.
+
+\begin{example}[$k=1,m=0$]
+Only one counter can be removed each turn, and the same move cannot be repeated immediately.
+\[
+n=0:\ \text{no move, so P.}
+\]
+For every $n\ge1$, the first player removes the one available counter and the other player has no legal move. Therefore every $n\ge1$ is N. The eventual starting sequence is
+\[
+P,N,N,N,\ldots
+\]
+and it is eventually periodic, but the single exceptional value $n=0$ prevents periodicity from $n=0$.
+\end{example}
+
+\begin{example}[$k=2,m=0$]
+The first several starting outcomes are
+\[
+P,N,N,P,N,N,P,N,N,P,\ldots
+\]
+The exact pattern has period $3$. You should verify the first several positions by hand using the rule that a move cannot repeat the previous size.
+\end{example}
+
+\section{Terminal rows and the interval theorem}
+
+\begin{definition}
+For $n=0$, there are no legal moves. Therefore every previous-removal value $s\in\{1,\ldots,k\}$ makes $(0,s)$ a losing state:
+\begin{equation}
+Q_0=\{1,\ldots,k\}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Exact interval theorem]\label{thm:interval}
+For every $n\ge0$:
+\begin{enumerate}
+\item If $A_n=\varnothing$, then $Q_n=\{1,\ldots,k\}$.
+\item If $A_n\ne\varnothing$, then
+\[
+Q_n=\left[\max\{1,\max A_n-m\},\ \min\{k,\min A_n+m\}\right]\cap\mathbb Z.
+\]
+An interval whose left endpoint exceeds its right endpoint is empty. Every non-full $Q_n$ has at most $2m+1$ consecutive integers.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Reading the formula}
+
+The formula looks strange before the idea appears. Ask four questions about a proposed $s$:
+
+\begin{enumerate}
+\item Is $s$ between $1$ and $k$? If not, it is not in the universe of previous moves.
+\item Is every removal in $A_n$ forbidden by distance? If yes, the state is losing.
+\item Could one removal in $A_n$ still be legal? If yes, the state is winning.
+\item What is the largest possible number of consecutive $s$ values satisfying all those bounds?
+\end{enumerate}
+
+For a single $r\in A_n$, the position $(n,s)$ permits that move precisely when
+\[
+|r-s|>m.
+\]
+Therefore $(n,s)$ is non-P whenever it has at least one $r\in A_n$ with $|r-s|>m$. It is P exactly when no such $r$ exists. For every $r\in A_n$, this means
+\[
+|r-s|\le m,
+\]
+or equivalently
+\[
+r-m\le s\le r+m.
+\]
+Intersect these intervals over all $r\in A_n$:
+\[
+\max_{r\in A_n}(r-m)\le s\le\min_{r\in A_n}(r+m).
+\]
+That is exactly
+\[
+\max A_n-m\le s\le\min A_n+m.
+\]
+Finally, clip to the legal universe $1\le s\le k$. If $A_n$ is empty, there is no forbidden move, so every $s$ works.
+
+\begin{proof}
+Let $n\ge0$ and $s\in\{1,\ldots,k\}$.
+
+If $A_n=\varnothing$, no removal leads to a P-position. By the definition of P-positions, every $s$ is losing, so $Q_n=\{1,\ldots,k\}$.
+
+Now suppose $A_n\ne\varnothing$. A legal move $r$ from $(n,s)$ is available to a P-child precisely when $r\in A_n$ and $|r-s|>m$. Therefore $(n,s)$ is P exactly when every $r\in A_n$ fails that legality test:
+\[
+|r-s|\le m\qquad\text{for every }r\in A_n.
+\]
+For a fixed $r$, this inequality is equivalent to
+\[
+r-m\le s\le r+m.
+\]
+Taking the intersection over all $r\in A_n$ gives
+\[
+\max(A_n)-m\le s\le\min(A_n)+m.
+\]
+Clipping to $1\le s\le k$ gives
+\[
+Q_n=[\max\{1,\max A_n-m\},\min\{k,\min A_n+m\}]\cap\mathbb Z.
+\]
+The largest possible interval length is $(\min A_n+m)-(\max A_n-m)+1=2m+1-(\max A_n-\min A_n)\le2m+1$. If the lower endpoint exceeds the upper endpoint, the intersection is empty.
+\end{proof}
+
+\begin{remark}
+The formula proves that a non-full row is not merely a union of intervals. It is one consecutive block. This is the structural fact used by the C++ replay, interval solvers, and the affine extractors.
+\end{remark}
+
+\begin{example}[Non-full rows can be empty]
+Suppose $k=5$, $m=1$, and $A_n=\{1,5\}$. Then
+\[
+Q_n=[\max(1,5-1),\min(5,1+1)]=[4,2],
+\]
+which is empty. Both candidate moves can serve as winning moves for every legal $s$; no previous move makes the state losing.
+\end{example}
+
+\begin{example}[Full row from no good reply]
+Suppose $A_n=\varnothing$. Then no removal reaches a child P-state. Whatever the previous move was, the player has no immediate winning move, so all $s\in\{1,\ldots,k\}$ are P-values.
+\end{example}
+
+\section{Finite memory: why a computer can compute rows}
+
+\begin{lemma}[Finite-memory recurrence]\label{lem:memory}
+For fixed $k,m$, the row $Q_n$ is determined by the $k$ preceding rows
+\[
+Q_{n-1},Q_{n-2},\ldots,Q_{n-k},
+\]
+whenever $n\ge k$.
+\end{lemma}
+
+\begin{proof}
+To determine $A_n$, choose a possible removal $r$ with $1\le r\le k$. Whether $r\in A_n$ depends only on whether $r\in Q_{n-r}$. For every $r$,
+\[
+0\le n-r\le n-1,
+\]
+and because $r\le k$, the preceding $k$ rows are enough. Once $A_n$ is known, Theorem~\ref{thm:interval} determines $Q_n$ exactly. Hence the assertion holds.
+\end{proof}
+
+\begin{remark}
+This is a recurrence for sets, not merely a numerical guess that appears periodic. The transition is exact: eight possible values, one deterministic update rule.
+\end{remark}
+
+\begin{example}
+For $k=3$, computing $Q_{20}$ uses $Q_{19},Q_{18},Q_{17}$ only. It does not require the entire history before $Q_{17}$. Unknown lower rows are never queried because no move removes more than $3$ counters.
+\end{example}
+
+\section{Eventual periodicity from finite memory}
+
+\begin{theorem}[Eventual P/N periodicity]\label{thm:periodicity}
+For every fixed $k\ge1$ and $m\ge0$, the sequence $(Q_n)_{n\ge0}$ is eventually periodic, and the unrestricted starting-state sequence is also eventually periodic.
+\end{theorem}
+
+\begin{proof}
+Each $Q_n$ is a subset of $\{1,\ldots,k\}$. Therefore there are at most
+\[
+2^k
+\]
+possible individual rows. Group consecutive rows into blocks of length $k$:
+\[
+W_n=(Q_n,Q_{n+1},\ldots,Q_{n+k-1}).
+\]
+There are at most
+\[
+(2^k)^k=2^{k^2}
+\]
+different windows $W_n$.
+
+By Lemma~\ref{lem:memory}, $Q_{n+k}$ is determined by $Q_n,\ldots,Q_{n+k-1}$. Consequently, $W_{n+1}$ is determined by $W_n$: delete the first row and append the uniquely determined next row.
+
+Since there are finitely many possible windows, two windows must eventually coincide. Choose $i<j$ such that
+\[
+W_i=W_j.
+\]
+Set $p=j-i\ge1$. We prove by induction that
+\[
+Q_{i+t}=Q_{i+p+t}
+\]
+for every $t\ge0$. The claim is true for $0\le t<k$ because $W_i=W_j$. Suppose it is true through $t+k-2$. Then the $k$ preceding rows used to compute $Q_{i+t+k-1}$ and $Q_{i+p+t+k-1}$ agree. By Lemma~\ref{lem:memory}, their next rows agree as well. This completes the induction.
+
+Therefore all rows are periodic from index $i$ onward, with period $p$.
+
+For the initial starting sequence, observe that when $n\ge i+k$, the rows needed to decide whether $n$ and $n+p$ are P are the same:
+\[
+Q_{n},Q_{n-1},\ldots,Q_{n-k}
+=
+Q_{n+p},Q_{n+p-1},\ldots,Q_{n+p-k}.
+\]
+Both sequences have the same rows by the established periodicity, so they produce the same $A_n$ and the same starting outcome. After a finite prefix, the starting P/N sequence consequently has period $p$ as well.
+\end{proof}
+
+\begin{remark}
+The proof gives existence, not a small period. A smaller period may occur, as with collapse cases. It also does not say periodicity begins at zero.
+\end{remark}
+
+\subsection{Why the phenomenon is only eventual}
+
+The $k=1,m=0$ game gives
+\[
+P,N,N,N,\ldots.
+\]
+It is periodic from $n=1$, not from $n=0$. A certificate that jumps from a finite sample directly to a global formula without a bridge can therefore be wrong even when a period exists.
+
+\section{A complete worked example}
+
+Take $k=2$ and $m=0$. We compute several rows without a computer.
+
+The terminal row is
+\[
+Q_0=\{1,2\}.
+\]
+
+For $n=1$:
+- A move of size 1 leads to state $(0,1)$, which is P, so $1\in A_1$.
+- $A_1=\{1\}$. The interval theorem gives
+\[
+Q_1=[\max(1,1-0),\min(2,1+0)]=[1,1]=\{1\}.
+\]
+
+For $n=2$:
+- $r=1$ reaches $(1,1)$; since $Q_1=\{1\}$, this reaches P, so $1\in A_2$.
+- $r=2$ reaches $(0,2)$, a terminal P-position, so $2\in A_2$.
+- $A_2=\{1,2\}$. Then $Q_2=[\max(1,2),\min(2,1)]=\emptyset$.
+
+For $n=3$:
+- $r=1$ reaches $(2,1)$; $Q_2$ is empty, so this does not reach P.
+- $r=2$ reaches $(1,2)$; $Q_1=\{1\}$, so $2\notin Q_1$.
+- Thus $A_3=\varnothing$ and $Q_3=\{1,2\}$.
+
+For $n=4$:
+- $r=1$ reaches $(3,1)$, and $Q_3$ contains 1, so $1\in A_4$.
+- $r=2$ reaches $(2,2)$; $Q_2$ is empty, so $2\notin A_4$.
+- Hence $A_4=\{1\}$ and $Q_4=[\max(1,1),\min(2,1)]=\{1\}$.
+
+Continuing gives
+\[
+Q_0,Q_1,Q_2,Q_3,Q_4,Q_5,\ldots
+=
+\{1,2\},\{1\},\varnothing,\{1,2\},\{1\},\varnothing,\ldots
+\]
+The starting outcomes are P,N,N,P,N,N,P,N,N,\ldots. The row window repeats every three positions after the beginning.
+
+\section{How to prove a related result yourself}
+
+Use this sequence every time:
+\begin{enumerate}
+\item Write the exact state, not a shorthand that hides the previous move.
+\item Define potential P-reaching moves $A_n$.
+\item Prove the row structure from the legal-move inequality.
+\item Prove that the whole row is determined by a finite history.
+\item Count possible histories.
+\item Apply pigeonhole and induction.
+\item Separate the starting-position predicate from the full-state period.
+\item Test the boundary cases and a small example by hand.
+\end{enumerate}
+
+If a proposed proof skips step 3 and begins with computation, it has not proved Theorem A.
+
+\section{Exercises and solutions}
+
+\subsection*{Set A: definitions}
+\begin{enumerate}[label=A\arabic*.]
+\item Explain why $n$ alone is not a sufficient state after a move has been made.
+\item For $k=4,m=1$, list the legal moves from $(6,3)$.
+\item Define $A_n$ without using the words ``winning move.''
+\item Why does $r\in A_n$ depend only on $Q_{n-r}$ and not directly on $s$?
+\end{enumerate}
+
+\subsection*{Set B: rows}
+\begin{enumerate}[label=B\arabic*.]
+\item Prove the interval theorem without reading Section 3.
+\item Suppose $A_n=\{4,7,12\}$ and $m=2$. Compute the resulting $Q_n$ before clipping to $1\le s\le k$.
+\item Give an example where $A_n$ is nonempty and $Q_n$ is empty.
+\item Prove that a non-full row has at most $2m+1$ entries.
+\end{enumerate}
+
+\subsection*{Set C: recurrence and periodicity}
+\begin{enumerate}[label=C\arabic*.]
+\item Prove Lemma \ref{lem:memory} using only the definition of $A_n$.
+\item Prove that if $Q_t=Q_{t+p}$ for $t,t+1,\ldots,t+k-1$, then $Q_{t+k}=Q_{t+p+k}$.
+\item Explain why a repeating window gives one period for all later rows, not merely for the next row.
+\item Find a case where the starting sequence's first P-position occurs before a proposed row period begins.
+\end{enumerate}
+
+\subsection*{Solutions and hints}
+\begin{enumerate}
+\item A state can have the same heap size and different legal moves because the forbidden interval depends on the previous removal.
+\item From $(6,3)$ with $k=4,n=6$, the bound is $r\le4$ and $|r-3|>1$. Thus $r=1$ only, since $r=2,3,4$ are all within distance $1$ of 3. The first-move restriction does not apply after a move.
+\item $A_n=\{r:1\le r\le\min(k,n),\ r\in Q_{n-r}\}$.
+\item The membership test for $r$ asks whether the child $(n-r,r)$ is P; that child is described by $Q_{n-r}$. The current $s$ is irrelevant until we ask whether the candidate move is legal.
+\item B2: $\max A_n=12$, $\min A_n=4$. The un-clipped intersection is $[10,6]$, which is empty. Therefore the final row is empty.
+\item B3: Choose $m=1$, $A_n=\{1,5\}$, and $k\ge5$. The formula gives $[4,2]$, an empty interval.
+\item C1: each candidate $r$ queries only one prior row, at most $k$ places back.
+\item C2: the two windows of length $k$ agree, so their deterministic successor is identical.
+\item C4: Theorem A gives only eventual periodicity; $k=1,m=0$ is the standard example.
+\end{enumerate}
+
+\section{What this proof does and does not give you}
+
+\subsection*{It does give you}
+\begin{itemize}
+\item a compressed representation of every P-state row;
+\item a finite algorithm for every fixed $(k,m)$;
+\item the reason full-state periods must exist;
+\item the bridge from finite windows to an all-$n$ theorem;
+\item a concrete target for mechanized checking.
+\end{itemize}
+
+\subsection*{It does not give you}
+\begin{itemize}
+\item the least period;
+\item the value of the period as a function of $k$;
+\item the endpoint of a certified parameter interval;
+\item novelty over prior literature;
+\item permission to call a finite scan a theorem.
+\end{itemize}
+
+This distinction is central to the research project. A verifier can prove a fixed parameter once you exhibit a repeated full-state window and check the finite starting bridge. It cannot, by itself, choose the next general theorem.
+
+\section{Connection to the current research frontier}
+
+Theorem A is the source of the computational bottleneck and the current research opening:
+\begin{enumerate}
+\item For fixed $k$, rows repeat eventually, but finding a short repeat window may be difficult.
+\item The universal game's rows have an extra binary structure, giving Theorem C's recurrence.
+\item The proposed endpoint law concerns a uniform endpoint over infinitely many parameter families.
+\item Proving it requires the same interval logic plus a uniform control of which rows are empty.
+\end{enumerate}
+
+Before attempting the endpoint theorem, you should be able to prove this checkpoint without notes:
+
+\begin{quote}
+For fixed $j$ and $k$, write down the universal one-runs, derive the row formula for one candidate window, verify the candidate $k$-row equality, and verify the starting bridge. Then explain which step fails when $j$ varies.
+\end{quote}
+
+That failure is the research problem.
+
+\section{A notebook for the next proof}
+
+Keep a proof journal with these columns:
+\begin{center}
+\begin{tabular}{p{0.22\linewidth}p{0.22\linewidth}p{0.46\linewidth}}
+\toprule
+Claim & Evidence & Status \\
+\midrule
+Symbolic derivation & Written proof & proved / checked / unclear \\
+Finite check & Command and output & reproduced / not reproduced \\
+Counterexample & Explicit move sequence & survived / failed \\
+Literature comparison & Primary source and page & checked / missing \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write the exact failing step, not just ``did not work.'' A precise failure is often the seed of a lemma.
+
+\appendix
+\section{Notation reference}
+\begin{longtable}{p{0.25\linewidth}p{0.65\linewidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$D(k,m)$ & the game with cap $k$ and distance margin $m$\\
+$(n,s)$ & $n$ counters remain; previous removal was $s$\\
+$Q_n$ & previous removals $s$ for which $(n,s)$ is P\\
+$A_n$ & removals that would reach a P-state child\\
+$P_0(n)$ & the unrestricted heap of $n$ counters is P\\
+$N$ & a position from which the player to move can force a win\\
+\bottomrule
+\end{longtable}
+
+\section{Self-check before research work}
+Answer yes or no:
+\begin{enumerate}
+\item Can you derive the interval formula without looking?
+\item Can you explain why finite memory implies eventual periodicity?
+\item Can you state the difference between a repeated starting bit and a repeated $k$-row window?
+\item Can you compute a $Q_n$ table for one nontrivial game?
+\item Can you give a counterexample to a false ``periodic from $n=0$'' claim?
+\item Can you explain why a finite scan never proves an all-$n$ uniform theorem?
+\end{enumerate}
+
+If any answer is no, return to the corresponding section and reproduce it with the source closed.
+
+\end{document}

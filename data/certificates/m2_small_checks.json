@@ -1,0 +1,249 @@
+{
+  "scope": "Fourteen stored m=2 scans reproduced through n=10000; repeated-window cases have fixed-k induction certificates. No parameter-uniform m=2 theorem is claimed.",
+  "source": "data/comparison/m0_m1_m2_k2_15_n10000_scan_results.csv",
+  "source_sha256": "1689660799f6792fe5b6e3308c7777149bdf72dd4f7747e2831a4f035d47961a",
+  "scan_records_reproduced": 14,
+  "fixed_k_certificates": 8,
+  "records": [
+    {
+      "m": 2,
+      "k": 2,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 1,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 0,
+      "full_state_period": 1,
+      "bridge_through_inclusive": 2,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 1,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 0,
+      "full_state_period": 1,
+      "bridge_through_inclusive": 3,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 1,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "COMPUTATIONAL_SUPPORT_ONLY",
+      "fixed_k_certificate": false,
+      "full_state_window_search_through_start_period_multiple": 4
+    },
+    {
+      "m": 2,
+      "k": 5,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 1,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "COMPUTATIONAL_SUPPORT_ONLY",
+      "fixed_k_certificate": false,
+      "full_state_window_search_through_start_period_multiple": 4
+    },
+    {
+      "m": 2,
+      "k": 6,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 1,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "COMPUTATIONAL_SUPPORT_ONLY",
+      "fixed_k_certificate": false,
+      "full_state_window_search_through_start_period_multiple": 4
+    },
+    {
+      "m": 2,
+      "k": 7,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 1,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "COMPUTATIONAL_SUPPORT_ONLY",
+      "fixed_k_certificate": false,
+      "full_state_window_search_through_start_period_multiple": 4
+    },
+    {
+      "m": 2,
+      "k": 8,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 1,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "COMPUTATIONAL_SUPPORT_ONLY",
+      "fixed_k_certificate": false,
+      "full_state_window_search_through_start_period_multiple": 4
+    },
+    {
+      "m": 2,
+      "k": 9,
+      "scan_n_max": 10000,
+      "period": 1,
+      "scan_preperiod": 12,
+      "residues": [],
+      "scan_reproduced": true,
+      "status": "COMPUTATIONAL_SUPPORT_ONLY",
+      "fixed_k_certificate": false,
+      "full_state_window_search_through_start_period_multiple": 4
+    },
+    {
+      "m": 2,
+      "k": 10,
+      "scan_n_max": 10000,
+      "period": 11,
+      "scan_preperiod": 0,
+      "residues": [
+        0
+      ],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 3,
+      "full_state_period": 11,
+      "bridge_through_inclusive": 23,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    },
+    {
+      "m": 2,
+      "k": 11,
+      "scan_n_max": 10000,
+      "period": 61,
+      "scan_preperiod": 0,
+      "residues": [
+        0,
+        13,
+        25,
+        37,
+        49
+      ],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 0,
+      "full_state_period": 61,
+      "bridge_through_inclusive": 71,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    },
+    {
+      "m": 2,
+      "k": 12,
+      "scan_n_max": 10000,
+      "period": 13,
+      "scan_preperiod": 0,
+      "residues": [
+        0
+      ],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 0,
+      "full_state_period": 52,
+      "bridge_through_inclusive": 63,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    },
+    {
+      "m": 2,
+      "k": 13,
+      "scan_n_max": 10000,
+      "period": 14,
+      "scan_preperiod": 0,
+      "residues": [
+        0
+      ],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 25,
+      "full_state_period": 56,
+      "bridge_through_inclusive": 93,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    },
+    {
+      "m": 2,
+      "k": 14,
+      "scan_n_max": 10000,
+      "period": 15,
+      "scan_preperiod": 0,
+      "residues": [
+        0
+      ],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 27,
+      "full_state_period": 30,
+      "bridge_through_inclusive": 70,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    },
+    {
+      "m": 2,
+      "k": 15,
+      "scan_n_max": 10000,
+      "period": 16,
+      "scan_preperiod": 0,
+      "residues": [
+        0
+      ],
+      "scan_reproduced": true,
+      "status": "FIXED_K_CERTIFICATE_PLUS_INDUCTION",
+      "fixed_k_certificate": true,
+      "window_start": 53,
+      "full_state_period": 32,
+      "bridge_through_inclusive": 99,
+      "independent_solvers": [
+        "interval",
+        "direct_boolean",
+        "event"
+      ]
+    }
+  ]
+}

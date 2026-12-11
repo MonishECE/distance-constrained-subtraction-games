@@ -65,7 +65,7 @@ Set $T=\lfloor(k+1)/2\rfloor-1$. The stated inequality gives $2a-k-1<T$. We prov
 
 Consequently $B_n$ contains only middle moves. At least one exists, and all are at the same midpoint or at two consecutive midpoints. The row rule makes $Q_n(k)$ nonempty, with lower endpoint at least $\lfloor n/2\rfloor-1$. The induction holds. Since $B_n\ne\varnothing$, each such starting heap is winning.
 
-Finally, take $n=2a$. A move to a child $v\le k$ could reach a losing state only at the midpoint $r=v=a$. But $u(a)=0$. A move to a child $v>k$ has $r\le2a-k-1<T$ and is excluded by the same row bound. Thus $B_{2a}(k)=\varnothing$, and heap $2a$ is losing.
+Finally, take $n=2a$. A move to an old child of size at least $5$ could reach a losing state only at the midpoint $r=v=a$. But $u(a)=0$. For an old child of size $v\le4$, the removal is $2a-v\ge10$ because $a\ge7$, while the small universal row contains only previous removals at most $v+1\le5$; this move is also excluded. A move to a child $v>k$ has $r\le2a-k-1<T$ and is excluded by the same row bound. Thus $B_{2a}(k)=\varnothing$, and heap $2a$ is losing.
 \end{proof}
 
 \section*{3. A simple interval and a sharp lower boundary}

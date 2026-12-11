@@ -1,0 +1,110 @@
+{
+  "scope": "Eight separate fixed-k collapse certificates plus induction; not included in the 10323 interval-pair count.",
+  "certificates": 8,
+  "records": [
+    {
+      "k": 5,
+      "A": 6,
+      "period": 18,
+      "window_start": 3,
+      "bridge": 25,
+      "least_start_period": 6,
+      "max_n_checked": 92,
+      "upper_failure": {
+        "k": 6,
+        "first_n": 6
+      }
+    },
+    {
+      "k": 7,
+      "A": 8,
+      "period": 24,
+      "window_start": 15,
+      "bridge": 45,
+      "least_start_period": 8,
+      "max_n_checked": 120,
+      "upper_failure": {
+        "k": 8,
+        "first_n": 8
+      }
+    },
+    {
+      "k": 29,
+      "A": 30,
+      "period": 90,
+      "window_start": 24,
+      "bridge": 142,
+      "least_start_period": 30,
+      "max_n_checked": 428,
+      "upper_failure": {
+        "k": 30,
+        "first_n": 30
+      }
+    },
+    {
+      "k": 117,
+      "A": 118,
+      "period": 354,
+      "window_start": 0,
+      "bridge": 470,
+      "least_start_period": 118,
+      "max_n_checked": 1660,
+      "upper_failure": {
+        "k": 118,
+        "first_n": 118
+      }
+    },
+    {
+      "k": 469,
+      "A": 470,
+      "period": 1410,
+      "window_start": 0,
+      "bridge": 1878,
+      "least_start_period": 470,
+      "max_n_checked": 6588,
+      "upper_failure": {
+        "k": 470,
+        "first_n": 470
+      }
+    },
+    {
+      "k": 1877,
+      "A": 1878,
+      "period": 5634,
+      "window_start": 0,
+      "bridge": 7510,
+      "least_start_period": 1878,
+      "max_n_checked": 26300,
+      "upper_failure": {
+        "k": 1878,
+        "first_n": 1878
+      }
+    },
+    {
+      "k": 7509,
+      "A": 7510,
+      "period": 22530,
+      "window_start": 0,
+      "bridge": 30038,
+      "least_start_period": 7510,
+      "max_n_checked": 105148,
+      "upper_failure": {
+        "k": 7510,
+        "first_n": 7510
+      }
+    },
+    {
+      "k": 30037,
+      "A": 30038,
+      "period": 90114,
+      "window_start": 0,
+      "bridge": 120150,
+      "least_start_period": 30038,
+      "max_n_checked": 420540,
+      "upper_failure": {
+        "k": 30038,
+        "first_n": 30038
+      }
+    }
+  ]
+}

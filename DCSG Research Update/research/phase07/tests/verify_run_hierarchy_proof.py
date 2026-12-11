@@ -5,6 +5,10 @@ The finite checks test implementations. The algebraic equalities hold as formal
 identities in the indeterminate x=2**j (represented by exact rational pairs).
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import json
 from fractions import Fraction as F
 from pathlib import Path

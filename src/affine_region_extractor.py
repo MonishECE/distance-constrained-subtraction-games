@@ -360,6 +360,8 @@ def write_summary(out,results,tracks,track_validation,boundary):
 
 
 def selftest():
+    if not __debug__:
+        raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
     # Tests don't depend on an assumed affine family.
     for k in range(2,9):
         for m in (0,1,2):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate standalone Overleaf main/C sources from canonical modular sources."""
+"""Generate standalone Overleaf sources from canonical modular sources."""
 import argparse
 from pathlib import Path
 import re
@@ -18,11 +18,14 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     for source, dest in [('paper/main.tex', 'overleaf/main.tex'),
+                         ('paper/theorem_A/main.tex', 'overleaf/theorem_A.tex'),
+                         ('paper/theorem_B/main.tex', 'overleaf/theorem_B.tex'),
                          ('paper/theorem_C/main.tex', 'overleaf/theorem_C.tex')]:
         expected = expand(ROOT / source)
         path = ROOT / dest
         if args.check:
-            assert path.read_text(encoding='utf-8') == expected, dest
+            if path.read_text(encoding='utf-8') != expected:
+                raise RuntimeError(f'Manuscript out of sync: {dest}')
         else:
             path.write_text(expected, encoding='utf-8')
         print('PASS' if args.check else 'SYNC', dest)

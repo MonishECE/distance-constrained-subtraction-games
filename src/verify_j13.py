@@ -16,11 +16,17 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_manifest import loads_json_strict
 
 sys.path.insert(0, 'src')
 from verify_hierarchy import certify, falsify
 
 REGIMES = [(13654, 10922, 13653), (21846, 15018, 20025)]
+EXPECTED_PARAMS = {(A, k) for A, lo, hi in REGIMES for k in range(lo, hi + 1)}
 COLLAPSE = (30038, 30037)
 BASE = Path('data/certificates')
 CHECKPOINT = BASE / 'regime_hierarchy_j13_records.jsonl'
@@ -29,17 +35,69 @@ CHECKPOINT = BASE / 'regime_hierarchy_j13_records.jsonl'
 def load_done():
     done = {}
     if CHECKPOINT.exists():
-        for line in CHECKPOINT.read_text(encoding='utf-8').splitlines():
-            if line.strip():
-                rec = json.loads(line)
-                done[(rec['A'], rec['k'])] = rec
+        data = CHECKPOINT.read_bytes()
+        if data and not data.endswith(b'\n'):
+            last_break = data.rfind(b'\n')
+            tail = data[last_break + 1:]
+            try:
+                loads_json_strict(tail)
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                data = data[:last_break + 1]
+            else:
+                data += b'\n'
+            CHECKPOINT.write_bytes(data)
+        for line_number, line in enumerate(data.decode('utf-8').splitlines(), 1):
+            if not line.strip():
+                continue
+            rec = loads_json_strict(line)
+            expected_keys = {'k', 'A', 'period', 'window_start', 'bridge',
+                             'least_start_period', 'max_n_checked'}
+            if set(rec) != expected_keys or not all(type(value) is int for value in rec.values()):
+                raise ValueError(f'Invalid checkpoint record at line {line_number}')
+            A, k, p, t = (rec[key] for key in ('A', 'k', 'period', 'window_start'))
+            if ((A, k) not in EXPECTED_PARAMS or
+                    p != 2 * k + A + 2 or not 0 <= t <= 2 * p or
+                    rec['bridge'] != t + k + p - 1 or
+                    rec['max_n_checked'] < rec['bridge'] or
+                    rec['least_start_period'] != (A if k == A - 1 else p)):
+                raise ValueError(f'Inconsistent checkpoint record at line {line_number}')
+            if (A, k) in done:
+                raise ValueError(f'Duplicate checkpoint record at line {line_number}')
+            done[(A, k)] = rec
     return done
+
+
+def validate_against_published(done, freshly_certified, out_csv):
+    """Prevent a reused checkpoint from silently replacing published evidence."""
+    if not out_csv.exists():
+        if set(done) != freshly_certified:
+            raise RuntimeError('Cached j=13 records require the published CSV; '
+                               'remove the checkpoint to recertify from scratch')
+        return 0
+    summary_path = out_csv.with_name('regime_hierarchy_j13_summary.json')
+    summary = loads_json_strict(summary_path.read_text(encoding='utf-8'))
+    if hashlib.sha256(out_csv.read_bytes()).hexdigest() != summary['certificate_csv_sha256']:
+        raise RuntimeError('Published j=13 CSV does not match its recorded SHA-256')
+    with out_csv.open(newline='', encoding='utf-8') as handle:
+        rows = [{key: int(value) for key, value in row.items()}
+                for row in csv.DictReader(handle)]
+    published = {}
+    for row in rows:
+        key = (row['A'], row['k'])
+        if key in published:
+            raise RuntimeError(f'Duplicate published j=13 record: {key}')
+        published[key] = row
+    if published != done:
+        raise RuntimeError('New or cached j=13 records do not match published evidence; '
+                           'review the difference instead of overwriting it')
+    return len(done) - len(freshly_certified)
 
 
 def main():
     BASE.mkdir(parents=True, exist_ok=True)
     only = int(sys.argv[1]) if len(sys.argv) > 1 else None
     done = load_done()
+    freshly_certified = set()
     with CHECKPOINT.open('a', encoding='utf-8') as f:
         for A, lo, hi in REGIMES:
             if only is not None and A != only:
@@ -52,6 +110,7 @@ def main():
                 f.write(json.dumps(rec) + '\n')
                 f.flush()
                 done[(A, k)] = rec
+                freshly_certified.add((A, k))
                 if (k - lo) % 200 == 0:
                     print(f'  k={k} ({k - lo + 1}/{hi - lo + 1})', flush=True)
     print('checkpoint records:', len(done), flush=True)
@@ -63,6 +122,8 @@ def main():
 
     records = [done[(A, k)] for A, lo, hi in REGIMES for k in range(lo, hi + 1)]
     out_csv = BASE / 'regime_hierarchy_j13.csv'
+    reused = validate_against_published(done, freshly_certified, out_csv)
+    print('published checkpoint records crosschecked:', reused, flush=True)
     with out_csv.open('w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(records[0]))
         w.writeheader()

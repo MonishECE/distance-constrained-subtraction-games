@@ -11,6 +11,10 @@ Run from the overlay or project root:
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 from independent_b_audit import direct_solver
 from independent_hierarchy_audit import event_solver
 

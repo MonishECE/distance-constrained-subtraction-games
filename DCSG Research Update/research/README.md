@@ -15,7 +15,7 @@ This directory contains **unmerged research supplements** prepared for review. I
 - **Reviewed symbolic arguments:** Read the exact proof and its prerequisites. Independent author review and a complete originality review are still required.
 - **Computer-assisted finite certificates:** Valid only for the exact parameters and verification method stated. Finite evidence alone does not prove a uniform theorem.
 - **Open:** Full positive periodicity across all group indices, complete upper-endpoint formula, fourth positive losing heap, and comprehensive comparison with prior literature.
-- The original integrated manuscript and native combined test suite **have not been validated as part of this publication bundle**.
+- The original integrated manuscript and native combined test suite were not validated when this bundle was prepared. The December 2026 maintenance audit later ran them; see `audit/REPOSITORY_AUDIT_2026_12.md` for its scope.
 
 ## How to verify
 
@@ -35,4 +35,4 @@ Use ASD-STE100-inspired clear English. Separate: **proved**, **computer-assisted
 
 ## Publication status
 
-This package does **not** mean that GitHub has received the research additions. The supplied PowerShell script is an optional manual publication route. It pushes to a *new branch*; it does not merge to `main`.
+Commit `596b48bba792939747fe5b68261ee3cb16f11d0f` added this package to the canonical `main` branch. The former publishing route is superseded; see `HOW_TO_PUBLISH.md`. The package remains an archived supplement, not an automatically integrated student manuscript.

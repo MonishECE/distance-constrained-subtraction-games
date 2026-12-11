@@ -1,0 +1,56 @@
+# AI-use inventory and student completion record
+
+**Status:** Working disclosure record, updated 11 December 2026. This is not an ISEF form. Each student and the Adult Sponsor must check it against the official rules and the affiliated fair's instructions.
+
+## Confirmed current assistance
+
+The 10–11 December 2026 maintenance session used **OpenCode with Kimi K3.1 Pro (NVIDIA provider)**. The assistant inspected the repository; repaired verification code; added tests and CI; ran independent computations; searched sources; and prepared technical audit and compliance-support documents. It did not write an ISEF abstract, research plan, poster narrative, or submission citation for the students.
+
+The students must review every change. Commit authorship identifies the person committing, not the extent of AI assistance.
+
+## Evidence about earlier assistance
+
+- `audits/2026-10-12/distance-subtraction-audit-2026-10-12.md` refers to a **Muse-Spark session**, but says that the session was not supplied. The repository evidence does not establish which artifacts that tool created.
+- `DCSG Research Update/HOW_TO_PUBLISH.md` refers to a **ChatGPT GitHub integration** that received HTTP 403. This records an attempted integration, not authorship of every supplement file.
+- The origin of other earlier code, proof notes, figures, and documents is **not established by repository evidence alone**. Do not write “AI did not write this” without a reliable record.
+
+## Artifact inventory for students to complete
+
+| Artifact or path | Student owner(s) | AI tool and date | Exact AI role | Student verification and changes | Evidence/link |
+|---|---|---|---|---|---|
+| `src/`, `methodology/` before this maintenance branch | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE |
+| `paper/`, `overleaf/` before this maintenance branch | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE |
+| `DCSG Research Update/research/phase07` through `phase11` | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE |
+| Existing figures and generated tables | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE | TO COMPLETE |
+| `maintenance/isef-2027-research-audit` code and tests | TO COMPLETE | OpenCode, Kimi K3.1 Pro, 2026-12-10–11 | Programming, review, test design, execution | TO COMPLETE | Branch and session log |
+| `audit/`, `literature/`, `isef/` support documents on this branch | TO COMPLETE | OpenCode, Kimi K3.1 Pro, 2026-12-10–11 | Technical audit and preparation aids | TO COMPLETE | Branch and session log |
+
+Add one row for each later use. Preserve prompts, output, dates, and the student's independent checks when the affiliated fair requests them.
+
+## 2027 rule boundary
+
+The official Rules for All Projects allow AI as a cited project resource. They require independent student work and the researcher's own words in presented materials. They prohibit generative AI from writing the **research plan, abstract, poster, or citations**.
+
+Consequently:
+
+- Source inventories and verification reports here are research aids, not submission citations. Students must locate, read, and verify the original sources, then write their own citations.
+- Blank poster areas and checklists are not poster narrative. Students must supply all displayed words themselves.
+- AI-assisted proof explorations require independent student derivation and fair-official review when their use is unclear.
+- AI-created or AI-modified graphics need individual disclosure under the Display & Safety rules.
+
+Official sources, checked 10 December 2026:
+
+- https://www.societyforscience.org/isef/international-rules/rules-for-all-projects/
+- https://www.societyforscience.org/isef/international-rules/display-safety-rules/
+- https://www.societyforscience.org/isef/international-rules/faq
+
+## Required student attestations — not yet answered
+
+- [ ] We identified every material AI contribution to the best of our knowledge.
+- [ ] We can explain and reproduce the work assigned to each of us without AI output.
+- [ ] We independently checked the mathematical arguments and code that we present as ours.
+- [ ] We wrote the research plan, abstract, poster, and citations ourselves.
+- [ ] We disclosed AI-generated or AI-modified graphics individually.
+- [ ] We asked our Adult Sponsor or fair SRC about every uncertain use.
+
+Names, signatures, and dates: **TO COMPLETE BY THE THREE STUDENTS AND ADULT SPONSOR.**

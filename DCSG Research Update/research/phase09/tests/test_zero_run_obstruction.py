@@ -5,6 +5,10 @@ This is independent of the repository's finite-game solvers and certificates.
 It uses the proved universal binary recurrence.  It does not establish the
 candidate template on parameters that pass the obstruction.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 from functools import lru_cache
 
 BASE=(1,1,1,1,1,0,1,0,1,1)

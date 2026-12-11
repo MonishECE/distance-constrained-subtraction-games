@@ -33,4 +33,17 @@ For every fixed $k\ge1$ and $m\ge0$, the sequence $(Q_n)_{n\ge0}$ is eventually 
 Each $Q_n$ is a subset of $\{1,\ldots,k\}$, so there are at most $2^k$ row values. Consider consecutive ordered windows $(Q_n,\ldots,Q_{n+k-1})$. At most $2^{k^2}$ such windows exist. Theorem~\ref{lem:memory} makes the successor window a deterministic function of its predecessor once the recurrence has entered the full $k$-move range. Some two windows recur by pigeonhole, and all later windows agree by induction. Thus the rows are ultimately periodic. The starting $\Pset$ predicate $A_n=\varnothing$ depends on the preceding $k$ rows for $n\ge k$, so it inherits eventual periodicity.
 \end{proof}
 \begin{corollary}[Specialization $m=1$] Every non-full $Q_n$ has at most three consecutive elements.\end{corollary}
-\paragraph{Scope.} Eventual periodicity is not a statement about a least period or an affine formula in $k$. Those stronger claims require separate work.
+
+\begin{remark}[Why ``eventual'' matters: periodicity need not start at $n=0$]\label{rem:eventual}
+Take $k=1$, $m=0$. A move removes 1 counter. After a move of 1, another move of 1 is forbidden by $|r-s|>m$, but $k=1$ allows only $r=1$, so the player to move after a removal of 1 is stuck.
+
+Heap $n=0$: no legal move, so the starting position is $\Pset$. Heap $n=1$: take 1, the opponent is stuck, so $n=1$ is $\Nset$. The same holds for every $n\ge1$. Thus the starting-position sequence is
+\[
+\Pset,\Nset,\Nset,\Nset,\ldots
+\]
+It is periodic with period 1 from $n=1$, but $n=0$ is an exception. This shows that the theorem correctly states \emph{eventual} periodicity, not periodicity from the start. A certificate must therefore check a finite starting-position bridge before the repeated window, not assume the pattern holds at $n=0$.
+\end{remark}
+
+\paragraph{Proof spine.} Theorem~\ref{thm:Ainterval} gives the row shape directly from the move rule. Lemma~\ref{lem:memory} makes the successor $k$-row window a deterministic function of its predecessor once $n\ge k$. Theorem~\ref{thm:Aperiod} applies the pigeonhole principle to the finitely many $k$-row windows: two windows recur, and induction makes all later rows repeat. The starting-position predicate inherits the same periodicity from the preceding $k$ rows.
+
+\paragraph{Scope.} Eventual periodicity is not a statement about a least period or an affine formula in $k$. Those stronger claims require separate work. The computation in \texttt{src/verify\_theorem\_A.py} cross-checks the interval recurrence against an independent Sprague--Grundy solver and direct legal-move quantification, and reports a repeated window within the stated range.

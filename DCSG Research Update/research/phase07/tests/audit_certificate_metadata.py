@@ -11,6 +11,10 @@ To check the actual game recurrence, run the independent solvers separately.
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 import argparse
 import csv
 import hashlib

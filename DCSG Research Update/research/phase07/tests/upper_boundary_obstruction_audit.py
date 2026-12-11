@@ -6,6 +6,10 @@ They run an independent event-driven recurrence. No CSV is loaded.
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
+
 from independent_hierarchy_audit import event_solver
 
 # A_j from Theorem C. k=K_j is a certified full-interval upper endpoint

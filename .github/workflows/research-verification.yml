@@ -1,0 +1,96 @@
+name: research-verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-verification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit, independent-solver, and corruption tests
+        run: python -m unittest discover -s tests -v
+      - name: Combined reproduction
+        run: python src/verify_package.py
+      - name: Optimized execution must fail closed
+        run: python -c "import subprocess, sys; r = subprocess.run([sys.executable, '-O', 'src/verify_package.py'], capture_output=True, text=True); print(r.stderr); sys.exit(0 if r.returncode != 0 and 'Verification requires assertions' in r.stderr else 1)"
+      - name: Theorem A smoke verification
+        run: python src/verify_theorem_A.py --k-max 3 --m-max 2 --upto 500 --out theorem_A_ci.json
+      - name: Published j13 evidence and fresh endpoints
+        run: python src/check_j13_evidence.py
+      - name: Collapse, A14, and m2 certificate reproduction
+        run: |
+          python src/verify_collapses.py --out data/certificates/collapse_checks.json
+          python src/a14_fourth_loss_checks.py --out data/certificates/a14_fourth_loss_checks.json
+          python src/m2_small_checks.py --out data/certificates/m2_small_checks.json
+          git diff --exit-code -- data/certificates
+      - name: Preserved evidence hashes
+        run: python src/evidence_manifest.py --check
+      - name: Standalone manuscript synchronization
+        run: python src/sync_manuscripts.py --check
+
+  supplement-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Phase 8 first-restricted-heap and endpoint checks
+        working-directory: DCSG Research Update/research/phase08
+        run: |
+          python test_first_restricted_heap.py
+          python phase8_verify.py
+      - name: Phase 9 zero-run obstruction checks
+        working-directory: DCSG Research Update/research/phase09
+        run: python tests/test_zero_run_obstruction.py
+      - name: Phase 10 first-loss and early-strip checks
+        working-directory: DCSG Research Update/research/phase10
+        run: |
+          python tests/test_first_loss.py
+          python tests/test_early_strip.py
+      - name: Phase 11 second- and third-loss checks
+        working-directory: DCSG Research Update/research/phase11
+        run: |
+          python tests/test_second_loss.py
+          python tests/test_third_family0.py
+      - name: Independent universal, B, boundary, and endpoint checks
+        working-directory: DCSG Research Update/research/phase07
+        run: |
+          python tests/independent_universal_audit.py
+          python tests/independent_automatic_audit.py
+          python tests/independent_b_audit.py
+          python tests/independent_boundary_audit.py
+          python tests/check_endpoint_conjecture_arithmetic.py
+          python tests/verify_endpoint_candidate_algebra.py
+          python tests/verify_run_hierarchy_proof.py
+          python tests/audit_certificate_metadata.py --repo-root ../../..
+
+  full-hierarchy-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Reproduce separate Python collapse witnesses
+        run: python src/verify_collapses.py --out data/certificates/collapse_checks.json
+      - name: Build independent C++17 certifier
+        run: g++ -std=c++17 -O3 -Wall -Wextra -pedantic -o /tmp/dcsg_replay src/replay_hierarchy_cpp.cpp
+      - name: Recompute all 10323 fixed-parameter witnesses
+        run: /tmp/dcsg_replay --replace --output /tmp/dcsg_full_fresh.jsonl
+      - name: Compare every witness with published certificates
+        run: python src/audit_hierarchy_replay.py /tmp/dcsg_full_fresh.jsonl

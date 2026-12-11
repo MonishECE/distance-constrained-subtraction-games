@@ -3,6 +3,10 @@
 Runs without the original repository or precomputed certificates.
 This is a test of a separately proved statement, not its proof.
 """
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 from functools import lru_cache
 
 BASE = [1,1,1,1,1,0,1,0,1,1]

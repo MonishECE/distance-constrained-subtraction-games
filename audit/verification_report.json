@@ -1,0 +1,50 @@
+{
+  "audit_date": "2026-12-11",
+  "starting_commit": "afaab7e91c37863951f707b65137f41289936e69",
+  "remote_base_commit": "596b48bba792939747fe5b68261ee3cb16f11d0f",
+  "branch": "maintenance/isef-2027-research-audit",
+  "final_commit": null,
+  "final_commit_resolution": "Run git rev-parse HEAD at the reviewed release-candidate tag; exact publication metadata is supplied with the pull request.",
+  "evidence_classes": {
+    "1": "complete symbolic proof",
+    "2": "finite certificate plus valid general argument",
+    "3": "computational support only",
+    "4": "no adequate supporting evidence"
+  },
+  "claims": [
+    {"id": "theorem_A", "class": 1, "status": "PROVED", "evidence": "paper/theorems/theorem_A.tex"},
+    {"id": "theorem_B_A86_k58_78", "class": 2, "status": "FIXED_K_CERTIFICATES_PLUS_INDUCTION", "certificates": 21},
+    {"id": "universal_recursion_and_runs", "class": 1, "status": "PROVED", "positive_run_starts_checked": [6, 8, 14, 22, 30, 54, 86, 118, 214]},
+    {"id": "hierarchy_intervals", "class": 2, "status": "FRESH_CPP_REPLAY_PASS", "intervals": 12, "certificates": 10323, "through_j11": 2583, "j13": 7740},
+    {"id": "separate_collapses", "class": 2, "status": "FRESH_CPP_AND_PYTHON_REPLAY_PASS", "certificates": 8},
+    {"id": "A14_k13_collapse", "class": 2, "status": "ADDITIONAL_FIXED_K_CERTIFICATE", "candidate_period": 42, "full_state_period": 210, "bridge": 222, "least_start_period": 14},
+    {"id": "phase10_first_loss", "class": 1, "status": "PROVED_CONDITIONAL_ON_THEOREM_C", "small_child_clarification": "added"},
+    {"id": "phase11_second_third_loss", "class": 1, "status": "PROVED_CONDITIONAL_ON_EARLIER_RESULTS", "independent_review": "no fatal error found"},
+    {"id": "A14_fourth_k10_k12", "class": 2, "status": "FINITE_ROWS_PLUS_SPACING_REDUCTION", "next_symbolic_rows": ["Q_33(10)={9}", "Q_39(10)={2}", "Q_44(12)={3}", "Q_36(12)={10}"]},
+    {"id": "A22_second_loss_table", "class": 3, "status": "COMPUTATIONAL_TABLE_EXCEPT_SYMBOLIC_K15_K17"},
+    {"id": "m2_fixed_k", "class": 2, "status": "EIGHT_FIXED_K_CERTIFICATES", "scan_records": 14, "certificates": 8},
+    {"id": "m2_bounded_remainder", "class": 3, "status": "NO_WITNESS_WITHIN_FOUR_STARTING_PERIODS", "cases": 6},
+    {"id": "endpoint_law", "class": 3, "status": "CONJECTURE", "arithmetic_endpoint_values": 9, "j25_endpoint_certificates": "PASS", "uniform_proof": "OPEN"},
+    {"id": "uniform_m2_formula", "class": 4, "status": "NO_ADEQUATE_GENERAL_EVIDENCE"}
+  ],
+  "checks": [
+    {"command": "python -m unittest discover -s tests -v", "status": "PASS", "test_methods": 26},
+    {"command": "python src/verify_package.py", "status": "PASS"},
+    {"command": "python -O src/verify_package.py", "status": "EXPECTED_NONZERO_REJECTION", "exit_code": 1},
+    {"command": "python src/check_j13_evidence.py", "status": "PASS", "records": 7740},
+    {"command": "python src/verify_j13.py", "status": "PASS", "checkpoint_records_crosschecked": 7740},
+    {"command": "C++17 full hierarchy replay", "status": "PASS", "interval_certificates": 10323, "collapse_certificates": 8, "total": 10331, "replay_sha256": "f1788b9bd975d01fbfd0c2096693cb0394a6f4ebd56f0455c735c006013bda09"},
+    {"command": "phase08/phase8_verify.py under WSL", "status": "PASS", "j25_endpoint_certificates": 2, "native_windows_g++": "unavailable"},
+    {"command": "phase09, phase10, phase11, selected phase07 independent scripts", "status": "PASS"},
+    {"command": "python src/evidence_manifest.py --check", "status": "PASS", "root_evidence_files": 35, "supplement_manifest_entries": 382},
+    {"command": "tracked JSON semantic comparison with HEAD", "status": "PASS", "semantic_differences": 0},
+    {"command": "Tectonic 0.15.0", "status": "COMPLETED_WITH_WARNINGS", "compiled": 19, "rejected_impact_document_failed": 1, "fragments": 12}
+  ],
+  "github": {
+    "actions_workflow": ".github/workflows/research-verification.yml",
+    "remote_ci_status": "PENDING",
+    "pull_request": null,
+    "release": null
+  },
+  "student_decisions": ["license and rights", "AI-use and contribution inventory", "manuscript and citation revisions", "PR #3 disposition", "ISEF forms and continuation status", "official release approval"]
+}

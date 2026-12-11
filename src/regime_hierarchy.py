@@ -1,3 +1,7 @@
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import sys
 sys.path.insert(0, 'src')
 from fast_solver import fast_interval_solver

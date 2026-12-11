@@ -65,6 +65,8 @@ def fast_interval_solver(k: int, m: int, upto: int):
 
 
 def crosscheck(kmax: int = 60, nmax: int = 120, mmax: int = 4) -> int:
+    if not __debug__:
+        raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'methodology/theorem_B'))
     from verify_theorems_ab import interval_solver, naive_solver
     checks = 0

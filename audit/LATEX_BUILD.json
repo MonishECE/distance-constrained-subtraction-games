@@ -1,0 +1,300 @@
+{
+  "engine": "Tectonic 0.15.0",
+  "compiled": 19,
+  "failed": 0,
+  "fragments": 12,
+  "records": [
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/finite_state_bound.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/immediate_row_periodicity.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/immediate_row_periodicity_singlefile.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "02.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/immediate_row_periodicity_standalone.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "03.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/prior_art_and_upper_boundary.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "04.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/technical_supplement.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 3,
+      "warnings": [
+        "warning: technical_supplement.tex:50: Overfull \\hbox (12.54443pt too wide) in paragraph at lines 45--50",
+        "warning: technical_supplement.tex:50: Overfull \\hbox (12.54443pt too wide) in paragraph at lines 45--50",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
+      ],
+      "error_tail": [],
+      "log": "05.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/universal_automatic_theorem.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "06.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase07/paper/appendices/universal_run_proof_review.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "07.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase09/paper/appendices/zero_run_obstruction.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "DCSG Research Update/research/phase09/paper/standalone_zero_run.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "09.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase10/paper/phase10_first_loss_theorem.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "10.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase11/paper/phase11_second_loss.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "11.log"
+    },
+    {
+      "source": "DCSG Research Update/research/phase11/paper/phase11_third_loss.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "12.log"
+    },
+    {
+      "source": "methodology/theorem_A/method.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "methodology/theorem_B/method.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "methodology/theorem_C/method.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "notes/current_findings.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 16,
+      "warnings": [
+        "warning: current_findings.tex:364: Overfull \\hbox (107.46036pt too wide) detected at line 364",
+        "warning: current_findings.tex:697: Overfull \\hbox (13.17082pt too wide) in paragraph at lines 696--697",
+        "warning: current_findings.tex:722: Overfull \\hbox (2.56152pt too wide) in paragraph at lines 721--722",
+        "warning: current_findings.tex:765: Overfull \\hbox (40.94574pt too wide) in paragraph at lines 764--765",
+        "warning: current_findings.tex:793: Overfull \\hbox (188.1562pt too wide) detected at line 793",
+        "warning: current_findings.tex:364: Overfull \\hbox (107.46036pt too wide) detected at line 364",
+        "warning: current_findings.tex:697: Overfull \\hbox (13.17082pt too wide) in paragraph at lines 696--697",
+        "warning: current_findings.tex:722: Overfull \\hbox (2.56152pt too wide) in paragraph at lines 721--722",
+        "warning: current_findings.tex:765: Overfull \\hbox (40.94574pt too wide) in paragraph at lines 764--765",
+        "warning: current_findings.tex:793: Overfull \\hbox (188.1562pt too wide) detected at line 793",
+        "warning: current_findings.tex:364: Overfull \\hbox (107.46036pt too wide) detected at line 364",
+        "warning: current_findings.tex:697: Overfull \\hbox (13.17082pt too wide) in paragraph at lines 696--697",
+        "warning: current_findings.tex:722: Overfull \\hbox (2.56152pt too wide) in paragraph at lines 721--722",
+        "warning: current_findings.tex:765: Overfull \\hbox (40.94574pt too wide) in paragraph at lines 764--765",
+        "warning: current_findings.tex:793: Overfull \\hbox (188.1562pt too wide) detected at line 793",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
+      ],
+      "error_tail": [],
+      "log": "16.log"
+    },
+    {
+      "source": "overleaf/main.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 12,
+      "warnings": [
+        "warning: main.tex:294: Underfull \\hbox (badness 1990) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1496) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 2197) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1990) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1231) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 2020) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1681) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1990) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1231) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 2020) in paragraph at lines 293--294",
+        "warning: main.tex:294: Underfull \\hbox (badness 1681) in paragraph at lines 293--294",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
+      ],
+      "error_tail": [],
+      "log": "17.log"
+    },
+    {
+      "source": "overleaf/theorem_A.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "18.log"
+    },
+    {
+      "source": "overleaf/theorem_B.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "19.log"
+    },
+    {
+      "source": "overleaf/theorem_C.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 12,
+      "warnings": [
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1990) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1496) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 2197) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1990) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1231) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 2020) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1681) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1990) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1231) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 2020) in paragraph at lines 286--287",
+        "warning: theorem_C.tex:287: Underfull \\hbox (badness 1681) in paragraph at lines 286--287",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
+      ],
+      "error_tail": [],
+      "log": "20.log"
+    },
+    {
+      "source": "paper/main.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 12,
+      "warnings": [
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1496) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 2197) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
+      ],
+      "error_tail": [],
+      "log": "21.log"
+    },
+    {
+      "source": "paper/references.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "paper/shared/preamble.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "paper/shared/works_cited.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "paper/theorem_A/main.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "25.log"
+    },
+    {
+      "source": "paper/theorem_B/main.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 0,
+      "warnings": [],
+      "error_tail": [],
+      "log": "26.log"
+    },
+    {
+      "source": "paper/theorem_C/main.tex",
+      "status": "PASS",
+      "returncode": 0,
+      "warning_count": 12,
+      "warnings": [
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1496) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 2197) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1990) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1231) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 2020) in paragraph at lines 148--149",
+        "warning: ../theorems/theorem_C.tex:149: Underfull \\hbox (badness 1681) in paragraph at lines 148--149",
+        "warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details."
+      ],
+      "error_tail": [],
+      "log": "27.log"
+    },
+    {
+      "source": "paper/theorems/theorem_A.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "paper/theorems/theorem_B.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    },
+    {
+      "source": "paper/theorems/theorem_C.tex",
+      "status": "FRAGMENT_NOT_STANDALONE"
+    }
+  ]
+}

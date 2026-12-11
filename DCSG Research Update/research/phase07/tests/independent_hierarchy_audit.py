@@ -10,6 +10,10 @@ Run from anywhere:
     python tests/independent_hierarchy_audit.py --extended
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import argparse
 from time import perf_counter
 

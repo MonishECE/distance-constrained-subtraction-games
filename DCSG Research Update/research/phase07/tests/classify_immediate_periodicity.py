@@ -6,6 +6,10 @@ candidate window starts t in ascending order. A t=0 witness plus the window
 lemma proves Q_{n+p}=Q_n for every n>=0 at that FIXED (k,A) pair.
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 import collections
 import json
 from pathlib import Path

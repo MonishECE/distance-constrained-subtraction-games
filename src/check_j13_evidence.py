@@ -7,6 +7,9 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Verification requires assertions: run without -O/-OO or PYTHONOPTIMIZE')
+
 from verify_hierarchy import certify, falsify, find_window
 
 
