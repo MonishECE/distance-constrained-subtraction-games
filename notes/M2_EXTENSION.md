@@ -1,6 +1,6 @@
 # m=2 extension: bounded computational and certificate results
 
-**Evidence:** `data/certificates/m2_small_checks.json`.  
+**Evidence:** `data/certificates/m2_small_checks.json`.
 **Method:** Reproduce every stored m=2 scan through n=10,000. Compare event, interval, and direct Boolean solvers at each certificate bridge. Search for a repeated full-state window with displacement up to four times the candidate starting period.
 
 All 14 records for `k=2,...,15` reproduced their stored preperiod, period, and residues. Eight cases have fixed-k certificates plus induction. Six cases have computational support only under this bounded search.

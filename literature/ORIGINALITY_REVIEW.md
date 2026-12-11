@@ -1,6 +1,6 @@
 # Originality and literature review
 
-**Review date:** 10 December 2026.  
+**Review date:** 10 December 2026.
 **Purpose:** Source-finding and mathematical comparison for student review. This is not a submission bibliography. Students must read the originals and write their own citations without generative AI.
 
 ## Conclusion

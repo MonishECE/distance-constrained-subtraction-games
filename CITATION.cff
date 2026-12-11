@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: Cite the research software and its exact reviewed release.
+title: Distance-Constrained Subtraction Games
+type: software
+authors:
+  - family-names: Bandaru
+    given-names: Monish Krishna
+  - family-names: Gummadi
+    given-names: Rithwik Krishna
+  - family-names: Reddy
+    given-names: Santosh Krishna
+repository-code: https://github.com/MonishECE/distance-constrained-subtraction-games
+version: 0.1.0-rc.1
+date-released: 2026-12-11
