@@ -1,0 +1,61 @@
+j=7  u=86 A=342 h=171 K=313 C=854 q=200  (u mod 3 = 2)
+  k=313 (K): p=970 N=1312, computing rows 0..1141
+    B(p+u) = {86}  expected {86}  -> PASS
+    B(p+h) = {85, 171}  expected {85, 171}  -> PASS
+  k=314 (K+1): p=972 N=1314, computing rows 0..1143
+    B(p+u) = {86, 200, 201}  expected {86, 200, 201}  -> PASS
+    B(p+h) = {171}  expected {171}  -> PASS
+    Q_{C+0} = [196,198]  -> PASS
+    Q_{C+1} = [197,199]  -> PASS
+    Q_{C+2} = [198,200]  -> PASS
+    Q_{C+3} = [199,201]  -> PASS
+    Q_{C+4} = [200,202]  -> PASS
+    Q_{C+5} = [201,203]  -> PASS
+    Q_{C+6} = [202,204]  -> PASS
+    h in Q_{p+h} at k=K+1 -> PASS ;  N mod p == A -> PASS
+j=9  u=342 A=1366 h=683 K=1251 C=3414 q=798  (u mod 3 = 0)
+  k=1251 (K): p=3870 N=5236, computing rows 0..4553
+    B(p+u) = {342}  expected {342}  -> PASS
+    B(p+h) = {341, 683}  expected {341, 683}  -> PASS
+  k=1252 (K+1): p=3872 N=5238, computing rows 0..4555
+    B(p+u) = {342, 798}  expected {342, 798}  -> PASS
+    B(p+h) = {683}  expected {683}  -> PASS
+    Q_{C+0} = [794,796]  -> PASS
+    Q_{C+1} = [795,797]  -> PASS
+    Q_{C+2} = [796,798]  -> PASS
+    Q_{C+3} empty     -> PASS
+    Q_{C+4} empty     -> PASS
+    Q_{C+5} empty     -> PASS
+    Q_{C+6} empty     -> PASS
+    h in Q_{p+h} at k=K+1 -> PASS ;  N mod p == A -> PASS
+j=11  u=1366 A=5462 h=2731 K=5007 C=13654 q=3187  (u mod 3 = 1)
+  k=5007 (K): p=15478 N=20940, computing rows 0..18209
+    B(p+u) = {1366}  expected {1366}  -> PASS
+    B(p+h) = {1365, 2731}  expected {1365, 2731}  -> PASS
+  k=5008 (K+1): p=15480 N=20942, computing rows 0..18211
+    B(p+u) = {1366, 3187, 3188}  expected {1366, 3187, 3188}  -> PASS
+    B(p+h) = {2731}  expected {2731}  -> PASS
+    Q_{C+0} = [3182,3184]  -> PASS
+    Q_{C+1} = [3183,3185]  -> PASS
+    Q_{C+2} = [3184,3186]  -> PASS
+    Q_{C+3} = [3185,3187]  -> PASS
+    Q_{C+4} = [3186,3188]  -> PASS
+    Q_{C+5} = [3187,3189]  -> PASS
+    Q_{C+6} = [3188,3190]  -> PASS
+    h in Q_{p+h} at k=K+1 -> PASS ;  N mod p == A -> PASS
+j=13  u=5462 A=21846 h=10923 K=20025 C=54614 q=12744  (u mod 3 = 2)
+  k=20025 (K): p=61898 N=83744, computing rows 0..72821
+    B(p+u) = {5462}  expected {5462}  -> PASS
+    B(p+h) = {5461, 10923}  expected {5461, 10923}  -> PASS
+  k=20026 (K+1): p=61900 N=83746, computing rows 0..72823
+    B(p+u) = {5462, 12744, 12745}  expected {5462, 12744, 12745}  -> PASS
+    B(p+h) = {10923}  expected {10923}  -> PASS
+    Q_{C+0} = [12740,12742]  -> PASS
+    Q_{C+1} = [12741,12743]  -> PASS
+    Q_{C+2} = [12742,12744]  -> PASS
+    Q_{C+3} = [12743,12745]  -> PASS
+    Q_{C+4} = [12744,12746]  -> PASS
+    Q_{C+5} = [12745,12747]  -> PASS
+    Q_{C+6} = [12746,12748]  -> PASS
+    h in Q_{p+h} at k=K+1 -> PASS ;  N mod p == A -> PASS
+ALL CHECKS PASSED
