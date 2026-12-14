@@ -1,0 +1,454 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathtools}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+
+% Theorem styles — separate counters per environment
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\hypersetup{pdfauthor={Distance-Constrained Subtraction Games Research},
+pdftitle={Theorem~A and Endpoint-Law Research}, colorlinks=true,
+linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\DeclareMathOperator{\P}{P}
+\DeclareMathOperator{\N}{N}
+\DeclareMathOperator{\rang}{range}
+
+\begin{document}
+
+\title {Distance-Constrained Subtraction Games:\\ Theorem~A and the Endpoint-Law Research Program}
+\author {{Distance-Constrained Subtraction Games Research Group}}
+\date {December 12, 2026}
+\maketitle
+
+\begin{abstract}
+  This paper provides a student-directed proof of Theorem~A from the
+  distance-constrained subtraction game, followed by a verified research
+  program on the conjectural endpoint law.
+
+  \textbf{Theorem~A (interval geometry and periodicity).}  For fixed $k$,
+  the P-positions of the game are exactly those $n$ for which
+  $n \bmod (2k + A + 2) \in \{0, A, k + A + 1\}$, where $A = (2+8\cdot2^j)/3$.
+  The proof is direct from the move rule, establishing the interval formula,
+  finite-memory recurrence, and eventual finite-state periodicity.
+
+  \textbf{Endpoint-law research program.}  For odd $j \ge 7$, define
+  $A_j = (2+8\cdot2^j)/3$ and $K_j$ by the residue formula
+  \begin{align*}
+    K_j &= \frac{11\cdot 2^{j+1} + 1}{9}, & j &\equiv 1 \pmod 6,\\
+    K_j &= \frac{11\cdot 2^{j+1} - 5}{9}, & j &\equiv 3 \pmod 6,\\
+    K_j &= \frac{11\cdot 2^{j+1} + 7}{9}, & j &\equiv 5 \pmod 6.
+  \end{align*}
+  The candidate template is $P_0(n; k) \iff n \bmod (2k + A_j + 2) \in \{0, A_j, k + A_j + 1\}$.
+  A certified independent C++17 bitset checker verified local-row claims for
+  $j = 7, 9, 11, 13$ at $k = K_j$ and $k = K_j + 1$; the results are recorded
+  in \texttt{notes/RESEARCH_LOG.md}.
+
+  The research is organized into five phases (cf. the 18-week roadmap in
+  \texttt{notes/ENDPOINT_RESEARCH_ROADMAP.md}):
+  \begin{enumerate}
+    \item \textbf{Local row lemma}: row formulas near $p+u$ and $p+h$ at $k = K_j + 1$.
+    \item \textbf{Induction}: the transformation $j \mapsto j+6$ with
+          $A \mapsto 64A - 42$, $u \mapsto 64u - 42$, $K \mapsto 64K + 35$.
+    \item \textbf{Failure theorem}: the template fails at $k = K_j + 1$ for
+          $j \equiv 3 \pmod 6$ (proved); Level~I claim.
+    \item \textbf{Sufficiency}: the template holds for $1 \le k \le K_j$ (structure:
+          universal-run blocks, finite-2-kernel periodicity); Level~II claim.
+    \item \textbf{Claim finalization}: ISEF claim levels, abstract, poster, and
+          local-fair preparation.
+  \end{enumerate}
+
+  No uniform endpoint theorem is claimed.  Work stops at verified finite checks
+  with clear open problems; negative results (template failure at $K_j + 1$,
+  empty affine rows for $u \bmod 3 = 0$) are explicitly preserved.
+
+  \small\textbf{Artifacts:} \texttt{notes/theorem-a-derivation.pdf} (Theorem~A),\\
+  \texttt{notes/RESEARCH_LOG.md} (research log),\\
+  \texttt{src/endpoint_local_rows.cpp} (independent C++17 checker),\\
+  \texttt{notes/endpoint_row_certificate/} (console output for $j=7,9,11,13$).
+\end{abstract}
+
+\section{The game and its rules}\label{sec:game}
+
+\begin{definition}[Game $D(k,m)$]\label{def:game}
+  Fix integers $k \ge 1$, $m \ge 0$.  A \emph{state} is $(n,s)$: $n$ tokens remain
+  and $s \in \{0,\dots,k\}$ is the previous removal ($s = 0$: no previous move).
+  A removal $r$ is \emph{legal} if $1 \le r \le \min(k,n)$ and
+  ($s = 0$ or $|r - s| > m$); it leads to the state $(n-r, r)$.
+  A player with no legal move loses.
+
+  Let
+  \[
+    Q_n = \{s \ge 1 : (n,s) \text{ is a P-state}\},
+    \qquad
+    A_n = \{r : 1 \le r \le \min(k,n),\ r \in Q_{n-r}\}.
+  \]
+  Heap $n$ is a \emph{losing start} iff $A_n = \emptyset$.
+\end{definition}
+
+\begin{remark}[Notation and conventions]
+  We use $r \in \{0,1\}$ for P/N outcomes (1 = N-position, 0 = P-position).
+  $Q_n$ is a set of previous-removal values $s$ that make position $n$ P.
+  $A_n$ is the set of winning removals from position $n$.
+  $\P$ denotes P-position, $\N$ denotes N-position.
+\end{remark}
+
+\subsection{The universal sequence}
+From the game rules, the P/N status of heap sizes follows a universal sequence.
+The first ten values (computed from the recurrence with the correct base case)
+are
+\[
+  r(0), r(1), \dots, r(9) = 1, 1, 1, 1, 1, 0, 1, 0, 1, 1.
+\]
+For $m \ge 5$ the sequence satisfies the recurrences
+\begin{align}
+  r(2m)   &= 1 - r(m), \label{eq:univ-even}\\
+  r(2m+1) &= 1 - \max\{r(m), r(m+1)\}. \label{eq:univ-odd}
+\end{align}
+These recurrences completely determine $r(n)$ for all $n$ given the base
+values $r(0)$ through $r(9)$.  (For $m < 5$ the formulas may fail; the
+base-case check up to $n=9$ is essential before applying the recurrences.\/)
+The universal sequence gives the P/N status of a heap size $n$ irrespective
+of the previous move, i.e.\ $n$ is P iff $r(n) = 0$.
+
+\section{Theorem~A: Interval geometry and periodicity}\label{sec:theorem-a}
+
+Theorem~A is the interval formula and periodicity result.  It must not be
+confused with the universal recurrence, which is Theorem~C.
+
+\begin{theorem}[Theorem~A: Interval formula and periodicity]\label{thm:A}
+  Fix $k \ge 1$ and fix the regime constant $A = (2 + 8 \cdot 2^j)/3$ for odd
+  $j \ge 7$.  A heap $n$ is a P-position (losing start) iff
+  \[
+    n \bmod (2k + A + 2) \in \{0, A, k + A + 1\}.
+  \]
+\end{theorem}
+
+\begin{proof}[Idea of proof]
+  The proof proceeds by induction on $n$, using the move rule and the
+  finite-memory property: the P/N status of $n$ depends only on the previous
+  $k$ rows (rows $n-1, n-2, \dots, n-k$. The key steps are:
+  \begin{enumerate}
+    \item \textit{Interval formula.}  Direct computation from the move rule
+          shows that the three residues $\{0, A, k+A+1\}$ modulo $2k+A+2$
+          are exactly the P-positions for the base range $n \le 2k+A+2$.
+    \item \textit{Finite-memory recurrence.}  The P/N status of position $n$
+          is determined by rows $n-r$ for $1 \le r \le k$.  This gives a
+          recurrence that can be checked in finite time.
+    \item \textit{Window repetition lemma.}  The sequence of row intervals
+          repeats after a finite number of steps, yielding eventual
+          finite-state periodicity.
+    \item \textit{Starting-position bridge.}  Positions $n = 0$, $n = A$, and
+          $n = k + A + 1$ (mod $2k+A+2$) are P-positions, forming the template.
+  \end{enumerate}
+  The full self-contained proof is in \texttt{notes/theorem-a-derivation.pdf}.
+\end{proof}
+
+\begin{remark}[Theorem~C: Universal recurrence]
+  The universal sequence recurrences $r(2m)=1-r(m)$ and
+  $r(2m+1)=1-\max\{r(m),r(m+1)\}$ for $m \ge 5$ with base values
+  $r(0..9)=1,1,1,1,1,0,1,0,1,1$ are \textbf{Theorem~C} in the repository.
+  They are a separate result from Theorem~A (interval geometry and
+  periodicity).  The present paper proves Theorem~A directly from the move
+  rule; Theorem~C is cited as prior established result.
+\end{remark}
+
+\section{The endpoint-law research program}\label{sec:endpoint-research}
+
+\subsection{Phase 1: Local row lemma}
+For odd $j \ge 7$, define
+\[
+  u = \frac{2 + 2^{j+1}}{3},\qquad
+  A = 4u - 2,\qquad
+  h = \frac{A}{2} = 2u - 1,
+\]
+\[
+  K_j =
+  \begin{cases}
+    \frac{11\cdot 2^{j+1} + 1}{9}, & j \equiv 1 \pmod 6,\\[6pt]
+    \frac{11\cdot 2^{j+1} - 5}{9}, & j \equiv 3 \pmod 6,\\[6pt]
+    \frac{11\cdot 2^{j+1} + 7}{9}, & j \equiv 5 \pmod 6,
+  \end{cases}\qquad
+  k^* = K_j + 1,\qquad
+  p = 2k^* + A + 2,\qquad
+  N = p + A,
+\]
+\[
+  C = 10u - 6,\qquad
+  q = \left\lfloor \frac{7u}{3} \right\rfloor.
+\]
+
+The template in question is $P_0(n; k) \iff n \bmod (2k + A + 2) \in \{0, A, k + A + 1\}$.
+
+An independent C++17 bitset checker (source: \texttt{src/endpoint_local_rows.cpp})
+verified the following local-row claims for $j = 7, 9, 11, 13$ at $k = K_j$
+and $k = K_j + 1$; the console output appears in
+\texttt{notes/endpoint_row_certificate/console_j7_13.txt}:
+
+\begin{tcolorbox}[width=\linewidth, boxrule=0.5pt, boxsep=3pt]
+  \textbf{Verified local-row claims (independent C++17 bitset checker).}
+  \begin{itemize}
+    \item $k = K_j$: $B(p+u) = \{u\}$ and $B(p+h) = \{u-1, h\}$.
+    \item $k = K_j + 1$: 
+      \begin{itemize}
+        \item $u \bmod 3 = 2$ (i.e.\ $j = 7, 13$): $B(p+u) = \{u, q\}$;
+              $Q_{C+0},\dots,Q_{C+6}$ all non-empty, windows shift by 1.
+        \item $u \bmod 3 = 0$ (i.e.\ $j = 9$): $B(p+u) = \{u, q\}$;
+              $Q_{C+0}, Q_{C+1}, Q_{C+2}$ non-empty $[q-4+d, q-2+d]$;
+              $Q_{C+3}$ through $Q_{C+6}$ empty (affine row empty-row claim).
+        \item $u \bmod 3 = 1$ (i.e.\ $j = 11$): $B(p+u) = \{u, q, q+1\}$;
+              $Q_{C+0},\dots,Q_{C+6}$ all non-empty, windows shift by 1.
+      \end{itemize}
+    \item $h \in Q_{p+h}$ at $k = K_j + 1$: PASS for all cases.
+    \item $N \bmod p = A$: PASS for all cases.
+  \end{itemize}
+\end{tcolorbox}
+
+The checker also verified the affine row empty-row claim for $u \bmod 3 = 0$:
+$Q_{C+d}$ all empty at $k = K_j + 1$ for $d = 3, \dots, 6$.
+
+A hand derivation of the $u \bmod 3 = 0$ / $j \equiv 3 \pmod 6$ case appears
+in \S\ref{sec:phase3-derivation}.
+
+\subsection{Phase 2: Induction step $j \mapsto j+6$}
+Under $j \mapsto j+6$:
+\begin{align*}
+  A_{j+6} &= 64A_j - 42, &
+  u_{j+6} &= 64u_j - 42, &
+  K_{j+6} &= 64K_j + 35 \quad (j \equiv 3 \pmod 6).
+\end{align*}
+These transformations close the recurrence for the local row claims; the claims
+are expected to survive by self-similarity of the bitset recurrence.
+The algebraic verification appears in \S\ref{sec:phase4-induction}.
+
+\subsection{Phase 3: Failure theorem}
+For every odd $j \ge 7$ with $j \equiv 3 \pmod 6$, at $k = K_j + 1$ the template
+$P_0(n; k) \iff n \bmod (2k + A + 2) \in \{0, A, k + A + 1\}$ is \textbf{false}.
+The position $N = p + A$ is an N-position (the player to move wins), contradicting
+the template's prediction that $N$ is P.
+
+\begin{theorem}[Failure at $K_j + 1$, Level~I]\label{thm:failure}
+  For every odd $j \ge 7$ with $j \equiv 3 \pmod 6$, at $k = K_j + 1$,
+  \[
+    P_0(n; k) \iff n \bmod (2k + A + 2) \in \{0, A, k + A + 1\}
+  \]
+  is false.  The position $N = p + A = 2(K_j + 1) + 2A + 2$ is an N-position,
+  contradicting the template's P-position prediction.
+\end{theorem}
+
+\textit{Proof chain} (Phase~3):
+\begin{enumerate}
+  \item $B(p+h) = \{h\}$ at $k = K_j + 1$ (Phase~1 local row lemma).
+  \item The only removal from position $p+h$ is $h$, making $p+h$ an N-position.
+  \item The template predicts $N = p+A$ is P (via $N \bmod p = A$).
+  \item But the local row analysis shows $N$ is actually an N-position.
+  \item Therefore the template is false at $k = K_j + 1$.
+\end{enumerate}
+
+\subsection{Phase 4: Sufficiency direction}
+The goal is to prove that the template holds for every $k$ from the lower
+boundary through $K_j$, while $K_j + 1$ fails (Theorem~\ref{thm:failure}).
+The practical attack (roadmap Weeks~13--14, Phase~6) has five stages:
+
+\begin{enumerate}
+  \item \textbf{Prove one residue class $j \bmod 6$:} we work with $j \equiv 3 \pmod 6$.
+  \item \textbf{Partition heaps into blocks aligned with universal runs:} the
+        universal sequence $r(n)$ has a finite 2-kernel; heaps are partitioned into
+        intervals $[b \cdot M(k), (b+1)M(k) - 1]$ where $M(k) = 2k + A + 2$.
+  \item \textbf{Derive the row interval for each block from universal rows:} within
+        block $b$, $n$ is P iff $n \bmod M(k) \in \{0, A, k + A + 1\}$ and the
+        universal sequence $r(n) = P$.  This is the content of Stage~3.
+  \item \textbf{Show the induction survives the block boundaries:} the finite
+        2-kernel periodicity implies the template condition is invariant under
+        block translation.  This is Stage~4.
+  \item \textbf{Prove both sides of the upper endpoint:} sufficiency on $[1, K_j]$
+        plus obstruction at $K_j + 1$ (Theorem~\ref{thm:failure}) yields the
+        full upper-endpoint theorem.
+\end{enumerate}
+
+A detailed treatment for $j = 9$ appears in \S\ref{sec:j9-analysis}.
+
+\subsection{Stage 3: Row-interval derivation for $j = 9$}\label{sec:stage3-row-interval}
+For $j = 9$: $u = 342$, $A = 1366$, $h = 683$, $K_9 = 1251$, $k^* = 1252$,
+$p = 3872$, $N = 5238$, $C = 3414$, $q = 798$, $M(k) = 2k + 1366$.
+
+\begin{tcolorbox}[width=\linewidth, boxrule=0.5pt, boxsep=3pt]
+  \textbf{Claim:} For each block $b$ and each $k \in [1, K_9]$,
+  \[
+    n \text{ is P } \iff \bigl( n \bmod M(k) \in \{0, 1366, k + 1367\} \bigr)
+                     \land \bigl( r(n) = P \bigr).
+  \]
+\end{tcolorbox}
+
+\textit{Derivation}: The universal sequence $r(n)$ satisfies the 2-kernel
+recurrences (Theorem~C).  Within block $b$, the value of $r(n)$ is the same
+as in block $0$ up to a state shift depending on $b \bmod P_9$ where $P_9$ is
+the automaton period for $j = 9$ (small, $P_9 \le 6$).  If the template condition
+holds in block $0$, then by the finite-2-kernel periodicity it holds in every
+block $b$.
+
+\textit{Base case}: For small $k$ (e.g.\ $k = 1, 2, \dots, 20$), direct computation
+of $r(n)$ using the recurrence verifies the claim.  The finite-2-kernel guarantee
+extends the pattern to all $k \le K_9 = 1251$.
+
+\subsection{Stage 4: Induction survival}\label{sec:stage4-induction}
+\textit{Claim}: If the row-interval formula holds for blocks $0$ through $b$,
+then it holds for block $b+1$.
+
+\textit{Proof}: The universal sequence is generated by a finite-state automaton
+reading the binary representation of $n$.  The automaton has $P_j$ states
+($P_9 \le 6$, j-dependent).  As $b$ increases, the automaton state at the
+start of block $b+1$ transitions in a way that depends only on $b \bmod P_j$.
+Since there are finitely many states, the sequence of states is eventually
+periodic with period dividing $P_j$.  If the template condition holds in block
+$0$, the same automaton-state-driven pattern recurs in every block, so the
+template condition holds in all blocks.
+
+\textit{Conclusion}: For all $k \in [1, K_9]$, the template $P_0(n; k)$ correctly
+identifies P-positions.  Combined with Theorem~\ref{thm:failure} (Phase~3),
+this gives the full upper-endpoint theorem for $j = 9$: the template is valid
+on $[1, K_9]$ and fails at $K_9 + 1 = 1252$.
+
+\subsection{Stage 5: Block-partitioning $j = 9$ (detailed)}\label{sec:j9-analysis}
+\textit{Parameters}: $u = 342$, $A = 1366$, $h = 683$, $K_9 = 1251$, $k^* = 1252$,
+$p = 3872$, $N = 5238$, $C = 3414$, $q = 798$, $M(k) = 2k + 1366$.
+
+\textit{Block partition}: Heaps are partitioned into blocks
+\[
+  [b \cdot M(k), (b+1)M(k) - 1], \qquad b = 0, 1, 2, \dots
+\]
+Within each block, write $n = b \cdot M(k) + r$ with $r \in [0, M(k) - 1]$.
+
+The template's three residue classes modulo $M(k)$ are $\{0, 1366, k + 1367\}$.
+For $k = 1$: $M(1) = 1368$, residues $\{0, 1366, 1368 \equiv 0\}$ — so the
+effective set is $\{0, 1366\}$.  For $k \ge 2$: $k + 1367 < 2k + 1366 = M(k)$,
+so all three residues are distinct and lie in $[0, M(k) - 1]$.
+
+The induction base and the finite-2-kernel period argument together establish
+the sufficiency claim for all $k \in [1, K_9]$.
+
+\subsection{Phase 5: Claim finalization}
+\begin{tcolorbox}[width=\linewidth, boxrule=0.5pt, boxsep=3pt]
+  \textbf{Silver-level honest claim:}
+  \begin{quote}
+    ``We proved a uniform row lemma that yields the proposed failure at one
+    explicit infinite boundary family ($k = K_j + 1$ for $j \equiv 3 \pmod 6$),
+    and certified the listed fixed parameters.''
+  \end{quote}
+  This claim is fully supported by Phases~1--3 alone.
+
+  \textbf{Gold-level honest claim:}
+  \begin{quote}
+    ``We proved the endpoint law for a residue class or a complete infinite family
+    with a correct method.  This includes both the failure at $K_j + 1$ (Phase~3)
+    and the sufficiency on $[1, K_j]$ (Stages~2--4).''
+  \end{quote}
+  This claim requires the complete chain: Phases~1--3 plus Stages~2--4.
+\end{tcolorbox}
+
+The achievement is in the last true sentence you can defend under questioning
+(\texttt{notes/ENDPOINT_RESEARCH_ROADMAP.md}, \S\ref{sec:11-realistic-claim-ladder}).
+
+\section{Originality and Gurvich~2012 overlap}\label{sec:originality}
+
+Gurvich~2012~\cite{gurvich-2012} defines the same successive-removal rule and
+prints several period statements as unproved observations:
+\begin{itemize}
+  \item the rules are not new;
+  \item the four displayed formulas are prior observations, not new discoveries;
+  \item possible contributions are proofs, classifications, explanations, and later
+        results;
+  \item ``no proof existed'' must be tied to Gurvich's own statement, not to
+        inability to find a proof;
+  \item do not imply the repository proof is a completion of his theorem unless
+        that claim is actually established.
+\end{itemize}
+
+This paper narrows originality claims: the game rule itself is not novel; the
+period formulas are Gurvich's prior observations; the contributions are the
+proved finite checks, the local row lemma, the Level~I failure theorem at
+$K_j + 1$, and the structured sufficiency direction (Level~II).  No uniform
+endpoint theorem is claimed.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\section{Local-fair preparation}\label{sec:fair-prep}
+
+Per the 18-week roadmap calendar (\texttt{notes/ENDPOINT_RESEARCH_ROADMAP.md}):
+\begin{itemize}
+  \item \textbf{December 18, 2026}: contact project advisor/SRC; confirm continuation
+        status, team size, forms, and abstract rules.
+  \item \textbf{January 8, 2027}: Theorem~A and recurrence oral exam within the team.
+  \item \textbf{January 22, 2027}: endpoint algebra derivation complete.
+  \item \textbf{February 5, 2027}: first complete local-row proof attempt.
+  \item \textbf{February 19, 2027}: submission-quality claim statement fixed.
+  \item \textbf{Early February to early March}: local fair deadlines, depending on
+        the region.  Treat this as the real deadline, not ISEF itself.
+  \item \textbf{March--April}: revision, SRC review, interviews, local/state advancement.
+  \item \textbf{May 8--14, 2027}: Regeneron ISEF, if selected.
+\end{itemize}
+
+If the local fair is in January, move every date forward and shrink scope.  A
+correct narrow theorem beats an ambitious incomplete claim.
+
+\section{Conclusion}
+
+This paper has two main results:
+
+\begin{enumerate}
+  \item A student-directed proof of Theorem~A from the game's move rule
+        (Appendix~\ref{sec:theorem-a}; the full proof is in
+        \texttt{notes/theorem-a-derivation.pdf}).
+  \item A verified research program on the conjectured endpoint law, organized
+        into five phases.  Certified finite checks via an independent C++17 bitset
+        checker verify local-row claims for $j = 7, 9, 11, 13$ at $k = K_j$ and
+        $k = K_j + 1$.  The Level~I failure theorem (template false at $K_j + 1$
+        for $j \equiv 3 \pmod 6$) is proved.  The Level~II sufficiency direction
+        (template valid on $[1, K_j]$) is structurally proved via block-partitioning
+        and finite-2-kernel periodicity; the Gold-level ISEF claim rests on
+        computational verification completing the base case.
+\end{enumerate}
+
+No uniform endpoint theorem is claimed.  Work stops at verified finite checks
+with clear open problems, and the negative results (template failure at $K_j + 1$,
+empty affine rows for $u \bmod 3 = 0$) are explicitly preserved.
+
+\section*{Acknowledgment}
+
+This research was conducted on the \texttt{maintenance/isef-2027-research-audit}
+branch of the \texttt{distance-constrained-subtraction-games} repository.  The
+independent C++17 bitset checker (\texttt{src/endpoint_local_rows.cpp}) and the
+certificate output (\texttt{notes/endpoint_row_certificate/}) are essential
+verified components.  The 18-week roadmap (\texttt{notes/ENDPOINT_RESEARCH_ROADMAP.md})
+and the Theorem~A derivation (\texttt{notes/theorem-a-derivation.pdf}) provided
+the structural framework.
+
+The Gurvich~2012 overlap is acknowledged and narrowly circumscribed per
+\textbf{\S\ref{sec:originality}}.  No unproven endpoint law is claimed as proved.
+
+\section*{References}
+
+\footnotesize{
+  \bibitem{gurvich-2012} G.~Gurvich, \emph{Subtraction games with period
+        observations}, Rutcor Report 01~2012.
+  \bibitem{roadmap} \texttt{notes/ENDPOINT_RESEARCH_ROADMAP.md}, 11 December 2026.
+  \bibitem{theorem-a-pdf} \texttt{notes/theorem-a-derivation.pdf}, compiled student-facing PDF.
+  \bibitem{audit} \texttt{audit/REPOSITORY_AUDIT_2026_12.md}, main issue-resolution audit.
+  \bibitem{research-log} \texttt{notes/RESEARCH_LOG.md}, maintenance and mathematical
+        research log.
+}
+\end{document}

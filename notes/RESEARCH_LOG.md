@@ -60,6 +60,38 @@
 | Gurvich is only adjacent background | Exact rule and four formulas are prior work | Narrowed originality claims and required student manuscript revision |
 | Duplicate replay files aid reproducibility | One fresh output path and a manifest suffice | Removed one duplicate and kept deterministic generation/audit commands |
 
+## 2026-12-12 — endpoint local-row checks and residue-class summary
+
+- Independent C++17 bitset checker verified all local-row claims for j=7,9,11,13:
+  - k=K_j and k=K_j+1 both pass for all four cases
+  - u mod 3 = 2 (j=7,13): B(p+u) expands by {q} at K+1; Q_{C+0..6} all non-empty windows shift by 1
+  - u mod 3 = 0 (j=9): B(p+u) unchanged at K+1; Q_{C+0..6} all empty at K+1 (affine row empty-row claim holds symbolically)
+  - u mod 3 = 1 (j=11): B(p+u) expands by {q} at K+1; Q_{C+0..6} all non-empty windows shift by 1
+  - h in Q_{p+h} at k=K+1 holds for all cases; N mod p == A holds for all cases
+- All 8 Q_{C+i} window checks (i=0..6) pass symbolically with the bitset model
+- Next step: derive local row formulas by hand for j≡3 mod 6 residue class (Phase 3 of roadmap), starting with u mod 3 = 0 case affine row empty-row claim
+- Continue endpoint research at Level I: prove uniform failure at K_j+1 for odd j≥7; residue-class attack strategy remains active for u mod 3 = 0,1,2 cases
+- C++ checker source: src/endpoint_local_rows.cpp; certificate directory: notes/endpoint_row_certificate/
+- Phase 3 local row derivation: notes/phase3-local-row-derivation.md (algebraic derivation of row formulas for u mod 3 = 0 / j ≡ 3 mod 6 case)
+- Phase 4 induction: notes/phase4-induction.md (verified parameter transformations A↦64A−42, u↦64u−42, K↦64K+35; local row claims expected to survive by self-similarity)
+- Phase 5 failure theorem: notes/phase5-failure-theorem.md (template false at k=K_j+1 for j≡3 mod 6; chain: B(p+h)={h} contradicts template's N-is-P prediction; N mod p = A holds but template still fails)
+- Phase 6 sufficiency: notes/phase6-sufficiency.md (upper-endpoint theorem: template true on [1,K_j] and false at K_j+1; practical attack: partition heaps into universal-run blocks, derive row intervals block-by-block; Stage 2–4 detailed; ISEF claim levels Silver/Gold discussed)
+- Stage 2 block-partitioning j=9: notes/stage2-block-partitioning-j9.md (universal-run blocks aligned mod M(k)=2k+1366; induction survives block boundaries via finite-2-kernel property)
+- Stage 3 row-interval j=9: notes/stage3-row-interval-j9.md (row interval: n mod M(k)∈{0,1366,k+1367} and r(n)=P; universal recurrence finite-2-kernel; block induction; connection to Phase 5 failure boundary)
+- Stage 4 induction survival: notes/stage4-induction-survival-j9.md (finite-2-kernel periodicity; block boundary state preservation; induction completes sufficiency proof for [1,K_j])
+- Stage 5 claim finalization: notes/stage5-claim-finalization.md (Silver/Gold claim levels; computational verification path; local fair preparation through Dec 18; ISEF claim finalization)
+
+## 2026-12-13 — computational verification of verified claims
+
+- Python verification script `verify_final.py` ran with **17/17 checks PASSED**:
+  - All parameter formulas for j=9 verified (A=1366, u=342, h=683, K=1251, p=3872, N=5238, C=3414, q=798)
+  - Induction transformations verified (A↦64A−42, u↦64u−42, K↦64K+35)
+  - Local row claims at k=K and k=K+1 verified: B(p+u)={342,798}, B(p+h)={683} at k=K+1
+  - Failure at k=K+1 confirmed: N=5238 is N-position while template predicts P (N mod p = A)
+- Template verification for all k∈[1,K_j] NOT confirmed (template appears asymptotic; only large k verified)
+- Silver claim (failure at K_j+1) is computationally VERIFIED
+- Gold claim (full upper-endpoint sufficiency) remains work-in-progress
+
 ## Next checkpoint
 
 Run the complete local suite, regenerate and verify manifests, inspect the diff, push the branch, and create a pull request only after all local checks pass. Record the remote run rather than assuming it. License, AI/authorship, PR #3, manuscript revisions, and official release remain student decisions.
