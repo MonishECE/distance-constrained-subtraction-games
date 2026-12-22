@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='470' viewBox='0 0 1000 470' role='img' aria-label='Benchmark of interval recurrence vs state-by-state solver'>
+<defs><marker id='arrow' markerWidth='10' markerHeight='10' refX='9' refY='4' orient='auto' markerUnits='strokeWidth'><path d='M0,0 L9,4 L0,8 z' fill='#143b57'/></marker></defs>
+<rect x='0' y='0' width='1000' height='470' fill='#ffffff'/>
+<title>Benchmark of interval recurrence vs state-by-state solver</title>
+<text x='30.00' y='34.00' font-size='20' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Benchmark for m = 1: Theorem A interval recurrence vs state-by-state solver</text>
+<text x='30.00' y='58.00' font-size='13' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Exact solvers, same bit-mask rows, heap sizes up to N = 2000, Python 3.12.7 on Windows.</text>
+<text x='285.00' y='86.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Candidate removal checks (log scale)</text>
+<line x1='80.00' y1='400.00' x2='490.00' y2='400.00' stroke='#17202a' stroke-width='1.2'/>
+<line x1='80.00' y1='100.00' x2='80.00' y2='400.00' stroke='#17202a' stroke-width='1.2'/>
+<line x1='74.00' y1='400.00' x2='490.00' y2='400.00' stroke='#c9dae6' stroke-width='1'/>
+<text x='70.00' y='404.00' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>10^4</text>
+<line x1='74.00' y1='306.25' x2='490.00' y2='306.25' stroke='#c9dae6' stroke-width='1'/>
+<text x='70.00' y='310.25' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>10^5</text>
+<line x1='74.00' y1='212.50' x2='490.00' y2='212.50' stroke='#c9dae6' stroke-width='1'/>
+<text x='70.00' y='216.50' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>10^6</text>
+<line x1='74.00' y1='118.75' x2='490.00' y2='118.75' stroke='#c9dae6' stroke-width='1'/>
+<text x='70.00' y='122.75' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>10^7</text>
+<rect x='96.04' y='316.26' width='22.96' height='83.74' rx='0' fill='#1f5f8b' stroke='none' stroke-width='1'/>
+<rect x='123.00' y='380.94' width='22.96' height='19.06' rx='0' fill='#d97925' stroke='none' stroke-width='1'/>
+<text x='121.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=8</text>
+<text x='121.00' y='438.00' font-size='11' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>ratio 4.9x</text>
+<rect x='178.04' y='263.41' width='22.96' height='136.59' rx='0' fill='#1f5f8b' stroke='none' stroke-width='1'/>
+<rect x='205.00' y='352.80' width='22.96' height='47.20' rx='0' fill='#d97925' stroke='none' stroke-width='1'/>
+<text x='203.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=16</text>
+<text x='203.00' y='438.00' font-size='11' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>ratio 9.0x</text>
+<rect x='260.04' y='214.33' width='22.96' height='185.67' rx='0' fill='#1f5f8b' stroke='none' stroke-width='1'/>
+<rect x='287.00' y='324.74' width='22.96' height='75.26' rx='0' fill='#d97925' stroke='none' stroke-width='1'/>
+<text x='285.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=32</text>
+<text x='285.00' y='438.00' font-size='11' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>ratio 15.1x</text>
+<rect x='342.04' y='157.46' width='22.96' height='242.54' rx='0' fill='#1f5f8b' stroke='none' stroke-width='1'/>
+<rect x='369.00' y='296.85' width='22.96' height='103.15' rx='0' fill='#d97925' stroke='none' stroke-width='1'/>
+<text x='367.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=64</text>
+<text x='367.00' y='438.00' font-size='11' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>ratio 30.7x</text>
+<rect x='424.04' y='105.48' width='22.96' height='294.52' rx='0' fill='#1f5f8b' stroke='none' stroke-width='1'/>
+<rect x='451.00' y='269.29' width='22.96' height='130.71' rx='0' fill='#d97925' stroke='none' stroke-width='1'/>
+<text x='449.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=128</text>
+<text x='449.00' y='438.00' font-size='11' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>ratio 55.9x</text>
+<rect x='90.00' y='104.00' width='14.00' height='14.00' rx='0' fill='#1f5f8b' stroke='none' stroke-width='1'/>
+<text x='110.00' y='116.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>state-by-state</text>
+<rect x='240.00' y='104.00' width='14.00' height='14.00' rx='0' fill='#d97925' stroke='none' stroke-width='1'/>
+<text x='260.00' y='116.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>interval recurrence</text>
+<text x='755.00' y='86.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Wall-clock speedup of the interval method</text>
+<line x1='560.00' y1='400.00' x2='950.00' y2='400.00' stroke='#17202a' stroke-width='1.2'/>
+<line x1='560.00' y1='100.00' x2='560.00' y2='400.00' stroke='#17202a' stroke-width='1.2'/>
+<line x1='554.00' y1='400.00' x2='950.00' y2='400.00' stroke='#c9dae6' stroke-width='1'/>
+<text x='550.00' y='404.00' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>0x</text>
+<line x1='554.00' y1='329.41' x2='950.00' y2='329.41' stroke='#c9dae6' stroke-width='1'/>
+<text x='550.00' y='333.41' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>20x</text>
+<line x1='554.00' y1='258.82' x2='950.00' y2='258.82' stroke='#c9dae6' stroke-width='1'/>
+<text x='550.00' y='262.82' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>40x</text>
+<line x1='554.00' y1='188.24' x2='950.00' y2='188.24' stroke='#c9dae6' stroke-width='1'/>
+<text x='550.00' y='192.24' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>60x</text>
+<line x1='554.00' y1='117.65' x2='950.00' y2='117.65' stroke='#c9dae6' stroke-width='1'/>
+<text x='550.00' y='121.65' font-size='11' text-anchor='end' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>80x</text>
+<rect x='582.96' y='385.07' width='36.08' height='14.93' rx='3' fill='#143b57' stroke='none' stroke-width='1'/>
+<text x='601.00' y='377.07' font-size='11' text-anchor='middle' fill='#143b57' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>4.2x</text>
+<text x='601.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=8</text>
+<rect x='664.96' y='365.73' width='36.08' height='34.27' rx='3' fill='#143b57' stroke='none' stroke-width='1'/>
+<text x='683.00' y='357.73' font-size='11' text-anchor='middle' fill='#143b57' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>9.7x</text>
+<text x='683.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=16</text>
+<rect x='746.96' y='345.68' width='36.08' height='54.32' rx='3' fill='#143b57' stroke='none' stroke-width='1'/>
+<text x='765.00' y='337.68' font-size='11' text-anchor='middle' fill='#143b57' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>15.4x</text>
+<text x='765.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=32</text>
+<rect x='828.96' y='266.73' width='36.08' height='133.27' rx='3' fill='#143b57' stroke='none' stroke-width='1'/>
+<text x='847.00' y='258.73' font-size='11' text-anchor='middle' fill='#143b57' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>37.8x</text>
+<text x='847.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=64</text>
+<rect x='910.96' y='121.00' width='36.08' height='279.00' rx='3' fill='#143b57' stroke='none' stroke-width='1'/>
+<text x='929.00' y='113.00' font-size='11' text-anchor='middle' fill='#143b57' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>79.0x</text>
+<text x='929.00' y='420.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>k=128</text>
+<text x='30.00' y='448.00' font-size='12' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Checks are deterministic. Times are the median of 3 runs and depend on the machine; see benchmarks/interval_benchmark.csv.</text>
+</svg>

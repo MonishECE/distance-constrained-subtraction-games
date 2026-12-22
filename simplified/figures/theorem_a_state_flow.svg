@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='350' viewBox='0 0 960 350' role='img' aria-label='State change diagram for D(k,m)'>
+<defs><marker id='arrow' markerWidth='10' markerHeight='10' refX='9' refY='4' orient='auto' markerUnits='strokeWidth'><path d='M0,0 L9,4 L0,8 z' fill='#143b57'/></marker></defs>
+<rect x='0' y='0' width='960' height='350' fill='#ffffff'/>
+<title>State change diagram for D(k,m)</title>
+<text x='30.00' y='34.00' font-size='20' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>How a state changes in the game D(k,m)</text>
+<rect x='30.00' y='80.00' width='210.00' height='90.00' rx='9' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.8'/>
+<text x='135.00' y='107.00' font-size='15' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Unrestricted start</text>
+<text x='135.00' y='130.00' font-size='13' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>heap n</text>
+<text x='135.00' y='150.00' font-size='13' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no previous removal</text>
+<rect x='375.00' y='80.00' width='220.00' height='90.00' rx='9' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.8'/>
+<text x='485.00' y='107.00' font-size='15' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>State (n - r, r)</text>
+<text x='485.00' y='130.00' font-size='13' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>new heap: n - r</text>
+<text x='485.00' y='150.00' font-size='13' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>previous removal: r</text>
+<rect x='720.00' y='80.00' width='210.00' height='90.00' rx='9' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.8'/>
+<text x='825.00' y='107.00' font-size='15' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>State (n - r - q, q)</text>
+<text x='825.00' y='130.00' font-size='13' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>new heap: n - r - q</text>
+<text x='825.00' y='150.00' font-size='13' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>previous removal: q</text>
+<line x1='242.00' y1='112.00' x2='371.00' y2='112.00' stroke='#143b57' stroke-width='1.8' marker-end='url(#arrow)'/>
+<text x='307.00' y='66.00' font-size='13' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>First move r</text>
+<text x='307.00' y='90.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>1 &lt;= r &lt;= min(k,n)</text>
+<text x='307.00' y='107.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no distance rule</text>
+<line x1='597.00' y1='112.00' x2='716.00' y2='112.00' stroke='#143b57' stroke-width='1.8' marker-end='url(#arrow)'/>
+<text x='657.00' y='60.00' font-size='13' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Next move q</text>
+<text x='657.00' y='82.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>1 &lt;= q &lt;= min(k, n-r)</text>
+<text x='657.00' y='99.00' font-size='12' text-anchor='middle' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>|q - r| &gt; m</text>
+<rect x='30.00' y='215.00' width='280.00' height='95.00' rx='9' fill='#f5f8fb' stroke='#c9dae6' stroke-width='1'/>
+<text x='46.00' y='242.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>P-position (losing for player to move)</text>
+<text x='46.00' y='264.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Every legal move goes to an N-position,</text>
+<text x='46.00' y='282.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>or there is no legal move.</text>
+<rect x='340.00' y='215.00' width='280.00' height='95.00' rx='9' fill='#f5f8fb' stroke='#c9dae6' stroke-width='1'/>
+<text x='356.00' y='242.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>N-position (winning for player to move)</text>
+<text x='356.00' y='264.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>At least one legal move goes to</text>
+<text x='356.00' y='282.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>a P-position.</text>
+<rect x='650.00' y='215.00' width='280.00' height='95.00' rx='9' fill='#f5f8fb' stroke='#c9dae6' stroke-width='1'/>
+<text x='666.00' y='242.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Starting heap n</text>
+<text x='666.00' y='264.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>P iff A_n is empty.</text>
+<text x='666.00' y='282.00' font-size='12' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>A_n = {r : r is in Q_(n-r)}.</text>
+</svg>

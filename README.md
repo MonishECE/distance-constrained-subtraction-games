@@ -6,6 +6,12 @@ Research on impartial take-away games in which consecutive removals must differ 
 
 From a heap of size `n`, a move removes `1 ≤ r ≤ min(k,n)` counters. After a previous removal `s`, it must also satisfy `|r−s| > m`. The first move has no previous-removal restriction. A player with no legal move loses.
 
+## Simplified research package
+
+For students and teachers, start with the student-focused package in [`simplified/`](simplified/README.md). It keeps Theorem A as the centerpiece, reduces Theorem B to one supporting application (with all 21 certificates preserved), reduces Theorem C to the universal even-odd recurrence, and moves advanced material to [`simplified/supplementary/`](simplified/supplementary/README.md). It includes a study guide, practice questions, proof dependencies, limitations, an originality review, worked examples, figures, and an independent verifier (`python simplified/verify_examples.py`). Excluded or unproved claims are classified in [`simplified/EXCLUDED_MATERIAL.md`](simplified/EXCLUDED_MATERIAL.md); they are not presented as theorems.
+
+All original research, proofs, data, and certificates below remain unchanged and complete. AI-assisted changes for the simplified branch are recorded in [`AI_USE.md`](AI_USE.md). The simplified branch is `education/theorem-a-first`; `main` is untouched.
+
 ## Results and evidence status
 
 | Result | Scope and status |
@@ -74,6 +80,7 @@ Upload a single Overleaf file to a blank project and use pdfLaTeX. The modular s
 | `audit/`, `audits/` | Current and historical independent reviews |
 | `literature/` | Verified prior-art source inventory |
 | `isef/` | Blank preparation checklists and official-source links |
+| `simplified/` | Student-focused simplified package on branch `education/theorem-a-first` (Theorem A first); original files unchanged |
 | `AI_USE.md` | AI-use inventory and student completion fields |
 
 `notes/rejected/` preserves unsupported material as a negative finding; it is not release manuscript content. `LICENSE_DECISION.md` records the license choices still required from the team. `RELEASE.md` defines the release-candidate and official-release gates.

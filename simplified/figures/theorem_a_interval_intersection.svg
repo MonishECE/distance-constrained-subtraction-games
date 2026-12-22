@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='960' height='560' viewBox='0 0 960 560' role='img' aria-label='Theorem A interval intersection example for D(5,1)'>
+<defs><marker id='arrow' markerWidth='10' markerHeight='10' refX='9' refY='4' orient='auto' markerUnits='strokeWidth'><path d='M0,0 L9,4 L0,8 z' fill='#143b57'/></marker></defs>
+<rect x='0' y='0' width='960' height='560' fill='#ffffff'/>
+<title>Theorem A interval intersection example for D(5,1)</title>
+<text x='30.00' y='34.00' font-size='20' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Theorem A: the row Q_n is an intersection of blocking intervals (m = 1)</text>
+<text x='30.00' y='58.00' font-size='13' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>A removal r in A_n can reach a P-state. State (n,s) is P only if every r in A_n satisfies |r - s| &lt;= 1.</text>
+<rect x='25.00' y='75.00' width='440.00' height='425.00' rx='10' fill='#f5f8fb' stroke='#c9dae6' stroke-width='1'/>
+<text x='45.00' y='105.00' font-size='16' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>n = 4:  A_4 = {2, 4}</text>
+<text x='68.00' y='138.00' font-size='12' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>previous removal s</text>
+<text x='112.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>1</text>
+<text x='176.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>2</text>
+<text x='240.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>3</text>
+<text x='304.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>4</text>
+<text x='368.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>5</text>
+<text x='80.00' y='198.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r = 2 in A_n: |s - 2| &lt;= 1</text>
+<rect x='82.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='112.00' y='218.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='146.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='176.00' y='218.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='210.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='240.00' y='218.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='274.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='304.00' y='218.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<rect x='338.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='368.00' y='218.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<text x='80.00' y='258.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r = 4 in A_n: |s - 4| &lt;= 1</text>
+<rect x='82.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='112.00' y='278.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<rect x='146.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='176.00' y='278.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<rect x='210.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='240.00' y='278.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='274.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='304.00' y='278.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='338.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='368.00' y='278.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<text x='80.00' y='322.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Both constraints must hold (intersection):</text>
+<rect x='82.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='112.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 1</text>
+<rect x='146.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='176.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 2</text>
+<rect x='210.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#1f5f8b' stroke='#1f5f8b' stroke-width='1'/>
+<text x='240.00' y='359.00' font-size='12' text-anchor='middle' fill='#ffffff' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 3</text>
+<rect x='274.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='304.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 4</text>
+<rect x='338.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='368.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 5</text>
+<text x='245.00' y='398.00' font-size='15' text-anchor='middle' fill='#1f5f8b' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_4 = {3}   (an interval with 1 entry)</text>
+<text x='245.00' y='420.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>The allowed s = 3 is within distance 1 of both 2 and 4.</text>
+<rect x='495.00' y='75.00' width='440.00' height='425.00' rx='10' fill='#f5f8fb' stroke='#c9dae6' stroke-width='1'/>
+<text x='515.00' y='105.00' font-size='16' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>n = 5:  A_5 = {2, 5}</text>
+<text x='538.00' y='138.00' font-size='12' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>previous removal s</text>
+<text x='582.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>1</text>
+<text x='646.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>2</text>
+<text x='710.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>3</text>
+<text x='774.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>4</text>
+<text x='838.00' y='162.00' font-size='14' text-anchor='middle' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>5</text>
+<text x='550.00' y='198.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r = 2 in A_n: |s - 2| &lt;= 1</text>
+<rect x='552.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='582.00' y='218.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='616.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='646.00' y='218.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='680.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='710.00' y='218.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='744.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='774.00' y='218.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<rect x='808.00' y='196.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='838.00' y='218.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<text x='550.00' y='258.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r = 5 in A_n: |s - 5| &lt;= 1</text>
+<rect x='552.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='582.00' y='278.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<rect x='616.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='646.00' y='278.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<rect x='680.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='710.00' y='278.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>no</text>
+<rect x='744.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='774.00' y='278.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<rect x='808.00' y='256.00' width='60.00' height='34.00' rx='5' fill='#cfe8cf' stroke='#2e7d32' stroke-width='1'/>
+<text x='838.00' y='278.00' font-size='12' text-anchor='middle' fill='#2e7d32' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>yes</text>
+<text x='550.00' y='322.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Both constraints must hold (intersection):</text>
+<rect x='552.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='582.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 1</text>
+<rect x='616.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='646.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 2</text>
+<rect x='680.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='710.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 3</text>
+<rect x='744.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='774.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 4</text>
+<rect x='808.00' y='334.00' width='60.00' height='38.00' rx='5' fill='#eaf1f6' stroke='#c9dae6' stroke-width='1'/>
+<text x='838.00' y='359.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>s = 5</text>
+<text x='715.00' y='398.00' font-size='15' text-anchor='middle' fill='#d97925' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_5 = empty set</text>
+<text x='715.00' y='420.00' font-size='12' text-anchor='middle' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>No s is within distance 1 of both 2 and 5 (gap 3 &gt; 2).</text>
+<text x='30.00' y='530.00' font-size='13' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>If A_n is empty, every s in {1,...,k} works and Q_n is the full row. A non-full row has at most 2m+1 entries.</text>
+</svg>
