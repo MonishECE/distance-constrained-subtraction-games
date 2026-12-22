@@ -368,10 +368,10 @@ We assume `F(n) = start(n)` for every `0 ≤ n ≤ t + k + p − 1`.
 Take any `n > t + k + p − 1`.
 Divide `n − (t + k)` by `p`:
 
-    n = (t + k) + q p + r,    with q ≥ 1 and 0 ≤ r < p.
+    n = (t + k) + a p + r,    with a ≥ 1 and 0 ≤ r < p.
 
 Put `n' = (t + k) + r`.
-Then `n'` is in the checked range `[t + k, t + k + p − 1]`, and `n = n' + q p`.
+Then `n'` is in the checked range `[t + k, t + k + p − 1]`, and `n = n' + a p`.
 Repeated use of `start(q + p) = start(q)` for `q ≥ t + k` gives
 
     start(n) = start(n').

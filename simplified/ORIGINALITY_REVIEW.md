@@ -51,6 +51,12 @@ Vladimir Gurvich, "On repetition-free subtraction games and vile-dopey integers"
 Gurvich's `P_k` allows removals `1, ..., k − 1`.
 So Gurvich `P_(k+1)` corresponds to this repository's `D(k, 1)`.
 
+**Caution about printed observations.**
+The repository's literature review also records that Gurvich's printed `P_58` observation (corresponding to `D(57, 1)`) proposes period `361` and residues `{0, 58, 187, 245, 303}`, but an independent recurrence check found `n = 419` is winning although `419 ≡ 58 (mod 361)`.
+There `A_419 = {29}`, and the state `(390, 29)` is losing.
+This disproves that printed extrapolation, not a proved Gurvich theorem.
+It shows why printed observations need proof and why this package classifies them as unproved.
+
 **Other overlap in Gurvich's experiments:**
 
 - For `m = 1`, Gurvich lists many small `k` values with `P_k = {0}` or arithmetic progressions `{ka}`.

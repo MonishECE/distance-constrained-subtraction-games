@@ -2,7 +2,7 @@
 
 **Status:** Proved symbolically from the rules of the game.
 **Share of the simplified research explanation:** about 30%.
-**Prerequisites:** [THEOREM_A.md](THEOREM_A.md) (interval formula and induction), [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md), Sections 4, 5, 8, and 10.
+**Prerequisites:** [THEOREM_A.md](THEOREM_A.md) (interval formula and induction), [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md), Sections 2, 4, 5, 8, and 10.
 **Primary source:** `paper/theorems/theorem_C.tex`, universal row theorem and recurrence.
 **Moved to supplementary material:** the run hierarchy formulas, the 10,323 fixed-parameter certificates, the arithmetic collapse classification, and the additional collapse certificates. See [supplementary/README.md](supplementary/README.md).
 
@@ -82,19 +82,11 @@ At `t = 4`, both formulas fail:
 The base values `r(0), ..., r(9)` are part of the theorem.
 The recurrence alone does not determine the sequence without them.
 
-### Lemma C0: Connection to finite games
+### Connection to finite games
 
-Let `Q_n^(k)` be the row of the finite game `D(k, 1)` and let `Q_n` be the universal row.
-For every `0 ≤ n ≤ k`,
-
-    Q_n^(k) = Q_n ∩ {1, ..., k},
-
-and the starting outcome of `n` in `D(k, 1)` equals the starting outcome of `n` in `D(∞, 1)`.
-
-In particular, for `1 ≤ n ≤ k` the start `n` is N, and start `0` is P.
-
-This lemma explains why universal rows matter for finite games.
-It does not say that the two games agree for `n > k`.
+For `0 ≤ n ≤ k`, the finite-game row `Q_n^(k)` equals `Q_n ∩ {1, ..., k}`, and the starting outcome of `n` is the same in `D(k, 1)` and in `D(∞, 1)`.
+This is proved below as Lemma C2.
+It explains why universal rows matter for finite games, but it does not say that the two games agree for `n > k`.
 They do not: in `D(5, 1)`, the start `6` is P, but in the universal game the start `6` is N because the first player can remove all `6` counters.
 
 ## 5. Beginner-friendly explanation
@@ -198,7 +190,7 @@ Now use the recurrence from `t = 5` onward:
 
 So the sequence `r(0), r(1), ..., r(42)` is
 
-    1111101011 1000100000 0001111100 0111111111 111
+    1111101011 1000100000 0011111000 1111111111 111
 
 or, as a list by index:
 

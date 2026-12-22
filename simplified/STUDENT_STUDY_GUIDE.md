@@ -27,7 +27,7 @@ By the end of the study plan, each student should be able to:
 3. Prove Theorem A1 (the interval formula) without notes.
 4. Prove the finite-memory lemma and the pigeonhole periodicity theorem.
 5. Explain why Theorem B is a computer-assisted proof and reproduce the `k = 58` certificate.
-6. Prove the universal interval lemma, the candidate-removal lemma, and the even-odd recurrence for `t ≥ 5`.
+6. Prove the universal interval lemma, the finite-game restriction, the base rows, the candidate-removal lemma, the even and odd steps, and the even-odd recurrence for `t ≥ 5`.
 7. Explain the difference between the universal row indicator `r(n)` and a starting-position outcome.
 8. Classify each claim in the repository as symbolic proof, computer-assisted proof, computational evidence, or open/conjecture.
 9. Run the verification scripts, read their output, and explain what is and is not checked.
@@ -35,7 +35,8 @@ By the end of the study plan, each student should be able to:
 
 ## 3. Time plan
 
-The percentages follow the research explanation weights: Theorem A about 50%, Theorem B about 20%, Theorem C about 30%.
+The emphasis follows the requested guidance: Theorem A is the centerpiece (about 50% of the research focus), Theorem B is a supporting application (about 20%), and Theorem C is the simplified advanced result (about 30%). Theorem A gets the largest single block of study time; the Theorem C block is longer than Theorem B because it carries six proof lemmas.
+The time estimates below total 34–45 hours.
 
 | Module | Main files | Estimated time per student | Why this time |
 |---|---|---:|---|
@@ -43,7 +44,7 @@ The percentages follow the research explanation weights: Theorem A about 50%, Th
 | 1. Mathematical foundations | `MATHEMATICAL_FOUNDATIONS.md` | 3–4 h | Sets, intervals, induction, pigeonhole |
 | 2. Theorem A | `THEOREM_A.md`, `WORKED_EXAMPLES.md` Part A | 10–12 h | Main proof, two proofs, benchmark |
 | 3. Theorem B | `THEOREM_B.md`, `WORKED_EXAMPLES.md` Part B | 5–7 h | Two lemmas, certificate, period distinction |
-| 4. Theorem C | `THEOREM_C.md`, `WORKED_EXAMPLES.md` Part C | 8–10 h | Five lemmas, strong induction, base cases |
+| 4. Theorem C | `THEOREM_C.md`, `WORKED_EXAMPLES.md` Part C | 8–10 h | Six lemmas (C1–C6), strong induction, base cases |
 | 5. Verification and benchmark | `verify_examples.py`, `benchmark_interval.py` | 3–4 h | Run, read, modify, cross-check |
 | 6. Practice and oral defense | `PRACTICE_QUESTIONS.md` | 4–6 h | Written answers and mock judge questions |
 | **Total** | | **34–45 h** | Adjust to your team's schedule |
@@ -53,7 +54,7 @@ A feasible calendar is 8–10 weeks:
 - **Weeks 1–2:** setup and foundations. Run `verify_examples.py` on day one, then learn what it checks.
 - **Weeks 3–4:** Theorem A. Write the proof from memory at the end of week 4.
 - **Week 5:** Theorem B. Reproduce the `k = 58` certificate with your own code if possible.
-- **Weeks 6–7:** Theorem C. Focus on the four lemmas and the boundary `t = 4`.
+- **Weeks 6–7:** Theorem C. Focus on the six lemmas (C1–C6) and the boundary `t = 4`.
 - **Week 8:** verification, benchmark, and review of errors and limitations.
 - **Weeks 9–10:** practice questions, oral defense, and your own writing for fair materials.
 
@@ -205,7 +206,7 @@ Do not continue until all six are easy.
 - Claiming Theorem C proves the finite-game template.
 - Using the letter `m` for both the distance parameter and the half-index. This guide uses `t` to avoid that clash.
 
-**You are ready when:** you can prove all four lemmas and the theorem on the board, and explain the difference between `r(n)` and a start outcome to a non-specialist.
+**You are ready when:** you can prove all six lemmas and the theorem on the board, and explain the difference between `r(n)` and a start outcome to a non-specialist.
 
 ### Module 5: Verification and benchmark (3–4 h)
 

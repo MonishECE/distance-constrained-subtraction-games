@@ -176,7 +176,7 @@ The following items are not used by any retained main proof:
 
 | Remove this | Effect |
 |---|---|
-| A1 interval formula | A2, B1, B4, C1, C4–C7 lose their row-shape tool; the main results are no longer proved. |
+| A1 interval formula | A2, B1, B4, and C2 lose their row-shape tool; the finite-game part of Theorem B and the connection in C2 fail. C1 is proved independently by the same interval argument, so the universal chain C1 → C4–C7 still stands if C1 is kept. Without C1, C4–C7 lose their row-shape tool. |
 | A2 finite memory | A3 and B1 lose the deterministic successor property. |
 | Pigeonhole principle | No proof of existence of a repeated window in A3; B still has explicit finite window witnesses, but the general eventual periodicity theorem A3 fails. |
 | B1 or B2 | The finite certificates for Theorem B prove only finitely many starting outcomes; the all-`n` conclusion is lost. |

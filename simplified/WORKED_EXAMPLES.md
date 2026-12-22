@@ -1,6 +1,6 @@
 # Worked Examples
 
-Every example in this file is checked by [`verify_examples.py`](verify_examples.py), which uses its own direct legal-move solvers.
+Key asserted values from every example section in this file are checked by [`verify_examples.py`](verify_examples.py), which uses its own direct legal-move solvers.
 Run it from the repository root:
 
 ```sh
@@ -8,7 +8,8 @@ python simplified/verify_examples.py
 ```
 
 Each example has an ID such as **EX-A1**.
-The verification script contains the same expected values, so if a number in this file is wrong, the script fails.
+The script asserts the expected values for those key facts, checks that every `EX-` heading is present, and checks the displayed 43-bit sequence in [THEOREM_C.md](THEOREM_C.md).
+It does not parse every number in the prose or in the tables; if you change an unasserted number, the script will not notice.
 
 ---
 

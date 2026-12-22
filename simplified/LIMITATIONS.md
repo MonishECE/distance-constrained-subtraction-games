@@ -38,10 +38,10 @@ All original files remain unchanged in the repository for reference.
 
 | Limitation | Explanation |
 |---|---|
-| No quantitative period bound | The proof gives `r(n + p) = r(n)` for some `p ≤ 2^(k²)` and a start `t` that also depends on `k` and `m`. It does not give a useful size for `t` or `p`, and it does not give the least period. |
+| No quantitative period bound | The proof gives `Q_(n + p) = Q_n` for some `p ≤ 2^(k²)` and a start `t` that also depends on `k` and `m`. It does not give a useful size for `t` or `p`, and it does not give the least period. |
 | No classification of which intervals occur | The theorem says every row is an interval, empty, or full. It does not say which interval shapes arise for which parameters. |
 | No formula for starting outcomes | The theorem describes rows `Q_n`. Starting outcomes need `A_n` and are only known to be eventually periodic with the same period after a shift. |
-| Row period and start period are different ideas | A row period is always a start period after the bridge, but the least start period can be smaller than the least row period (`k = 53`, `A = 54`: `54` vs `162`). |
+| Row period and start period are different ideas | A repeated row window with period `p` from `t` gives a starting-position period `p` from `t + k`. The least starting period can be smaller than a certified full-state displacement (`k = 53`, `A = 54`: least starting period `54`, certified full-state displacement `162`). The package does not prove that `162` is the least full-state period there. |
 | Bound is not tight | `2^(k²)` is a counting bound from the pigeonhole argument. Actual periods can be much smaller; for example `D(58, 1)` has period `204`, far below `2^(58²)`. |
 | Fixed-parameter scope | `k ≥ 1` and `m ≥ 0` are fixed during the proof. The constants are not uniform in `k` or `m`. |
 | Full row not equivalent to `A_n = ∅` | `A_n = ∅` implies full, but a full row can occur when `A_n ≠ ∅` (`D(3, 1)`, `n = 4`). Any argument that uses the converse is wrong. |
@@ -55,7 +55,7 @@ All original files remain unchanged in the repository for reference.
 | Constants are not derived | `A = 86`, the bridge offset `88`, and the three residues `{0, 86, k + 87}` are checked for the 21 values. The package does not derive them for a general family. |
 | Exact computation is assumed correct | The finite check runs Python integer code. Correctness of the code is a trust assumption, reduced (not removed) by three independent implementations in the repository and the independent set solver in this package. There is no formal proof assistant verification. |
 | Only `m = 1` | The certificates cover distance parameter `m = 1`. No claim is made for `m = 0` or `m ≥ 2`. |
-| Least period is for starts, not rows | For `k = 58`, the guide proves `204` is the least **starting** period. The certificate uses a row window at displacement `204`. It does not separately prove that `204` is the least row period, and does not need to for the starting result. |
+| Least full-state period is proved only for `k = 58` | For `k = 58`, the guide proves that both the least starting period and the least eventual full-state period are `204`. For the other 20 values `k = 59..78`, it proves the least starting period `2k + 88`; it does not prove that the certified full-state period is the least full-state period. For `k = 53`, `A = 54`, the certificate has full-state displacement `162` and least starting period `54`; `162` is not proved here to be the least full-state period. |
 | Evidence is finite, not statistical | The certificate checks a finite window and bridge with exact integers. It is not a random sample or a Monte Carlo test. |
 | Gurvich prior observation | `k = 58` and `k = 59` formulas appear as unproved observations in Gurvich 2012 (per repository review). The contribution is the rigorous proof/certificate and the 21-value range, not first observation. |
 
@@ -93,7 +93,6 @@ Do not present them as theorems.
 | `m ≥ 3` | Not studied as a theorem | New analysis |
 | First, second, third losing-heap extensions | Conditional or fixed-parameter results | Reduction to named parameter loci and full proofs |
 | Fourth-loss result | Only fixed `k = 10..13` | Uniform proof or clear class of `k` |
-| No finite subtraction set gives period `6` | Open, except checked small cases | General search bound or proof |
 | Exhaustive literature originality | Not exhaustive | Search MathSciNet, zbMATH, more languages, full texts |
 
 The simplified package does not need any of these open results to prove Theorem A, Theorem B, or Theorem C.
@@ -106,7 +105,7 @@ The simplified package does not need any of these open results to prove Theorem 
 | Silver claim "verified and ready for ISEF" | **Unproved / overstated** | Only C++/Python local-row checks for `j = 7, 9, 11, 13` and fixed endpoint probes; the uniform local-row lemma for all odd `j ≡ 3 (mod 6)` is not proved. |
 | Gold claim "complete proof" | **Unproved / overstated** | Sufficiency on `[1, K_j]` for all `k` is not established; later repository status says it is not verified. |
 | Theorem D as a standalone theorem | **Not retained as standalone** | Its `A = 214` case is inside the fixed-parameter certificate set; redundant in the main scope. |
-| `VERIFICATION_FINDINGS.md` claim that `(k, m) = (∞, 1)` "fails" at `(k, m) = (1, 1)` | **Category error** | It compares the universal row indicator `r(1) = 1` with a finite-game template statement about starting positions; they are different objects. |
+| `VERIFICATION_FINDINGS.md` claim that the template "fails" by comparing it with `r(n)` | **Category error** | It compares the universal row indicator `r(1) = 1` with template predictions about losing starts in `D(k, 1)`; `r(n)` is not a starting outcome. |
 | First/second/third/fourth loss extensions | **Partial / conditional / fixed-parameter** | Not uniform theorems; details in original notes. |
 | `m = 2` investigations | **Computational / partial** | Bounded scans and fixed certificates; no general theorem. |
 | Rejected impact paper | **Rejected** | Wrong legal-move example `D(5, 2)`, `s = 3` (no legal moves) and unsupported claims. |
@@ -124,14 +123,15 @@ The simplified package does not need any of these open results to prove Theorem 
 3. **Optimized Python.**
    Assertions are disabled by `-O` and `-OO`. The scripts explicitly reject optimized mode.
 4. **Benchmark scope.**
-   Measurements cover one Python implementation on one machine, `m = 0, 1, 2`, `k = 8, ..., 128`, `N = 2000`.
+   Measurements cover one Python implementation on one machine, `N = 2000`: `m = 1` with `k = 8, 16, 32, 64, 128`, plus control cases `m = 0` and `m = 2` with `k = 8, 16, 32, 64`.
    Counts are deterministic for the stated algorithm and inputs; wall-clock times vary.
    The results do not prove speedup for other languages, other hardware, other `m`, or asymptotic dominance.
-   For `m ≥ 2` the benchmark file reports results but the guarantee is limited to the measured cases.
+   The benchmark includes control cases for `m = 0` and `m = 2` only; no claim is made for `m ≥ 3`.
 5. **Finite verification range for illustrations.**
-   Some illustrative checks in `verify_examples.py` run up to `n = 400` (universal sequence) or finite prefixes (small table entries).
+   `verify_examples.py` checks the Theorem A formula against its own direct solver on 2,820 `(k, m, n)` cases in two sweeps: `k = 1..8, m = 0..3, n = 0..60`, and `k = 1..4, m = 0..6, n = 0..30`.
+   The script compares direct-solver rows with the interval formula applied to the direct-solver `A_n`; it is not a proof of the general theorem.
+   Other illustrative checks run up to `n = 800` (Theorem B starts), `n = 400` (universal sequence and the `k = 53` example), and finite prefixes for small tables and runs (maximal 1-runs through `n = 170`).
    These are checks of examples and consistency; the all-`n` statements rest on the proofs, not on the finite range.
-   `verify_examples.py` also checks a finite list of `(k, m, n)` cases from the original verification package; passing them is supporting evidence, not a proof of the general theorems.
 6. **Figures.**
    Figures are drawn by a script from exact data and checked as valid SVG, but their visual layout was generated without human design review.
    Students may redraw them for posters.

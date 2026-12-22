@@ -450,28 +450,31 @@ def figure_proof_dependencies():
     arrow(500, 374, 500, 426)
     arrow(500, 520, 500, 556)
 
-    # Column 3: Theorem C
-    box(690, 90, 305, 62, "C1: Universal interval lemma",
+    # Column 3: Theorem C (lemmas C1-C6, then the theorem)
+    box(690, 74, 305, 64, "C1: Universal interval lemma",
         ("Same proof as A1 for D(infinity,1):", "Q_0 = [1,inf); at most 3 entries."))
-    box(690, 180, 305, 58, "C2: Base rows n = 0..9",
+    box(690, 154, 305, 64, "C2: Finite-game restriction",
+        ("For 0 <= n <= k: Q_n^(k) = Q_n cap {1..k};", "start outcomes agree. Not for n > k."))
+    box(690, 234, 305, 48, "C3: Base rows n = 0..9",
         ("Q_0,...,Q_9 and r(0..9) by direct calculation.",))
-    box(690, 266, 305, 72, "C3: Candidate moves for n >= 10",
+    box(690, 298, 305, 64, "C4: Candidate moves for n >= 10",
         ("A_n = {n} plus at most two midpoints;", "|2r-n| <= 1 gives floor(n/2), ceil(n/2).",))
-    box(690, 366, 305, 74, "C4 and C5: Even and odd steps",
+    box(690, 378, 305, 64, "C5 and C6: Even and odd steps",
         ("r(2t) = 1 - r(t)", "r(2t+1) = 1 - max(r(t), r(t+1))   for t >= 5",))
-    box(690, 470, 305, 72, "Theorem C: universal row theorem",
+    box(690, 458, 305, 64, "Theorem C: universal row theorem",
         ("Q_n = [n-1,n+1] or empty for n >= 5;", "recurrence for t >= 5, base r(0..9)."),
         fill="#eef5ee", stroke=GREEN_DARK)
-    box(690, 580, 305, 70, "Supplementary: run hierarchy",
+    box(690, 538, 305, 64, "Supplementary: run hierarchy",
         ("Proved from Theorem C by a doubling", "lemma. Not needed for Theorems A-C."),
         fill=PALE, stroke=MUTED)
 
-    arrow(310, 121, 686, 121)
-    arrow(842, 152, 842, 176)
-    arrow(842, 238, 842, 262)
-    arrow(842, 338, 842, 362)
-    arrow(842, 440, 842, 466)
-    arrow(842, 542, 842, 576)
+    arrow(310, 110, 686, 110)
+    arrow(842, 138, 842, 150)
+    arrow(842, 218, 842, 230)
+    arrow(842, 282, 842, 294)
+    arrow(842, 362, 842, 374)
+    arrow(842, 442, 842, 454)
+    arrow(842, 522, 842, 534)
 
     body.append(text(30, 690,
                      "No circular reasoning: Theorem C does not use Theorem B, the template, the run hierarchy, or the endpoint claims.",

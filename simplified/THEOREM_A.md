@@ -564,8 +564,9 @@ Run from the repository root:
 python simplified/verify_examples.py
 ```
 
-It checks the interval formula and the row size bound on 2,820 `(k, m, n)` cases from its own direct solver, plus every worked example for `D(5, 1)`, `D(7, 1)`, `D(4, 1)`, `D(2, 0)`, and `D(1, 0)`.
+It checks the interval formula against its own direct solver on 2,820 `(k, m, n)` cases, and checks the row shape and size bound on the non-full rows in those cases.
+It also checks key facts from the worked examples, including `D(5, 1)`, `D(7, 1)`, `D(4, 1)`, `D(2, 0)`, and `D(1, 0)`.
 It prints `PASS` and the number of checks.
 
-The original repository verifier makes the same comparison for `k = 1, ..., 12` and `m = 0, ..., 4` in `methodology/theorem_B/verify_theorems_ab.py` and in `src/verify_theorem_A.py`.
+The original repository verifiers make the same kind of comparison for small parameters (for example, `k = 1, ..., 12` and `m = 0, ..., 4`; their heap horizons differ) in `methodology/theorem_B/verify_theorems_ab.py` and `src/verify_theorem_A.py`.
 See [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) for the actual results on this branch.

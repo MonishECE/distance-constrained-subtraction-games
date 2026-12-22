@@ -435,7 +435,7 @@ What evidence exists in the repository, and what should a careful student say ab
 The repository contains:
 - C++ and Python local-row checks for `j = 7, 9, 11, 13`;
 - parameter formulas and arithmetic checks;
-- fixed endpoint probes for some larger `j` (for example, endpoint certificates recorded for `j = 15, 17, 19, 21, 23, 25` in notes and supplements);
+- additional endpoint probes for larger `j`: endpoint probes for `j = 15, 17, 19, 21, 23` (endpoints only, not full intervals), and fixed-`k` endpoint certificates for both endpoints at `j = 25`;
 - the roadmap and proof sketches for a uniform argument.
 
 It does **not** contain a complete uniform proof of the local-row lemma for all `j`.

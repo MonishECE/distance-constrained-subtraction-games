@@ -12,7 +12,7 @@ For each definition, write a small example of your own.
 Do not skip Section 4 (sets and rows), Section 6 (periodicity), or Section 8 (induction).
 Theorem A depends on Sections 2 to 8.
 Theorem B depends on Sections 6 and 7.
-Theorem C depends on Sections 4, 5, 8, and 10.
+Theorem C depends on Sections 2, 4, 5, 8, and 10.
 
 ## 2. The game
 
@@ -285,8 +285,9 @@ To prove a statement for every `n ≥ n_0`:
 
 Theorem A uses induction on the number of steps after two windows repeat.
 Theorem C uses strong induction on the heap size `n`.
-The base cases in Theorem C are `n = 0, 1, ..., 9`.
-The induction step starts at `n = 10`.
+The base values `r(0), ..., r(9)` are computed directly in Lemma C3.
+The induction base cases for the row-shape claim are `n = 5, ..., 9`, and the induction step starts at `n = 10`.
+The small rows `Q_0, ..., Q_4` are used in the base computation and in the small-child case of Lemma C4.
 
 Induction needs a clear starting point.
 A formula that is true for `n = 10, 11, 12, ...` is not proved for smaller `n` by the induction step alone.

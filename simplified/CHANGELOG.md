@@ -35,7 +35,7 @@ All changes for the simplified research package are on this branch.
 
 ### Scripts, benchmark, and figures
 
-- `simplified/verify_examples.py` — independent set-based verifier with its own direct solver, interval recurrence, universal recurrence, boundary checks, and document-anchor checks. Rejects optimized Python mode (`-O`/`-OO`).
+- `simplified/verify_examples.py` — independent set-based verifier with its own direct legal-move solver; compares direct rows with the Theorem A interval formula on 2,820 cases, checks key worked-example values, universal shape/recurrence through `n = 400`, boundary cases, the 16 `EX-` headings, and the displayed 43-bit `r(0..42)` sequence. Rejects optimized Python mode (`-O`/`-OO`).
 - `simplified/benchmark_interval.py` — reproducible benchmark of state-by-state, interval, and event-driven exact solvers over 13 cases (`m = 0, 1, 2`); writes CSV and stops on any solver disagreement.
 - `simplified/benchmarks/interval_benchmark.csv` — generated benchmark output.
 - `simplified/make_figures.py` — generates seven SVG figures from exact data and the benchmark CSV; no external packages.
@@ -60,7 +60,7 @@ All changes for the simplified research package are on this branch.
 - **Recurrence threshold and base cases:** Theorem C recurrence is stated and checked for `t ≥ 5`, with base values `r(0..9) = 1, 1, 1, 1, 1, 0, 1, 0, 1, 1`. Both formulas fail at `t = 4`; this sharpness is checked by the verifier and explained in `THEOREM_C.md` and `WORKED_EXAMPLES.md`.
 - **Notation:** original Theorem C uses `m` for both the distance parameter and the recurrence half-index. The simplified package uses `t` for the half-index: `r(2t) = 1 − r(t)`, `r(2t + 1) = 1 − max(r(t), r(t + 1))`.
 - **Q_0 special case:** Theorem C treats `Q_0 = [1, ∞)` separately; `A_0 = ∅` makes the universal row infinite, unlike the finite-game `Q_0 = {1, ..., k}`.
-- **Starting period vs full-state period:** illustrated by `A = 54, k = 53`: least starting period `54`, full-state certificate displacement `162 = 3 × 54`. For Theorem B `k = 58`, the least **starting** period `204` is proved by the shift-orbit argument; the guide does not claim it is the least row period.
+- **Starting period vs full-state period:** illustrated by `A = 54, k = 53`: least starting period `54`, certified full-state displacement `162 = 3 × 54` (the package does not prove that `162` is the least full-state period there). For Theorem B `k = 58`, both the least starting period and the least eventual full-state period are proved to be `204` by the shift-orbit argument. For the other 20 values `k = 59..78`, only the least starting period `2k + 88` is proved.
 - **Boundary checks:** `k = 57, A = 86` fails at `n = 58` (template predicts N, actual P); `k = 79, A = 86` fails at `n = 492` (template predicts P, actual N). Verified independently.
 - **Endpoint law:** classified as **conjecture**, following `notes/ENDPOINT_LAW_REVIEW.md`. Nine documented endpoints `j = 7..23` match the proposed formula; endpoint certificates exist through `j = 25`; interior and uniform proof remain open. The naive mapping `(k, A) ↦ (4k + 2, 4A − 2)` fails at `j = 11` (naive image `20030`; `k = 20026` fails at `n = 83746`). Do not use binary search: membership is not monotone.
 - **Silver claim:** classified as **unproved/overstated**, not a theorem. Evidence is local-row checks for `j = 7, 9, 11, 13` and fixed endpoint probes; there is no uniform proof of the local-row lemma for all `j ≡ 3 (mod 6)`. The historical `VERIFIED AND READY FOR ISEF` label is recorded as a research-integrity issue.
@@ -79,7 +79,7 @@ All changes for the simplified research package are on this branch.
 
 Recorded in full in [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md):
 
-- `python simplified/verify_examples.py` — PASS, 5,786 checks.
+- `python simplified/verify_examples.py` — PASS, 5,804 checks (after post-audit document checks).
 - `python -O simplified/verify_examples.py` — expected nonzero rejection.
 - `python simplified/benchmark_interval.py` — PASS, 13 cases agree.
 - `python simplified/make_figures.py` — PASS, 7 SVG files, valid XML.
@@ -88,6 +88,23 @@ Recorded in full in [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md):
 - `python src/check_j13_evidence.py` — PASS (7,740 records).
 - `python src/evidence_manifest.py --check` — PASS (35 files).
 - `python -m unittest discover -s tests -v` — PASS: 26 tests OK in 223.607 s.
+
+## Post-audit corrections
+
+An independent audit was run after commit `6600f14`; the retained proofs and certificates passed its checks. The assistant fixed these documentation and consistency defects:
+
+- Corrected the compact `r(0..42)` string in `THEOREM_C.md` and added a direct-solver check of the displayed sequence.
+- Removed the duplicate `Lemma C0`; lemmas are C1–C6 everywhere. Updated the study guide wording and relabeled the proof-dependency figure into boxes C1–C6, C5/C6, then Theorem C; regenerated the SVG.
+- Aligned `README.md`, `VERIFICATION_REPORT.md`, `WORKED_EXAMPLES.md`, `LIMITATIONS.md`, and this changelog with what `verify_examples.py` actually checks (two sweeps totaling 2,820 cases; direct-solver comparison with the formula; key values, headings, and one sequence; not a Markdown parser).
+- Corrected least-period statements: least full-state period is proved only for `k = 58`; general `k = 58..78` proves least starting period; `k = 53` certifies displacement `162`, not least full-state period. Fixed the rows-vs-indicator symbol in the Theorem A limitation.
+- Removed the out-of-scope "period 6" open-problem row.
+- Corrected the A1 dependency effect (C1 is independent of A1).
+- Renamed the quotient variable in Lemma B2 to `a`.
+- Made endpoint-probe wording precise; added the Gurvich `P_58` counterexample (`n = 419`) to the originality review.
+- Updated prerequisites, induction-base wording, and the original-verifier comparison description.
+- Recorded the audit fix in `AI_USE.md`.
+
+All checks were rerun after these edits: `verify_examples.py` passed 5,804 checks, `-O` rejected as expected, all seven SVGs regenerated and parsed, and links resolve.
 
 ## Not changed
 

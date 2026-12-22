@@ -40,29 +40,33 @@
 <text x='367.00' y='583.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Supplementary: regime certificates</text>
 <text x='367.00' y='603.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>12 intervals, 10,323 fixed pairs;</text>
 <text x='367.00' y='619.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>8 separate collapses. Uniform proof open.</text>
-<rect x='690.00' y='90.00' width='305.00' height='62.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
-<text x='702.00' y='113.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C1: Universal interval lemma</text>
-<text x='702.00' y='133.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Same proof as A1 for D(infinity,1):</text>
-<text x='702.00' y='149.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_0 = [1,inf); at most 3 entries.</text>
-<rect x='690.00' y='180.00' width='305.00' height='58.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
-<text x='702.00' y='203.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C2: Base rows n = 0..9</text>
-<text x='702.00' y='223.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_0,...,Q_9 and r(0..9) by direct calculation.</text>
-<rect x='690.00' y='266.00' width='305.00' height='72.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
-<text x='702.00' y='289.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C3: Candidate moves for n &gt;= 10</text>
-<text x='702.00' y='309.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>A_n = {n} plus at most two midpoints;</text>
-<text x='702.00' y='325.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>|2r-n| &lt;= 1 gives floor(n/2), ceil(n/2).</text>
-<rect x='690.00' y='366.00' width='305.00' height='74.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
-<text x='702.00' y='389.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C4 and C5: Even and odd steps</text>
-<text x='702.00' y='409.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r(2t) = 1 - r(t)</text>
-<text x='702.00' y='425.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r(2t+1) = 1 - max(r(t), r(t+1))   for t &gt;= 5</text>
-<rect x='690.00' y='470.00' width='305.00' height='72.00' rx='8' fill='#eef5ee' stroke='#2e7d32' stroke-width='1.6'/>
-<text x='702.00' y='493.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Theorem C: universal row theorem</text>
-<text x='702.00' y='513.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_n = [n-1,n+1] or empty for n &gt;= 5;</text>
-<text x='702.00' y='529.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>recurrence for t &gt;= 5, base r(0..9).</text>
-<rect x='690.00' y='580.00' width='305.00' height='70.00' rx='8' fill='#f5f8fb' stroke='#536476' stroke-width='1.6'/>
-<text x='702.00' y='603.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Supplementary: run hierarchy</text>
-<text x='702.00' y='623.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Proved from Theorem C by a doubling</text>
-<text x='702.00' y='639.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>lemma. Not needed for Theorems A-C.</text>
+<rect x='690.00' y='74.00' width='305.00' height='64.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
+<text x='702.00' y='97.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C1: Universal interval lemma</text>
+<text x='702.00' y='117.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Same proof as A1 for D(infinity,1):</text>
+<text x='702.00' y='133.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_0 = [1,inf); at most 3 entries.</text>
+<rect x='690.00' y='154.00' width='305.00' height='64.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
+<text x='702.00' y='177.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C2: Finite-game restriction</text>
+<text x='702.00' y='197.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>For 0 &lt;= n &lt;= k: Q_n^(k) = Q_n cap {1..k};</text>
+<text x='702.00' y='213.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>start outcomes agree. Not for n &gt; k.</text>
+<rect x='690.00' y='234.00' width='305.00' height='48.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
+<text x='702.00' y='257.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C3: Base rows n = 0..9</text>
+<text x='702.00' y='277.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_0,...,Q_9 and r(0..9) by direct calculation.</text>
+<rect x='690.00' y='298.00' width='305.00' height='64.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
+<text x='702.00' y='321.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C4: Candidate moves for n &gt;= 10</text>
+<text x='702.00' y='341.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>A_n = {n} plus at most two midpoints;</text>
+<text x='702.00' y='357.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>|2r-n| &lt;= 1 gives floor(n/2), ceil(n/2).</text>
+<rect x='690.00' y='378.00' width='305.00' height='64.00' rx='8' fill='#eaf1f6' stroke='#1f5f8b' stroke-width='1.6'/>
+<text x='702.00' y='401.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>C5 and C6: Even and odd steps</text>
+<text x='702.00' y='421.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r(2t) = 1 - r(t)</text>
+<text x='702.00' y='437.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>r(2t+1) = 1 - max(r(t), r(t+1))   for t &gt;= 5</text>
+<rect x='690.00' y='458.00' width='305.00' height='64.00' rx='8' fill='#eef5ee' stroke='#2e7d32' stroke-width='1.6'/>
+<text x='702.00' y='481.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Theorem C: universal row theorem</text>
+<text x='702.00' y='501.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Q_n = [n-1,n+1] or empty for n &gt;= 5;</text>
+<text x='702.00' y='517.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>recurrence for t &gt;= 5, base r(0..9).</text>
+<rect x='690.00' y='538.00' width='305.00' height='64.00' rx='8' fill='#f5f8fb' stroke='#536476' stroke-width='1.6'/>
+<text x='702.00' y='561.00' font-size='13' text-anchor='start' fill='#17202a' font-weight='bold' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Supplementary: run hierarchy</text>
+<text x='702.00' y='581.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Proved from Theorem C by a doubling</text>
+<text x='702.00' y='597.00' font-size='11' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>lemma. Not needed for Theorems A-C.</text>
 <text x='30.00' y='690.00' font-size='13' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>No circular reasoning: Theorem C does not use Theorem B, the template, the run hierarchy, or the endpoint claims.</text>
 <text x='30.00' y='714.00' font-size='13' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>Theorem B does not assume its three-residue formula; it checks a finite certificate and then applies B1 and B2.</text>
 <text x='30.00' y='738.00' font-size='13' text-anchor='start' fill='#536476' font-weight='normal' font-family='Segoe UI, Arial, Helvetica, sans-serif'>The window lemmas B1 and B2 use the same deterministic recurrence as A1 and A2; they do not use A3.</text>

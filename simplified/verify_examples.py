@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Independent verification of every worked example in the simplified package.
+"""Independent verification of key facts and worked examples in the simplified package.
 
 This script uses only the Python standard library.  It contains its own direct
 legal-move solvers, written from the rules of the game and from sets.  It does
 not import the repository solvers under src/ or methodology/.
+
+It checks the asserted numerical facts for the worked examples, the example
+headings in WORKED_EXAMPLES.md, and one displayed sequence in THEOREM_C.md.
+It does not parse every number in the prose guides.
 
 Run from the repository root:
     python simplified/verify_examples.py
@@ -14,6 +18,7 @@ removes assertions in that mode.
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 if not __debug__:
     raise RuntimeError(
@@ -363,6 +368,25 @@ def check_theorem_c() -> None:
         1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     ]
     expect(bits[:43] == expected_bits_42, "EX-C2: r(0..42)")
+
+    # Document consistency: the displayed 43-bit sequence and example headings.
+    sequence42 = "1111101011 1000100000 0011111000 1111111111 111"
+    grouped = " ".join(
+        "".join(str(b) for b in bits[a:b])
+        for a, b in ((0, 10), (10, 20), (20, 30), (30, 40), (40, 43))
+    )
+    expect(sequence42 == grouped,
+           "EX-C2: compact 43-bit sequence matches computed bits")
+    guide_c = Path(__file__).with_name("THEOREM_C.md").read_text(encoding="utf-8")
+    expect(sequence42 in guide_c,
+           "THEOREM_C.md displays the correct r(0..42) sequence")
+    worked_examples = Path(__file__).with_name("WORKED_EXAMPLES.md").read_text(encoding="utf-8")
+    for ex_id in ("EX-A1", "EX-A2", "EX-A3", "EX-A4", "EX-A5",
+                  "EX-B1", "EX-B2", "EX-B3", "EX-B4", "EX-B5",
+                  "EX-C1", "EX-C2", "EX-C3", "EX-C4", "EX-C5", "EX-C6"):
+        expect(f"### {ex_id}:" in worked_examples,
+               f"WORKED_EXAMPLES.md has section {ex_id}")
+
     table = [
         (5, 0, 1, 1, 0), (6, 1, 0, 0, 0), (7, 0, 1, 1, 0), (8, 1, 1, 0, 0),
         (9, 1, 1, 0, 0), (10, 1, 0, 0, 0), (11, 0, 0, 1, 1), (12, 0, 0, 1, 1),

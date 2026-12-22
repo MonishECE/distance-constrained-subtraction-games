@@ -30,11 +30,13 @@ The **universal game** `D(∞, 1)` has no removal cap: `1 ≤ r ≤ n` and `|r �
 
 ## 2. The three retained results
 
-The research explanation is weighted about:
+**Target emphasis (guidance, not a strict page-count rule):**
 
-- **Theorem A: 50%** — the centerpiece.
-- **Theorem B: 20%** — one supporting application.
-- **Theorem C: 30%** — the simplified advanced result.
+- **Theorem A: about 50%** — the centerpiece and the largest block of study time.
+- **Theorem B: about 20%** — one supporting application.
+- **Theorem C: about 30%** — the simplified advanced result.
+
+The Theorem C guide is longer in pages because it contains six proof lemmas and the full base-case computation; the weighting is about research emphasis and study focus, not word count.
 
 | Result | What it says | Evidence type | Main files |
 |---|---|---|---|
@@ -76,7 +78,7 @@ Do not skip the proofs; the time is mainly for reconstructing them yourself.
 |---|---|
 | [README.md](README.md) | This overview |
 | [THEOREM_A.md](THEOREM_A.md) | Research question, intuition, definitions, proof of A1/A2/A3, example, significance, limitations, practice |
-| [THEOREM_B.md](THEOREM_B.md) | Supporting application: `k = 58` representative, window/bridge lemmas, least period, 21 certificates, limitations |
+| [THEOREM_B.md](THEOREM_B.md) | Supporting application: `k = 58` representative, window/bridge lemmas, least starting period, 21 certificates, limitations |
 | [THEOREM_C.md](THEOREM_C.md) | Universal row theorem and even-odd recurrence, split into lemmas C1–C6, base cases, indicator-vs-start warning |
 | [MATHEMATICAL_FOUNDATIONS.md](MATHEMATICAL_FOUNDATIONS.md) | High-school background: sets, intervals, induction, pigeonhole, residues, game outcomes |
 | [WORKED_EXAMPLES.md](WORKED_EXAMPLES.md) | Checked examples for A, B, C (`EX-A1` to `EX-C6`) with a table of verified numbers |
@@ -113,13 +115,15 @@ python simplified/verify_examples.py
 
 It checks:
 
-- the independent direct solver against the interval recurrence for 2,820 `(k, m, n)` cases (`m = 0, 1, 2`, small `k`, `n = 0..40`);
-- all worked examples A, B, C;
+- the independent direct solver against the Theorem A interval formula for 2,820 `(k, m, n)` cases: `k = 1..8, m = 0..3, n = 0..60` (1,952 cases) and `k = 1..4, m = 0..6, n = 0..30` (868 cases), plus non-full row shape and `2m + 1` size checks;
+- key asserted values from every worked-example section A, B, and C;
 - boundary failures at `k = 57, n = 58` and `k = 79, n = 492`;
 - the `A = 54, k = 53` start-period vs full-state-period example;
-- the universal recurrence and shape through `n = 400`;
+- the universal recurrence and shape through `n = 400`, and maximal 1-runs through `n = 170`;
 - the indicator-vs-start distinction;
-- the expected headings in `WORKED_EXAMPLES.md`.
+- the 16 worked-example headings in `WORKED_EXAMPLES.md` and the displayed 43-bit `r(0..42)` sequence in `THEOREM_C.md`.
+
+The script asserts the listed values; it does not parse every number in the prose guides.
 
 Run it without `-O` or `-OO`:
 

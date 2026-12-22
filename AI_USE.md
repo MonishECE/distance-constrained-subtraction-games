@@ -18,6 +18,9 @@ The assistant:
 It did **not** write an official fair abstract, poster, research plan, or submission citation list, and it did not invent student contributions or research logs.
 The assistant did not push the branch or touch `main`.
 
+An independent audit was run after the initial commit (`6600f14`). The assistant then corrected the defects the audit found in the simplified documents and verifier descriptions, and regenerated the proof-dependency figure.
+See `simplified/CHANGELOG.md`, section "Post-audit corrections".
+
 All work on this branch is AI-assisted and must be reviewed, independently reconstructed, and owned by the students before any presentation.
 
 ## Confirmed earlier assistance (10–11 December 2026)

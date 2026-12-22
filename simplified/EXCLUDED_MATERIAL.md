@@ -98,7 +98,7 @@ See [notes/M2_EXTENSION.md](../notes/M2_EXTENSION.md).
 - Parameter formulas and arithmetic checks for `j = 9` (17/17 Python checks).
 - A C++17 bitset checker that verifies local row claims for `j = 7, 9, 11, 13`.
 - Local row claims at `k = K_j` and `k = K_j + 1` for those four values.
-- Later fixed-`k` endpoint certificates for `j = 15, 17, 19, 21, 23, 25` (endpoints only).
+- Additional fixed-parameter endpoint probes for `j = 15, 17, 19, 21, 23` (endpoints only, not full intervals), and fixed-`k` endpoint certificates for both endpoints at `j = 25`.
 - Proof sketches and a proposed induction.
 
 **What does not exist:** a complete parameter-uniform proof of the local-row lemma for all odd `j ≡ 3 (mod 6)`.
